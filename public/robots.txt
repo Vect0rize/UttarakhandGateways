@@ -1,0 +1,66 @@
+# Robots.txt for Uttarakhand Gateways (https://uttarakhandgateways.com)
+# Real Estate Marketplace for Uttarakhand, India
+
+User-agent: *
+Allow: /
+Allow: /buy
+Allow: /rent
+Allow: /list
+Allow: /list/buy
+Allow: /list/rent
+Allow: /home-loan
+Allow: /guides
+Allow: /guides/
+Allow: /properties-in-
+Allow: /buy-property-in-
+Allow: /rental-properties-in-
+Allow: /flats-for-sale-in-
+Allow: /rent-flats-in-
+Allow: /plots-for-sale-in-
+Allow: /land-for-sale-in-
+Allow: /houses-for-sale-in-
+Allow: /villas-for-sale-in-
+Allow: /cottages-for-sale-in-
+Allow: /commercial-property-in-
+Allow: /residential-property-in-
+Allow: /agricultural-land-in-
+Allow: /properties-under-
+Allow: /property-dealers-in-uttarakhand
+Allow: /property/
+Allow: /about
+Allow: /contact
+Allow: /terms
+Allow: /privacy
+Allow: /listing-guidelines
+Allow: /assets/
+Allow: /bank-logos/
+Allow: /icons/
+Allow: /logo.png
+Allow: /logo_transparent.png
+Allow: /favicon.ico
+Allow: /sitemap.xml
+
+# Disallow private dashboards, authentication, transactional/API endpoints & search query traps
+Disallow: /api/
+Disallow: /inbox
+Disallow: /dashboard
+Disallow: /lister-dashboard
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+Disallow: /reset-password
+Disallow: /sell-gui
+Disallow: /rent-gui
+Disallow: /*?search=
+Disallow: /*?token=
+Disallow: /*?resetToken=
+Disallow: /*?property=
+Disallow: /?page=inbox
+Disallow: /?page=dashboard
+Disallow: /?page=login
+Disallow: /?page=register
+Disallow: /?page=sell-gui
+Disallow: /?page=rent-gui
+
+# Sitemaps
+Sitemap: https://uttarakhandgateways.com/sitemap.xml
