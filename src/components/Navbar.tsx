@@ -365,7 +365,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>{isHindi ? 'आवश्यकता पोस्ट करें' : 'Post Your Requirements'}</span>
             </a>
 
-            {/* Common List Button -> navigates to /list page */}
+            {/* Common Post Ad Button -> navigates to /list page */}
             <button
               type="button"
               onClick={() => {
@@ -376,10 +376,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }
               }}
               className={`${isPropertyViewActive ? 'hidden sm:flex' : 'flex'} items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs shadow-md shadow-emerald-600/30 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer ring-1 ring-emerald-300/40 whitespace-nowrap`}
-              title={isHindi ? "प्रॉपर्टी बेचें" : "Sell Property"}
+              title={isHindi ? "विज्ञापन पोस्ट करें" : "Post Ad"}
             >
               <span className="text-emerald-100 text-sm font-black">+</span>
-              <span>{isHindi ? 'लिस्ट' : 'List'}</span>
+              <span>{isHindi ? 'विज्ञापन दें' : 'Post Ad'}</span>
               <span className="bg-amber-400 text-slate-950 text-[9px] font-black px-1.5 py-0.2 rounded-full uppercase ml-0.5">
                 FREE
               </span>
@@ -767,7 +767,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <ChevronRight className="w-3.5 h-3.5 opacity-60" />
                 </a>
 
-                {/* 7. List your property */}
+                {/* 7. Post Ad */}
                 <button
                   type="button"
                   onClick={() => {
@@ -779,7 +779,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <div className="flex items-center gap-2.5">
                     <PlusCircle className="w-4 h-4 text-emerald-700 dark:text-emerald-300" />
-                    <span>{isHindi ? 'अपनी प्रॉपर्टी लिस्ट करें' : 'List your property'}</span>
+                    <span>{isHindi ? 'विज्ञापन पोस्ट करें' : 'Post Ad'}</span>
                   </div>
                   <span className="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-emerald-600 text-white">
                     FREE
