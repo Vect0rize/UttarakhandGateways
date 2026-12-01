@@ -2841,8 +2841,12 @@ export default function App() {
       {/* Sleek AI Chatbot in Bottom Right Corner - strictly on home screen, hidden when on sell/rent GUI, listing modals, or detail views */}
       {activePage === 'home' && !selectedProperty && !urlPropId && !isUploadModalOpen && !isRentalModalOpen && !showListChooser && !editingProperty && (
         <AiChatbot
+          hasBottomNav={false}
+          properties={properties}
+          onSelectProperty={handleSelectProperty}
           onOpenSellModal={() => navigateToPage('list')}
           onOpenUnitConverter={() => setIsUnitConverterOpen(true)}
+          onOpenEmiCalculator={() => setIsEmiCalculatorOpen(true)}
           onOpenCalculator={() => {
             const el = document.getElementById('calculator-section');
             if (el) {
