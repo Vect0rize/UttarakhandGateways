@@ -9,7 +9,7 @@ export const TRANSLATIONS = {
   'nav.calculator': { en: 'Land Calculator', hi: 'भूमि कैलकुलेटर' },
   'nav.inbox': { en: 'Inbox', hi: 'इनबॉक्स' },
   'nav.saved': { en: 'Saved', hi: 'सहेजे गए' },
-  'nav.sell': { en: 'Sell', hi: 'संपत्ति बेचें' },
+  'nav.sell': { en: 'Post Ad', hi: 'विज्ञापन दें' },
   'nav.menu': { en: 'Menu', hi: 'मेनू' },
   'nav.close': { en: 'Close', hi: 'बंद करें' },
   'nav.theme': { en: 'Theme', hi: 'थीम' },
@@ -23,7 +23,7 @@ export const TRANSLATIONS = {
   'hero.realEstate': { en: 'REAL ESTATE', hi: 'रियल एस्टेट' },
   'hero.tagline': { en: 'Your Gateway To Mountains', hi: 'पहाड़ों में आपके सपनों का आशियाना' },
   'hero.buyBtn': { en: 'Buy Property', hi: 'प्रॉपर्टीज खरीदें' },
-  'hero.sellBtn': { en: 'Sell Property', hi: 'प्रॉपर्टी बेचें' },
+  'hero.sellBtn': { en: 'Post Ad', hi: 'विज्ञापन दें' },
   'hero.assurance1': { en: 'Residential, Commercial & Land Listings', hi: 'आवासीय, व्यावसायिक एवं भूमि लिस्टिंग्स' },
   'hero.assurance2': { en: 'Direct Lister Phone & WhatsApp Contact', hi: 'सीधा फोन एवं व्हाट्सएप संपर्क' },
 

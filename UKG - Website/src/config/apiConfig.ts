@@ -120,6 +120,15 @@ export function resolveImageUrl(url: string | undefined | null): string {
   if (!trimmed) return '/logo.png';
 
   if (
+    trimmed.startsWith('http://localhost/uploads/') ||
+    trimmed.startsWith('https://localhost/uploads/') ||
+    trimmed.startsWith('capacitor://localhost/uploads/')
+  ) {
+    const uploadPath = trimmed.replace(/^https?:\/\/[^\/]+/, '').replace(/^capacitor:\/\/[^\/]+/, '');
+    return `${PRODUCTION_API_ORIGIN}${uploadPath}`;
+  }
+
+  if (
     trimmed.startsWith('http://') ||
     trimmed.startsWith('https://') ||
     trimmed.startsWith('data:') ||
@@ -128,9 +137,51 @@ export function resolveImageUrl(url: string | undefined | null): string {
     return trimmed;
   }
 
-  // Relative path (like /uploads/ukg_123.jpg or /logo.png)
+  // Relative path (like /uploads/ukg_123.jpg or uploads/ukg_123.jpg)
   if (trimmed.startsWith('/uploads/')) {
     return `${PRODUCTION_API_ORIGIN}${trimmed}`;
+  }
+  if (trimmed.startsWith('uploads/')) {
+    return `${PRODUCTION_API_ORIGIN}/${trimmed}`;
+  }
+
+  return trimmed;
+}
+
+/**
+ * Resolves a property video or document URL without falling back to /logo.png when empty.
+ */
+export function resolveMediaUrl(url: string | undefined | null): string {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+
+  if (
+    trimmed.startsWith('http://localhost/uploads/') ||
+    trimmed.startsWith('https://localhost/uploads/') ||
+    trimmed.startsWith('capacitor://localhost/uploads/')
+  ) {
+    const uploadPath = trimmed.replace(/^https?:\/\/[^\/]+/, '').replace(/^capacitor:\/\/[^\/]+/, '');
+    return `${PRODUCTION_API_ORIGIN}${uploadPath}`;
+  }
+
+  if (
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('data:') ||
+    trimmed.startsWith('blob:')
+  ) {
+    return trimmed;
+  }
+
+  if (trimmed.startsWith('/uploads/')) {
+    return `${PRODUCTION_API_ORIGIN}${trimmed}`;
+  }
+  if (trimmed.startsWith('uploads/')) {
+    return `${PRODUCTION_API_ORIGIN}/${trimmed}`;
+  }
+  if (trimmed.startsWith('/api/')) {
+    return resolveApiUrl(trimmed);
   }
 
   return trimmed;

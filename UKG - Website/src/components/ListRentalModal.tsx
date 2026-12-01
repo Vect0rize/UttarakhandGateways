@@ -36,6 +36,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { compressAndNormalizeImage, moderateImageWithAI, validateUploadFile } from '../utils/imageModeration';
 import { formatEnhancedDescription } from '../utils/descriptionEnhancer';
+import { resolveApiUrl } from '../config/apiConfig';
 import { LegalPolicyId } from '../data/legalPolicies';
 import {
   AREA_UNITS,
@@ -293,7 +294,7 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
     };
 
     try {
-      const res = await fetch('/api/enhance-description', {
+      const res = await fetch(resolveApiUrl('/api/enhance-description'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

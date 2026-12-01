@@ -237,9 +237,9 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
           if (token) headers['Authorization'] = `Bearer ${token}`;
         } catch {}
 
-        fetch(`/api/properties/${encodeURIComponent(propertyId)}/view`, {
+        fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(propertyId)}/view`), {
           method: 'POST',
-          credentials: 'include',
+          credentials: isNativeAndroidApp() ? 'omit' : 'include',
           headers,
         })
           .then((r) => (r.ok ? r.json() : null))
@@ -406,13 +406,13 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2500);
     if (property.id) {
-      fetch(`/api/properties/${property.id}/share`, { method: 'POST' }).catch(() => {});
+      fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(property.id)}/share`), { method: 'POST' }).catch(() => {});
     }
   };
 
   const handleInitiateChat = () => {
     if (property?.id) {
-      fetch(`/api/properties/${property.id}/inquiry`, { method: 'POST' }).catch(() => {});
+      fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(property.id)}/inquiry`), { method: 'POST' }).catch(() => {});
     }
     if (onStartChat && property) {
       if (!currentUser) {
@@ -1179,7 +1179,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                     href={publicTelHref}
                     onClick={() => {
                       if (property.id) {
-                        fetch(`/api/properties/${encodeURIComponent(property.id)}/inquiry`, {
+                        fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(property.id)}/inquiry`), {
                           method: 'POST',
                         }).catch(() => {});
                       }
@@ -1198,7 +1198,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                     rel="noopener noreferrer"
                     onClick={() => {
                       if (property.id) {
-                        fetch(`/api/properties/${encodeURIComponent(property.id)}/inquiry`, {
+                        fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(property.id)}/inquiry`), {
                           method: 'POST',
                         }).catch(() => {});
                       }

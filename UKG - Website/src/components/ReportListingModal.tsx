@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle2, X } from 'lucide-react';
 import { Property } from '../types';
+import { resolveApiUrl, isNativeAndroidApp } from '../config/apiConfig';
 
 interface ReportListingModalProps {
   isOpen: boolean;
@@ -50,11 +51,14 @@ export const ReportListingModal: React.FC<ReportListingModalProps> = ({
       let token: string | null = null;
       try { token = localStorage.getItem('ukg_session_token'); } catch {}
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-      if (token) headers['Authorization'] = `Bearer ${token}`;
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+        headers['X-Session-Token'] = token;
+      }
 
-      const res = await fetch('/api/reports', {
+      const res = await fetch(resolveApiUrl('/api/reports'), {
         method: 'POST',
-        credentials: 'include',
+        credentials: isNativeAndroidApp() ? 'omit' : 'include',
         headers,
         body: JSON.stringify({
           propertyId: property.id,

@@ -1,4 +1,5 @@
 import { Property } from '../types';
+import { resolveApiUrl, isNativeAndroidApp } from '../config/apiConfig';
 
 export function slugify(input: string): string {
   return String(input || '')
@@ -33,6 +34,9 @@ export function getPropertySlugPath(
  */
 export function getPropertyShareUrl(property: Pick<Property, 'id' | 'title' | 'city' | 'type' | 'purpose'>): string {
   const slugPath = getPropertySlugPath(property);
+  if (isNativeAndroidApp()) {
+    return `https://uttarakhandgateways.com${slugPath}`;
+  }
   if (typeof window !== 'undefined') {
     const origin = (window.location.origin || '').trim().toLowerCase();
     // In Capacitor or local file wrappers, origin is capacitor://localhost, ionic://localhost, or file://
@@ -77,7 +81,7 @@ export async function sharePropertyListing(
   // Track share interaction asynchronously on the server
   if (property.id) {
     try {
-      fetch(`/api/properties/${encodeURIComponent(property.id)}/share`, { method: 'POST' }).catch(() => {});
+      fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(property.id)}/share`), { method: 'POST' }).catch(() => {});
     } catch {}
   }
 

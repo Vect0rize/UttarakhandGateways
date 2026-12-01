@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { LAWYER_CONFIRMATION_NOTES, LEGAL_POLICIES, LegalPolicyId } from '../data/legalPolicies';
 import { useLanguage } from '../context/LanguageContext';
+import { resolveApiUrl, isNativeAndroidApp } from '../config/apiConfig';
 
 interface LegalModalProps {
   isOpen: boolean;
@@ -99,10 +100,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({
     e.preventDefault();
     setIsSubmittingGrievance(true);
     try {
-      const res = await fetch('/api/reports', {
+      const res = await fetch(resolveApiUrl('/api/reports'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
+        credentials: isNativeAndroidApp() ? 'omit' : 'include',
         body: JSON.stringify({
           propertyId: grievanceForm.propertyId.trim() || 'general-grievance',
           reason: grievanceForm.category,

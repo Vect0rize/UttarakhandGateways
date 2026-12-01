@@ -27,7 +27,7 @@ import {
   Layers,
   Video
 } from 'lucide-react';
-import { resolveApiUrl } from '../config/apiConfig';
+import { resolveApiUrl, isNativeAndroidApp } from '../config/apiConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -84,9 +84,9 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
       const visitorId = getOrCreateVisitorId();
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
       if (visitorId) headers['X-Visitor-Id'] = visitorId;
-      fetch(`/api/properties/${encodeURIComponent(property.id)}/view`, {
+      fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(property.id)}/view`), {
         method: 'POST',
-        credentials: 'include',
+        credentials: isNativeAndroidApp() ? 'omit' : 'include',
         headers,
       }).catch(() => {});
     }

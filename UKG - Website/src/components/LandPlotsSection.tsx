@@ -12,15 +12,18 @@ import {
   Tag,
   Trash2,
   X,
-  Eye
+  Eye,
+  ShieldCheck
 } from 'lucide-react';
 import { Property } from '../types';
+import { resolveImageUrl } from '../config/apiConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { formatLocalizedPrice } from '../utils/language';
 import { isLandOrPlotProperty } from '../utils/areaUnits';
 import { isPropertyOwner, canManageProperty, getPropertyOwnerDisplayName, formatCardDisplayViewsCount, formatPropertyAge } from '../utils/propertyOwnership';
 import { formatPostTime } from '../utils/timeAgo';
+import { getPropertyAssuranceHref, openPropertyAssurance } from '../utils/assuranceApi';
 
 interface LandPlotsSectionProps {
   properties: Property[];
@@ -137,7 +140,7 @@ export const LandPlotsSection: React.FC<LandPlotsSectionProps> = ({
           const isFav = favorites.includes(property.id);
           const isOwner = canManageProperty(property, currentUser) || isPropertyOwner(property, currentUser);
           const primaryImage = Array.isArray(property.images) && property.images.length > 0 
-            ? property.images[0] 
+            ? resolveImageUrl(property.images[0]) 
             : '/logo.png';
 
           return (
@@ -384,6 +387,15 @@ export const LandPlotsSection: React.FC<LandPlotsSectionProps> = ({
                       </span>
                     )}
                   </div>
+
+                  <a
+                    href={getPropertyAssuranceHref(property.id)}
+                    onClick={(e) => openPropertyAssurance(property, e)}
+                    className="w-full py-1.5 px-2.5 rounded-lg bg-[#0E3A2B] hover:bg-[#09281d] dark:bg-[#0C3628] text-[#FAF9F6] border border-[#C2A691]/40 font-bold text-[10.5px] flex items-center justify-center gap-1.5 no-underline cursor-pointer"
+                  >
+                    <ShieldCheck className="w-3 h-3 text-[#C2A691] shrink-0" />
+                    <span>{isHindi ? 'यूकेजी एश्योरेंस लें' : 'Get UKG Assurance'}</span>
+                  </a>
                 </div>
 
               </div>

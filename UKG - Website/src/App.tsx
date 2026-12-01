@@ -2345,10 +2345,10 @@ export default function App() {
         </main>
       ) : (
         <>
-          {/* Hero Section with Buy, Sell, Rent buttons above Filters & Search Bar */}
+          {/* Hero Section with Buy, Rent, Post Ad buttons above Filters & Search Bar */}
           <Hero
             isRentActive={false}
-            onSellClick={() => navigateToPage('sell-gui')}
+            onSellClick={() => navigateToPage('list')}
             onRentalClick={() => navigateToPage('rent-gui')}
             onBuyClick={() => navigateToPage('buy')}
             onRentClick={() => navigateToPage('rent')}
@@ -2563,7 +2563,7 @@ export default function App() {
                 ) : (
                   <>
                     <PlusCircle className="w-4 h-4" />
-                    <span>{isHindi ? '+ अपनी संपत्ति लिस्ट करें' : '+ List Your Property'}</span>
+                    <span>{isHindi ? '+ विज्ञापन पोस्ट करें' : '+ Post Ad'}</span>
                   </>
                 )}
               </button>

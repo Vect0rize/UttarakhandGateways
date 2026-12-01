@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { X, Search, Flag, ExternalLink, Trash2, CheckCircle2 } from 'lucide-react';
 import { Property } from '../types';
+import { resolveApiUrl, isNativeAndroidApp } from '../config/apiConfig';
 
 interface ListingReport {
   id: string;
@@ -36,7 +37,10 @@ export const AdminReportsModal: React.FC<AdminReportsModalProps> = ({
     const h: Record<string, string> = { 'Content-Type': 'application/json' };
     try {
       const token = localStorage.getItem('ukg_session_token');
-      if (token) h['Authorization'] = `Bearer ${token}`;
+      if (token) {
+        h['Authorization'] = `Bearer ${token}`;
+        h['X-Session-Token'] = token;
+      }
     } catch {}
     return h;
   };
@@ -44,8 +48,8 @@ export const AdminReportsModal: React.FC<AdminReportsModalProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     setLoading(true);
-    fetch('/api/reports', {
-      credentials: 'include',
+    fetch(resolveApiUrl('/api/reports'), {
+      credentials: isNativeAndroidApp() ? 'omit' : 'include',
       headers: getHeaders(),
     })
       .then((r) => r.json())
@@ -60,9 +64,9 @@ export const AdminReportsModal: React.FC<AdminReportsModalProps> = ({
 
   const updateReportStatus = async (reportId: string, status: 'resolved' | 'dismissed') => {
     try {
-      const res = await fetch(`/api/reports/${encodeURIComponent(reportId)}`, {
+      const res = await fetch(resolveApiUrl(`/api/reports/${encodeURIComponent(reportId)}`), {
         method: 'PATCH',
-        credentials: 'include',
+        credentials: isNativeAndroidApp() ? 'omit' : 'include',
         headers: getHeaders(),
         body: JSON.stringify({ status }),
       });
