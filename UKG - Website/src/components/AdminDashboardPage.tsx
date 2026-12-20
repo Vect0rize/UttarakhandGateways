@@ -1261,7 +1261,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
             { id: 'properties', label: `Properties Control (${statusCounts.all})`, icon: Building2 },
             {
               id: 'assurance',
-              label: `UKG Assurance (${assuranceBadgeCounts.newApps > 0 ? `${assuranceBadgeCounts.newApps} New` : assuranceBadgeCounts.total})`,
+              label: `UKG Suraksha (${assuranceBadgeCounts.newApps > 0 ? `${assuranceBadgeCounts.newApps} New` : assuranceBadgeCounts.total})`,
               icon: ShieldCheck,
             },
             { id: 'requirements', label: `Requirements (${requirements.filter((r) => r.approvalStatus === 'pending').length} Pending)`, icon: ClipboardList },

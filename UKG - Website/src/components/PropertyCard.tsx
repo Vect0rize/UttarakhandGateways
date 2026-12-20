@@ -19,6 +19,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { UKGSurakshaIcon } from './UKGSurakshaIcon';
 import { useAuth } from '../context/AuthContext';
 import {
   isPropertyOwner,
@@ -350,11 +351,11 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
           <a
             href={getPropertyAssuranceHref(property.id)}
             onClick={(e) => openPropertyAssurance(property, e)}
-            className="w-full h-8.5 px-3 rounded-xl bg-[#0E3A2B] hover:bg-[#09281d] dark:bg-[#0C3628] dark:hover:bg-[#134433] text-[#FAF9F6] border border-[#C2A691]/45 font-bold text-[11.5px] transition-all flex items-center justify-center gap-1.5 shadow-2xs active:scale-98 cursor-pointer no-underline whitespace-nowrap"
-            title={isHindi ? 'इस प्रॉपर्टी पर यूकेजी एश्योरेंस प्राप्त करें' : 'Get UKG Assurance for this property'}
+            className="w-full h-8.5 px-3 rounded-xl bg-[#0E3A2B] hover:bg-[#09281d] dark:bg-[#0C3628] dark:hover:bg-[#134433] text-[#FAF9F6] border border-[#E5C158]/50 font-bold text-[11.5px] transition-all flex items-center justify-center gap-1.5 shadow-2xs active:scale-98 cursor-pointer no-underline whitespace-nowrap"
+            title={isHindi ? 'इस प्रॉपर्टी पर यूकेजी सुरक्षा प्राप्त करें' : 'Get UKG Suraksha for this property'}
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#C2A691] shrink-0" />
-            <span>{isHindi ? 'यूकेजी एश्योरेंस प्राप्त करें' : 'Get UKG Assurance'}</span>
+            <UKGSurakshaIcon className="w-4 h-4 shrink-0" />
+            <span>{isHindi ? 'यूकेजी सुरक्षा प्राप्त करें' : 'Get UKG Suraksha'}</span>
           </a>
 
           <div className="flex items-center gap-1.5">

@@ -279,12 +279,12 @@ export const PropertyCalculator: React.FC<PropertyCalculatorProps> = ({
           
           <div className="grid grid-cols-1 lg:grid-cols-11 gap-4 sm:gap-5 items-center min-w-0">
             
-            {/* FROM SECTION — Unified Amount + Unit Box */}
+            {/* FROM SECTION — 2 Separate Matching Boxes (Value + Unit) */}
             <div className="lg:col-span-5 space-y-2 min-w-0">
               <label className="text-xs font-bold text-slate-700 dark:text-emerald-200 block">
                 {isHindi ? 'मात्रा दर्ज करें (From):' : 'Enter Quantity (From):'}
               </label>
-              <div className="flex items-stretch w-full min-w-0 rounded-xl border border-slate-300 dark:border-emerald-700/70 bg-white dark:bg-[#04160f] focus-within:ring-2 focus-within:ring-emerald-500 shadow-xs overflow-hidden">
+              <div className="flex items-stretch w-full min-w-0 gap-2.5">
                 <input
                   type="number"
                   min="0"
@@ -292,14 +292,15 @@ export const PropertyCalculator: React.FC<PropertyCalculatorProps> = ({
                   value={inputValue || ''}
                   onWheel={(e) => e.currentTarget.blur()}
                   onChange={(e) => handleInputQuantityChange(Math.max(0, parseFloat(e.target.value) || 0))}
-                  className="flex-1 min-w-0 px-3.5 py-2.5 sm:py-3 text-base font-black bg-transparent text-slate-900 dark:text-white focus:outline-none"
+                  className="flex-1 min-w-0 px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-300 dark:border-emerald-700/70 bg-white dark:bg-[#04160f] text-base font-black text-slate-900 dark:text-white shadow-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   placeholder="1"
+                  aria-label="Enter quantity value"
                 />
                 <select
                   value={fromUnit}
                   onChange={(e) => setFromUnit(e.target.value as LandUnitKey)}
                   aria-label="From unit"
-                  className="shrink-0 max-w-[54%] px-3 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-l border-slate-200 dark:border-emerald-800/80 bg-slate-50/80 dark:bg-[#07241a] text-slate-900 dark:text-white focus:outline-none cursor-pointer"
+                  className="w-[48%] max-w-[190px] shrink-0 px-3 py-2.5 sm:py-3 rounded-xl border border-slate-300 dark:border-emerald-700/70 bg-white dark:bg-[#04160f] text-xs sm:text-sm font-bold text-slate-900 dark:text-white shadow-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
                 >
                   {LAND_UNITS.map((u) => (
                     <option key={u.key} value={u.key} className="bg-white dark:bg-[#04160f] text-slate-900 dark:text-white">
@@ -326,13 +327,13 @@ export const PropertyCalculator: React.FC<PropertyCalculatorProps> = ({
               </button>
             </div>
 
-            {/* TO SECTION — Unified Converted Result + Unit Box */}
+            {/* TO SECTION — 2 Separate Matching Boxes (Converted Value + Unit) */}
             <div className="lg:col-span-5 space-y-2 min-w-0">
               <label className="text-xs font-bold text-slate-700 dark:text-emerald-200 block">
                 {isHindi ? 'रूपांतरित परिणाम (To):' : 'Converted Result (To):'}
               </label>
-              <div className="flex items-stretch w-full min-w-0 rounded-xl border-2 border-emerald-500/60 bg-emerald-100/70 dark:bg-[#04140e] shadow-xs overflow-hidden">
-                <div className="flex-1 min-w-0 px-3.5 py-2.5 sm:py-3 text-emerald-950 dark:text-emerald-300 font-black text-base sm:text-lg flex items-center overflow-hidden">
+              <div className="flex items-stretch w-full min-w-0 gap-2.5">
+                <div className="flex-1 min-w-0 px-3.5 py-2.5 sm:py-3 rounded-xl border-2 border-emerald-500/60 bg-emerald-100 dark:bg-[#04160f] text-emerald-950 dark:text-emerald-300 font-black text-base sm:text-lg flex items-center overflow-hidden shadow-xs">
                   <span className="truncate block w-full">
                     {convertedResult < 0.001 && convertedResult > 0 
                       ? convertedResult.toExponential(4) 
@@ -343,7 +344,7 @@ export const PropertyCalculator: React.FC<PropertyCalculatorProps> = ({
                   value={toUnit}
                   onChange={(e) => setToUnit(e.target.value as LandUnitKey)}
                   aria-label="To unit"
-                  className="shrink-0 max-w-[54%] px-3 py-2.5 sm:py-3 text-xs sm:text-sm font-bold border-l border-emerald-400/50 dark:border-emerald-800/80 bg-white/90 dark:bg-[#07241a] text-slate-900 dark:text-white focus:outline-none cursor-pointer"
+                  className="w-[48%] max-w-[190px] shrink-0 px-3 py-2.5 sm:py-3 rounded-xl border-2 border-emerald-500/60 bg-emerald-100 dark:bg-[#04160f] text-xs sm:text-sm font-bold text-emerald-950 dark:text-white shadow-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
                 >
                   {LAND_UNITS.map((u) => (
                     <option key={u.key} value={u.key} className="bg-white dark:bg-[#04160f] text-slate-900 dark:text-white">

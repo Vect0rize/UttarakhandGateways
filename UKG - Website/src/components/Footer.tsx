@@ -206,7 +206,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="text-xs font-bold text-[#0E3A2B] dark:text-[#C2A691] hover:underline transition-colors text-left flex items-center gap-1.5 py-0.5 group"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-[#C2A691]" />
-                  <span>{isHindi ? 'यूकेजी एश्योरेंस' : 'UKG Assurance'}</span>
+                  <span>{isHindi ? 'यूकेजी सुरक्षा' : 'UKG Suraksha'}</span>
                 </a>
               </li>
               <li>

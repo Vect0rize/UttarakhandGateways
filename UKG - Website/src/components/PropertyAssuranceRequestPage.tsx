@@ -51,7 +51,7 @@ const DEFAULT_BRACKETS: AssurancePriceBracket[] = [
 ];
 
 const LEGAL_DISCLAIMERS: string[] = [
-  'UKG Assurance is a property document review and inspection assistance service.',
+  'UKG Suraksha is a property document review and inspection assistance service.',
   'Verification is limited to available documents, accessible records and the inspection actually performed.',
   'UKG does not guarantee that a property is free from every possible dispute, liability or legal issue.',
   'UKG does not guarantee ownership or the future outcome of a property transaction.',
@@ -298,10 +298,10 @@ export const PropertyAssuranceRequestPage: React.FC<PropertyAssuranceRequestPage
       propertyLinkOrId.trim() ||
       (targetPropertyId
         ? `https://uttarakhandgateways.com/?property=${encodeURIComponent(targetPropertyId)} (${targetPropertyId})`
-        : 'Direct UKG Assurance Request');
+        : 'Direct UKG Suraksha Request');
     const effectiveRequirements =
       additionalRequirements.trim() ||
-      'Standard UKG Assurance verification (Ownership, Documents, Physical Site Inspection & PDF Report)';
+      'Standard UKG Suraksha verification (Ownership, Documents, Physical Site Inspection & PDF Report)';
 
     setSubmitting(true);
     try {
@@ -324,12 +324,12 @@ export const PropertyAssuranceRequestPage: React.FC<PropertyAssuranceRequestPage
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data?.success || !data?.application) {
-        throw new Error(data?.error || 'Unable to submit your UKG Assurance request.');
+        throw new Error(data?.error || 'Unable to submit your UKG Suraksha request.');
       }
       setSubmittedApp(data.application);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err: any) {
-      setFormError(err?.message || 'Unable to submit your UKG Assurance request. Please check your connection and try again.');
+      setFormError(err?.message || 'Unable to submit your UKG Suraksha request. Please check your connection and try again.');
     } finally {
       setSubmitting(false);
     }
@@ -388,7 +388,7 @@ export const PropertyAssuranceRequestPage: React.FC<PropertyAssuranceRequestPage
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#09291E] border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-900 dark:text-[#C2A691] hover:border-emerald-400 transition cursor-pointer"
           >
             <Info className="w-3.5 h-3.5" />
-            <span>About UKG Assurance & Plans</span>
+            <span>About UKG Suraksha & Plans</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -417,7 +417,7 @@ export const PropertyAssuranceRequestPage: React.FC<PropertyAssuranceRequestPage
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C2A691] text-[#032D1F] text-[10px] font-black uppercase tracking-wider">
                     <ShieldCheck className="w-3 h-3" />
-                    <span>Personalized UKG Assurance Request</span>
+                    <span>Personalized UKG Suraksha Request</span>
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-emerald-100">
                     {resolvedProperty.type || 'Property'}
@@ -462,13 +462,13 @@ export const PropertyAssuranceRequestPage: React.FC<PropertyAssuranceRequestPage
             <div className="space-y-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C2A691] text-[#032D1F] text-[10px] font-black uppercase tracking-wider">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>UKG Assurance Request</span>
+                <span>UKG Suraksha Request</span>
               </div>
               <h1 className="font-serif-luxury text-2xl sm:text-3xl font-bold text-white">
                 Request Property Document Review & Site Inspection
               </h1>
               <p className="text-xs sm:text-sm text-emerald-100/85 max-w-2xl">
-                Confirm the property details below to submit your UKG Assurance request for confirmation and quotation.
+                Confirm the property details below to submit your UKG Suraksha request for confirmation and quotation.
               </p>
             </div>
           )}
@@ -479,7 +479,7 @@ export const PropertyAssuranceRequestPage: React.FC<PropertyAssuranceRequestPage
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-emerald-900/70 pb-3">
             <div>
               <h2 className="font-serif-luxury text-lg sm:text-xl font-bold text-[#0E3A2B] dark:text-white">
-                UKG Assurance Plan Overview
+                UKG Suraksha Plan Overview
               </h2>
               <p className="text-xs text-slate-600 dark:text-emerald-200/80">
                 Every Standard Assurance Package includes all 4 verification & inspection services below, plus optional add-ons if required.
@@ -556,7 +556,7 @@ export const PropertyAssuranceRequestPage: React.FC<PropertyAssuranceRequestPage
                   Application Submitted • Reference {submittedApp.id}
                 </div>
                 <h2 className="font-serif-luxury text-2xl font-bold text-[#0E3A2B] dark:text-white">
-                  Your Personalized UKG Assurance Request Is Received
+                  Your Personalized UKG Suraksha Request Is Received
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   Current status: <strong>{submittedApp.status}</strong>. Our team will review the property details and confirm your quotation before any payment is collected.
@@ -596,7 +596,7 @@ export const PropertyAssuranceRequestPage: React.FC<PropertyAssuranceRequestPage
                   } else {
                     openAuthModal(
                       'login',
-                      'Sign in or create an account to track your UKG Assurance status and download your PDF report.',
+                      'Sign in or create an account to track your UKG Suraksha status and download your PDF report.',
                       () => onOpenCustomerDashboard()
                     );
                   }

@@ -2597,12 +2597,12 @@ export default function App() {
         )}
 
         {/* Post Your Requirement CTA Banner — Placed Above Land Calculator */}
-        <section className="my-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0E3A2B] via-[#0B3124] to-[#072118] text-white border border-emerald-800/80 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <section className="my-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#0E3A2B] via-[#0B3124] to-[#072118] text-white border border-[#E5C158]/40 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
-            <h3 className="font-serif-luxury text-xl sm:text-2xl font-bold">
-              {isHindi ? 'मनपसंद प्रॉपर्टी नहीं मिली? अपनी आवश्यकता पोस्ट करें' : "Can't Find What You Need? Post Your Requirement"}
+            <h3 className="font-serif-luxury text-xl sm:text-2xl font-bold text-white">
+              {isHindi ? 'मनपसंद प्रॉपर्टी नहीं मिली?' : "Can't Find What You Need?"}
             </h3>
-            <p className="text-xs sm:text-sm text-emerald-100/85">
+            <p className="text-xs sm:text-sm text-emerald-100/90">
               {isHindi
                 ? 'खरीदने या किराये हेतु अपना बजट व पसंदीदा स्थान बताएं — आपका निजी नंबर सार्वजनिक रूप से छिपा रहता है।'
                 : 'Share your budget, preferred Uttarakhand location, and property type. Your phone number stays private.'}
@@ -2612,7 +2612,7 @@ export default function App() {
             href="/requirements"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-3 rounded-2xl bg-[#C2A691] hover:bg-[#d1b8a5] text-[#032D1F] font-black text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer whitespace-nowrap shrink-0 no-underline"
+            className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#F5DC7E] via-[#E5C158] to-[#C2A691] hover:brightness-105 text-[#041E15] font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-[#E5C158]/30 ring-1 ring-[#FFF3B2]/70 transition active:scale-95 cursor-pointer whitespace-nowrap shrink-0 no-underline"
           >
             {isHindi ? 'अपनी आवश्यकता पोस्ट करें →' : 'Post Your Requirement →'}
           </a>

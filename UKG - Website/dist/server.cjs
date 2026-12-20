@@ -4181,16 +4181,16 @@ function getPageSeoMeta(page, options) {
       };
     case "assurance":
       return {
-        title: "UKG Assurance | Property Document Review & Physical Inspection | Uttarakhand Gateways",
+        title: "UKG Suraksha | Property Document Review & Physical Inspection | Uttarakhand Gateways",
         description: "Buy property in Uttarakhand with greater confidence. Let UKG help review available property documents, land records, and conduct a physical site inspection before you purchase.",
-        keywords: "ukg assurance, property verification uttarakhand, property document review dehradun rishikesh, physical property inspection uttarakhand, khasra khatauni review uttarakhand",
+        keywords: "ukg suraksha, property verification uttarakhand, property document review dehradun rishikesh, physical property inspection uttarakhand, khasra khatauni review uttarakhand",
         canonicalPath: "/ukg-assurance"
       };
     case "assurance-apply":
       return {
-        title: "Request UKG Assurance for Property | Uttarakhand Gateways",
-        description: "Submit a personalized UKG Assurance request for your selected property in Uttarakhand with pre-filled property details and transparent plan options.",
-        keywords: "request ukg assurance, property verification request uttarakhand, property inspection uttarakhand",
+        title: "Request UKG Suraksha for Property | Uttarakhand Gateways",
+        description: "Submit a personalized UKG Suraksha request for your selected property in Uttarakhand with pre-filled property details and transparent plan options.",
+        keywords: "request ukg suraksha, property verification request uttarakhand, property inspection uttarakhand",
         canonicalPath: "/ukg-assurance/apply"
       };
     case "about":
@@ -4843,7 +4843,7 @@ Whenever you're ready, ask me about **live listings by city/budget**, **Nali\u20
 \u2022 **Exact Land Math:** Convert Nali, Mutthi, Gaj, UK Hill Bigha, Pucca Bigha, Acre & Sq.Ft
 \u2022 **Home Loan & Registry Math:** Calculate monthly EMI & Uttarakhand Stamp Duty
 \u2022 **Land Law Guidance:** Explain Section 154 (250 sq.m rule), Section 143, Khatauni, RERA & MDDA
-\u2022 **Platform Help:** Guide you through **+ Post Ad FREE**, **Post Your Requirement**, and **UKG Assurance**`
+\u2022 **Platform Help:** Guide you through **+ Post Ad FREE**, **Post Your Requirement**, and **UKG Suraksha**`
     };
   }
   const landResult = detectLandConversion(trimmed);
@@ -4893,11 +4893,11 @@ Verified property owners and our team can then match suitable Uttarakhand listin
   if (/\b(assurance|ukg\s*assurance|verified|safe|trust|fraud|scam|fake)\b/i.test(lower)) {
     return {
       isDeterministic: true,
-      reply: `\u{1F6E1}\uFE0F **UKG Assurance & Safe Property Discovery:**
+      reply: `\u{1F6E1}\uFE0F **UKG Suraksha & Safe Property Discovery:**
 
 \u2022 **Transparent Disclosures:** Listings clearly display whether posted by a direct **Owner** or **Broker**, along with title tags (Section 143, MDDA, RERA, Freehold).
 \u2022 **Zero Platform Fee:** Uttarakhand Gateways charges **0% commission/brokerage** to connect buyers, tenants, and listers.
-\u2022 **UKG Assurance Section:** Available right on the Home screen for buyers seeking guided checklist clarity.
+\u2022 **UKG Suraksha Section:** Available right on the Home screen for buyers seeking guided checklist clarity.
 \u2022 **Independent Due Diligence:** Never pay advance token money before inspecting the site, original Sale Deed, and live Devbhoomi Khatauni.`
     };
   }

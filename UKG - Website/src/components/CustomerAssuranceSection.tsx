@@ -51,11 +51,11 @@ export const CustomerAssuranceSection: React.FC<CustomerAssuranceSectionProps> =
       const res = await assuranceFetch('/api/assurance/my-applications', { cache: 'no-store' });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data?.success) {
-        throw new Error(data?.error || 'Unable to load your UKG Assurance applications.');
+        throw new Error(data?.error || 'Unable to load your UKG Suraksha applications.');
       }
       setApplications(Array.isArray(data.applications) ? data.applications : []);
     } catch (err: any) {
-      setError(err?.message || 'Unable to load your UKG Assurance applications.');
+      setError(err?.message || 'Unable to load your UKG Suraksha applications.');
     } finally {
       setLoading(false);
     }
@@ -135,7 +135,7 @@ export const CustomerAssuranceSection: React.FC<CustomerAssuranceSectionProps> =
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="font-serif-luxury text-xl sm:text-2xl font-bold text-[#0E3A2B] dark:text-white">
-                UKG Assurance Applications
+                UKG Suraksha Applications
               </h2>
               {currentUser && applications.length > 0 && (
                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">
@@ -165,7 +165,7 @@ export const CustomerAssuranceSection: React.FC<CustomerAssuranceSectionProps> =
             onClick={onOpenAssurancePage}
             className="px-4 py-2.5 rounded-xl bg-[#0E3A2B] hover:bg-[#09281d] dark:bg-[#C2A691] dark:hover:bg-[#d2b8a5] text-white dark:text-[#032D1F] font-extrabold text-xs shadow-sm transition cursor-pointer inline-flex items-center gap-1.5"
           >
-            <span>Get UKG Assurance</span>
+            <span>Get UKG Suraksha</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -189,11 +189,11 @@ export const CustomerAssuranceSection: React.FC<CustomerAssuranceSectionProps> =
         <div className="p-6 rounded-2xl bg-[#FAF9F6] dark:bg-[#061A12] border border-emerald-200/70 dark:border-emerald-800/70 text-center space-y-3">
           <Lock className="w-6 h-6 text-emerald-700 dark:text-[#C2A691] mx-auto" />
           <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
-            Sign in to view your UKG Assurance applications, updates, and protected PDF reports.
+            Sign in to view your UKG Suraksha applications, updates, and protected PDF reports.
           </p>
           <button
             type="button"
-            onClick={() => openAuthModal('login', 'Sign in to access your UKG Assurance dashboard.')}
+            onClick={() => openAuthModal('login', 'Sign in to access your UKG Suraksha dashboard.')}
             className="px-5 py-2.5 rounded-xl bg-[#0E3A2B] text-white text-xs font-bold cursor-pointer"
           >
             Sign In
@@ -202,12 +202,12 @@ export const CustomerAssuranceSection: React.FC<CustomerAssuranceSectionProps> =
       ) : loading && applications.length === 0 ? (
         <div className="py-10 text-center text-xs font-semibold text-slate-500 dark:text-emerald-200/70 flex items-center justify-center gap-2">
           <Loader2 className="w-4 h-4 animate-spin" />
-          <span>Loading your UKG Assurance applications...</span>
+          <span>Loading your UKG Suraksha applications...</span>
         </div>
       ) : applications.length === 0 ? (
         <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF9F6] dark:bg-[#061A12] border border-dashed border-emerald-300 dark:border-emerald-800/80 text-center space-y-3">
           <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-            No UKG Assurance Applications Yet
+            No UKG Suraksha Applications Yet
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-300 max-w-lg mx-auto leading-relaxed">
             Planning to purchase a plot, house, flat, or land in Uttarakhand? Let UKG help review available ownership documents, registry paperwork, and inspect the property on site.
@@ -217,7 +217,7 @@ export const CustomerAssuranceSection: React.FC<CustomerAssuranceSectionProps> =
             onClick={onOpenAssurancePage}
             className="px-5 py-2.5 rounded-xl bg-[#0E3A2B] hover:bg-[#09281d] text-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
           >
-            <span>Explore UKG Assurance</span>
+            <span>Explore UKG Suraksha</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -342,7 +342,7 @@ export const CustomerAssuranceSection: React.FC<CustomerAssuranceSectionProps> =
                       </div>
                       <div>
                         <div className="text-xs font-extrabold text-[#C2A691] uppercase tracking-wider">
-                          Final UKG Assurance PDF Report Ready
+                          Final UKG Suraksha PDF Report Ready
                         </div>
                         <div className="text-sm font-bold text-white">
                           {app.finalReport.name} ({formatFileSize(app.finalReport.sizeBytes)})
@@ -379,7 +379,7 @@ export const CustomerAssuranceSection: React.FC<CustomerAssuranceSectionProps> =
                             'Ownership Verification',
                             'Document Verification',
                             'Physical Property Inspection',
-                            'UKG Assurance Report',
+                            'UKG Suraksha Report',
                           ]
                       ).map((svc) => (
                         <span

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'motion/react';
+import { UKGSurakshaIcon } from './UKGSurakshaIcon';
 import {
   Shield,
   ShieldCheck,
@@ -43,7 +44,7 @@ const DEFAULT_BRACKETS: AssurancePriceBracket[] = [
 ];
 
 const LEGAL_DISCLAIMERS: string[] = [
-  'UKG Assurance is a property document review and inspection assistance service.',
+  'UKG Suraksha is a property document review and inspection assistance service.',
   'Verification is limited to available documents, accessible records and the inspection actually performed.',
   'UKG does not guarantee that a property is free from every possible dispute, liability or legal issue.',
   'UKG does not guarantee ownership or the future outcome of a property transaction.',
@@ -153,7 +154,7 @@ export const UKGAssurancePage: React.FC<UKGAssurancePageProps> = ({
     },
     {
       number: '04',
-      title: 'UKG Assurance Report',
+      title: 'UKG Suraksha Report',
       icon: FileText,
       subtitle: 'Professional PDF report containing:',
       points: [
@@ -211,9 +212,9 @@ export const UKGAssurancePage: React.FC<UKGAssurancePageProps> = ({
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#E5D3C5] text-[11px] font-bold uppercase tracking-[0.14em]">
-                <Shield className="w-3.5 h-3.5 text-[#C2A691]" />
-                <span>UKG Assurance • Uttarakhand Property Review</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#061D15]/90 border border-[#E5C158]/50 text-[#F5DC7E] text-[11px] font-bold uppercase tracking-[0.14em] shadow-sm">
+                <UKGSurakshaIcon className="w-4.5 h-4.5 shrink-0" />
+                <span>UKG Suraksha • Uttarakhand Property Review</span>
               </div>
 
               <h1 className="font-serif-luxury text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.15] tracking-tight text-white">
@@ -295,7 +296,7 @@ export const UKGAssurancePage: React.FC<UKGAssurancePageProps> = ({
                     },
                     {
                       step: '4',
-                      label: 'UKG Assurance PDF Report',
+                      label: 'UKG Suraksha PDF Report',
                       desc: 'Structured written findings, photos & key observations',
                     },
                   ].map((item) => (
@@ -341,7 +342,7 @@ export const UKGAssurancePage: React.FC<UKGAssurancePageProps> = ({
                 How It Works
               </div>
               <h2 className="font-serif-luxury text-xl sm:text-2xl font-bold text-[#0E3A2B] dark:text-white mt-0.5">
-                Request UKG Assurance Directly From Any Property Listing
+                Request UKG Suraksha Directly From Any Property Listing
               </h2>
             </div>
             <button
@@ -358,7 +359,7 @@ export const UKGAssurancePage: React.FC<UKGAssurancePageProps> = ({
             <div className="p-4 rounded-2xl bg-[#FAF9F6] dark:bg-[#051811] border border-emerald-200/70 dark:border-emerald-900/70 space-y-1.5">
               <div className="text-xs font-black text-[#0E3A2B] dark:text-[#C2A691]">Step 1 • Choose a Property</div>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Click the <strong>UKG Assurance</strong> button on any property card or property details page across Uttarakhand Gateways.
+                Click the <strong>UKG Suraksha</strong> button on any property card or property details page across Uttarakhand Gateways.
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-[#FAF9F6] dark:bg-[#051811] border border-emerald-200/70 dark:border-emerald-900/70 space-y-1.5">
@@ -452,7 +453,7 @@ export const UKGAssurancePage: React.FC<UKGAssurancePageProps> = ({
                   Standard Assurance Package Pricing
                 </h3>
                 <p className="text-xs sm:text-sm text-emerald-100/85 mt-1">
-                  Includes Ownership Verification, Document Verification, Physical Property Inspection, and the UKG Assurance PDF Report.
+                  Includes Ownership Verification, Document Verification, Physical Property Inspection, and the UKG Suraksha PDF Report.
                 </p>
               </div>
               {loadingPricing && (
@@ -652,7 +653,7 @@ export const UKGAssurancePage: React.FC<UKGAssurancePageProps> = ({
               Ready to Review a Property Before Buying?
             </h3>
             <p className="text-xs sm:text-sm text-emerald-100/85">
-              Open any property listing on Uttarakhand Gateways and tap the <strong>UKG Assurance</strong> button to launch a personalized request with that property’s details pre-filled.
+              Open any property listing on Uttarakhand Gateways and tap the <strong>UKG Suraksha</strong> button to launch a personalized request with that property’s details pre-filled.
             </p>
           </div>
           <button

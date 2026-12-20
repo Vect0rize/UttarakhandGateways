@@ -1,7 +1,8 @@
 import React from 'react';
-import { ShieldCheck, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { isNativeAndroidApp } from '../config/apiConfig';
+import { UKGSurakshaIcon } from './UKGSurakshaIcon';
 
 interface HeroProps {
   onSellClick: () => void;
@@ -129,7 +130,7 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         )}
 
-        {/* UKG Assurance Info Button Below Search Bar */}
+        {/* UKG Suraksha Info Button Below Search Bar */}
         <div className="w-full max-w-2xl mx-auto flex justify-center mt-3.5 sm:mt-4 mb-2 px-1 relative z-30">
           <a
             id="hero-ukg-assurance-btn"
@@ -140,24 +141,24 @@ export const Hero: React.FC<HeroProps> = ({
                 onAssuranceClick();
               }
             }}
-            className="group w-full sm:w-auto sm:min-w-[460px] inline-flex items-center justify-between gap-3 sm:gap-4 px-3.5 sm:px-4 py-2.5 rounded-2xl sm:rounded-full bg-gradient-to-r from-[#082A1E] via-[#0E3A2B] to-[#0A3123] dark:from-[#062117] dark:via-[#0D3829] dark:to-[#08291D] hover:from-[#0B3325] hover:via-[#124534] hover:to-[#0E3A2B] text-[#FAF9F6] border border-[#C2A691]/65 hover:border-[#C2A691] shadow-lg shadow-[#032D1F]/20 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer no-underline text-left"
+            className="group w-full sm:w-auto sm:min-w-[460px] inline-flex items-center justify-between gap-3 sm:gap-4 px-3.5 sm:px-4 py-2.5 rounded-2xl sm:rounded-full bg-gradient-to-r from-[#082A1E] via-[#0E3A2B] to-[#0A3123] dark:from-[#062117] dark:via-[#0D3829] dark:to-[#08291D] hover:from-[#0B3325] hover:via-[#124534] hover:to-[#0E3A2B] text-[#FAF9F6] border border-[#E5C158]/60 hover:border-[#F5DC7E] shadow-lg shadow-[#032D1F]/20 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer no-underline text-left"
             title={
               isHindi
-                ? 'यूकेजी एश्योरेंस: खरीदने से पहले प्रॉपर्टी दस्तावेज़ और साइट की जांच'
-                : 'UKG Assurance: Verify Property Documents & Site Before You Buy'
+                ? 'यूकेजी सुरक्षा: खरीदने से पहले प्रॉपर्टी दस्तावेज़ और साइट की जांच'
+                : 'UKG Suraksha: Verify Property Documents & Site Before You Buy'
             }
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-full bg-gradient-to-br from-[#D4B9A6] to-[#B6967E] text-[#032D1F] flex items-center justify-center shadow-sm shrink-0">
-                <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.3]" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-full bg-[#061D15] border border-[#E5C158]/45 flex items-center justify-center shadow-sm shrink-0">
+                <UKGSurakshaIcon className="w-7 h-7" title="UKG Suraksha" />
               </div>
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="text-xs sm:text-sm font-extrabold tracking-wide text-white">
-                    {isHindi ? 'यूकेजी एश्योरेंस' : 'UKG Assurance'}
+                    {isHindi ? 'यूकेजी सुरक्षा' : 'UKG Suraksha'}
                   </span>
-                  <span className="hidden min-[400px]:inline-block px-2 py-0.5 rounded-full bg-white/10 border border-[#C2A691]/40 text-[9px] font-extrabold uppercase tracking-wider text-[#E8D5C6]">
+                  <span className="hidden min-[400px]:inline-block px-2 py-0.5 rounded-full bg-[#E5C158]/15 border border-[#E5C158]/45 text-[9px] font-extrabold uppercase tracking-wider text-[#F5DC7E]">
                     {isHindi ? 'दस्तावेज़ व साइट जांच' : 'Pre-Purchase Review'}
                   </span>
                 </div>
@@ -169,7 +170,7 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
             </div>
 
-            <span className="shrink-0 inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full bg-[#C2A691] group-hover:bg-[#d6bda9] text-[#032D1F] text-[11px] sm:text-xs font-extrabold shadow-xs transition-colors">
+            <span className="shrink-0 inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full bg-gradient-to-r from-[#F5DC7E] to-[#C2A691] group-hover:brightness-105 text-[#032D1F] text-[11px] sm:text-xs font-extrabold shadow-xs transition-all">
               <span>{isHindi ? 'जानें' : 'Explore'}</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </span>

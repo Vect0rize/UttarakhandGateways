@@ -147,7 +147,7 @@ export const AdminAssurancePanel: React.FC<AdminAssurancePanelProps> = ({
         const res = await assuranceFetch('/api/admin/assurance/overview', { cache: 'no-store' });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data?.success) {
-          throw new Error(data?.error || 'Failed to load UKG Assurance overview.');
+          throw new Error(data?.error || 'Failed to load UKG Suraksha overview.');
         }
 
         const loadedApps: AssuranceApplication[] = Array.isArray(data.applications)
@@ -181,7 +181,7 @@ export const AdminAssurancePanel: React.FC<AdminAssurancePanelProps> = ({
           onOverviewCountChangeRef.current(newCount, loadedApps.length);
         }
       } catch (err: any) {
-        setErrorMsg(err?.message || 'Unable to load UKG Assurance admin data.');
+        setErrorMsg(err?.message || 'Unable to load UKG Suraksha admin data.');
       } finally {
         setLoading(false);
       }
@@ -478,7 +478,7 @@ export const AdminAssurancePanel: React.FC<AdminAssurancePanelProps> = ({
         throw new Error(data?.error || 'Failed to update pricing configuration.');
       }
       setPricingDraft(data.pricing);
-      showToast('UKG Assurance pricing updated live across the website!');
+      showToast('UKG Suraksha pricing updated live across the website!');
     } catch (err: any) {
       setErrorMsg(err?.message || 'Failed to update pricing configuration.');
     } finally {
@@ -496,7 +496,7 @@ export const AdminAssurancePanel: React.FC<AdminAssurancePanelProps> = ({
           </div>
           <div>
             <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
-              UKG Assurance Management & Pricing Console
+              UKG Suraksha Management & Pricing Console
             </h2>
             <p className="text-xs text-slate-500 dark:text-emerald-200/80">
               Manage incoming verification requests, private customer documents, custom quotations, PDF reports, and live pricing.
@@ -564,7 +564,7 @@ export const AdminAssurancePanel: React.FC<AdminAssurancePanelProps> = ({
                 Standard Assurance Brackets & Optional Add-On Pricing
               </h3>
               <p className="text-xs text-slate-500 dark:text-emerald-200/80 mt-0.5">
-                All updates reflect immediately on the public UKG Assurance page. Existing applications retain the immutable fee snapshot agreed at submission.
+                All updates reflect immediately on the public UKG Suraksha page. Existing applications retain the immutable fee snapshot agreed at submission.
               </p>
             </div>
             <button
@@ -751,11 +751,11 @@ export const AdminAssurancePanel: React.FC<AdminAssurancePanelProps> = ({
           {loading ? (
             <div className="p-12 text-center text-xs font-bold text-slate-500 flex items-center justify-center gap-2">
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Loading UKG Assurance applications...</span>
+              <span>Loading UKG Suraksha applications...</span>
             </div>
           ) : filteredApplications.length === 0 ? (
             <div className="p-10 rounded-3xl bg-white dark:bg-[#082218] border border-emerald-200 dark:border-emerald-800 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              No UKG Assurance applications match the selected filter.
+              No UKG Suraksha applications match the selected filter.
             </div>
           ) : (
             <div className="space-y-4">
@@ -1125,7 +1125,7 @@ export const AdminAssurancePanel: React.FC<AdminAssurancePanelProps> = ({
                           <div className="p-4 rounded-2xl bg-white dark:bg-[#082218] border border-slate-200 dark:border-emerald-800 space-y-3">
                             <div className="font-black text-slate-800 dark:text-white flex items-center gap-1.5">
                               <FileText className="w-3.5 h-3.5 text-emerald-600" />
-                              <span>Final UKG Assurance PDF Report</span>
+                              <span>Final UKG Suraksha PDF Report</span>
                             </div>
 
                             {app.finalReport ? (
@@ -1249,7 +1249,7 @@ export const AdminAssurancePanel: React.FC<AdminAssurancePanelProps> = ({
           >
             <div className="px-5 py-4 bg-[#0E3A2B] text-white">
               <div className="text-[11px] font-bold uppercase tracking-wider text-[#C2A691]">
-                Generate Official UKG Assurance PDF Report
+                Generate Official UKG Suraksha PDF Report
               </div>
               <h3 className="text-sm sm:text-base font-black mt-0.5">
                 {reportGeneratorApp.id} — {reportGeneratorApp.customerName}
@@ -1301,7 +1301,7 @@ export const AdminAssurancePanel: React.FC<AdminAssurancePanelProps> = ({
                 />
               </div>
               <p className="text-[11px] text-slate-500">
-                Property details, performed services, and all 7 mandatory UKG Assurance legal disclaimers are included automatically in the generated PDF.
+                Property details, performed services, and all 7 mandatory UKG Suraksha legal disclaimers are included automatically in the generated PDF.
               </p>
 
               <div className="flex justify-end gap-2 pt-2">

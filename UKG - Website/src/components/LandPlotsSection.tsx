@@ -24,6 +24,7 @@ import { isLandOrPlotProperty } from '../utils/areaUnits';
 import { isPropertyOwner, canManageProperty, getPropertyOwnerDisplayName, formatCardDisplayViewsCount, formatPropertyAge } from '../utils/propertyOwnership';
 import { formatPostTime } from '../utils/timeAgo';
 import { getPropertyAssuranceHref, openPropertyAssurance } from '../utils/assuranceApi';
+import { UKGSurakshaIcon } from './UKGSurakshaIcon';
 
 interface LandPlotsSectionProps {
   properties: Property[];
@@ -391,10 +392,10 @@ export const LandPlotsSection: React.FC<LandPlotsSectionProps> = ({
                   <a
                     href={getPropertyAssuranceHref(property.id)}
                     onClick={(e) => openPropertyAssurance(property, e)}
-                    className="w-full py-1.5 px-2.5 rounded-lg bg-[#0E3A2B] hover:bg-[#09281d] dark:bg-[#0C3628] text-[#FAF9F6] border border-[#C2A691]/40 font-bold text-[10.5px] flex items-center justify-center gap-1.5 no-underline cursor-pointer"
+                    className="w-full py-1.5 px-2.5 rounded-lg bg-[#0E3A2B] hover:bg-[#09281d] dark:bg-[#0C3628] text-[#FAF9F6] border border-[#E5C158]/50 font-bold text-[10.5px] flex items-center justify-center gap-1.5 no-underline cursor-pointer"
                   >
-                    <ShieldCheck className="w-3 h-3 text-[#C2A691] shrink-0" />
-                    <span>{isHindi ? 'यूकेजी एश्योरेंस लें' : 'Get UKG Assurance'}</span>
+                    <UKGSurakshaIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{isHindi ? 'यूकेजी सुरक्षा लें' : 'Get UKG Suraksha'}</span>
                   </a>
                 </div>
 

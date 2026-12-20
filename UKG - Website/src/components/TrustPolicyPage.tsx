@@ -195,15 +195,15 @@ export const TrustPolicyPage: React.FC<TrustPolicyPageProps> = ({
           <header className="border-b border-slate-200 dark:border-emerald-800/40 pb-6 space-y-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{isHindi ? 'यूकेजी भरोसा और पारदर्शिता' : 'UKG Assurance'}</span>
+              <span>{isHindi ? 'यूकेजी भरोसा और पारदर्शिता' : 'UKG Suraksha'}</span>
             </span>
             <h1 className="font-serif-luxury text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
-              {isHindi ? 'यूकेजी एश्योरेंस (UKG Assurance)' : 'UKG Assurance — Direct, Transparent & Privacy-First'}
+              {isHindi ? 'यूकेजी सुरक्षा (UKG Suraksha)' : 'UKG Suraksha — Direct, Transparent & Privacy-First'}
             </h1>
             <p className="text-slate-600 dark:text-emerald-100/85 text-sm sm:text-base leading-relaxed max-w-3xl">
               {isHindi
                 ? 'उत्तराखंड गेटवेज का उद्देश्य प्रॉपर्टी खोज और लिस्टिंग को पारदर्शी, सुरक्षित और बिना किसी बिचौलिया शुल्क के बनाना है।'
-                : 'UKG Assurance represents our platform standards for transparent discovery, contact privacy, zero platform commission, and informed due diligence across Uttarakhand.'}
+                : 'UKG Suraksha represents our platform standards for transparent discovery, contact privacy, zero platform commission, and informed due diligence across Uttarakhand.'}
             </p>
           </header>
 

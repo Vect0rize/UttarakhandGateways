@@ -720,7 +720,7 @@ export function generateSmartUkgReply(params: {
         `• **Exact Land Math:** Convert Nali, Mutthi, Gaj, UK Hill Bigha, Pucca Bigha, Acre & Sq.Ft\n` +
         `• **Home Loan & Registry Math:** Calculate monthly EMI & Uttarakhand Stamp Duty\n` +
         `• **Land Law Guidance:** Explain Section 154 (250 sq.m rule), Section 143, Khatauni, RERA & MDDA\n` +
-        `• **Platform Help:** Guide you through **+ Post Ad FREE**, **Post Your Requirement**, and **UKG Assurance**`,
+        `• **Platform Help:** Guide you through **+ Post Ad FREE**, **Post Your Requirement**, and **UKG Suraksha**`,
     };
   }
 
@@ -780,15 +780,15 @@ export function generateSmartUkgReply(params: {
     };
   }
 
-  // 11. UKG Assurance
+  // 11. UKG Suraksha
   if (/\b(assurance|ukg\s*assurance|verified|safe|trust|fraud|scam|fake)\b/i.test(lower)) {
     return {
       isDeterministic: true,
       reply:
-        `🛡️ **UKG Assurance & Safe Property Discovery:**\n\n` +
+        `🛡️ **UKG Suraksha & Safe Property Discovery:**\n\n` +
         `• **Transparent Disclosures:** Listings clearly display whether posted by a direct **Owner** or **Broker**, along with title tags (Section 143, MDDA, RERA, Freehold).\n` +
         `• **Zero Platform Fee:** Uttarakhand Gateways charges **0% commission/brokerage** to connect buyers, tenants, and listers.\n` +
-        `• **UKG Assurance Section:** Available right on the Home screen for buyers seeking guided checklist clarity.\n` +
+        `• **UKG Suraksha Section:** Available right on the Home screen for buyers seeking guided checklist clarity.\n` +
         `• **Independent Due Diligence:** Never pay advance token money before inspecting the site, original Sale Deed, and live Devbhoomi Khatauni.`,
     };
   }

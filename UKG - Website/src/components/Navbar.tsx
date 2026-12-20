@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Logo, UKGLogoEmblem } from './Logo';
+import { UKGSurakshaIcon } from './UKGSurakshaIcon';
 import { 
   Bookmark, 
   Menu, 
@@ -330,7 +331,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             </div>
 
-            {/* UKG Assurance Link in Main Website Navigation */}
+            {/* UKG Suraksha Link in Main Website Navigation */}
             <a
               id="main-nav-ukg-assurance"
               href="/ukg-assurance"
@@ -340,11 +341,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onOpenAssurancePage();
                 }
               }}
-              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-full bg-[#0E3A2B] dark:bg-[#0C3628] hover:bg-[#09281d] dark:hover:bg-emerald-900/80 text-[#FAF9F6] border border-[#C2A691]/40 font-bold text-xs shadow-xs transition-all cursor-pointer whitespace-nowrap no-underline"
-              title={isHindi ? 'यूकेजी एश्योरेंस - प्रॉपर्टी दस्तावेज़ समीक्षा व निरीक्षण' : 'UKG Assurance — Property Document Review & Inspection'}
+              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-full bg-[#0E3A2B] dark:bg-[#0C3628] hover:bg-[#09281d] dark:hover:bg-emerald-900/80 text-[#FAF9F6] border border-[#E5C158]/50 font-bold text-xs shadow-xs transition-all cursor-pointer whitespace-nowrap no-underline"
+              title={isHindi ? 'यूकेजी सुरक्षा - प्रॉपर्टी दस्तावेज़ समीक्षा व निरीक्षण' : 'UKG Suraksha — Property Document Review & Inspection'}
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#C2A691] shrink-0" />
-              <span>{isHindi ? 'यूकेजी एश्योरेंस' : 'UKG Assurance'}</span>
+              <UKGSurakshaIcon className="w-4 h-4 shrink-0" />
+              <span>{isHindi ? 'यूकेजी सुरक्षा' : 'UKG Suraksha'}</span>
             </a>
 
             {/* Post Your Requirements Link in Main Navigation */}
@@ -704,7 +705,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {/* BORDER */}
               <hr className="border-0 border-t border-emerald-200/90 dark:border-emerald-800/80 my-2" />
 
-              {/* GROUP 2: UKG Calculator, UKG Assurance, Post Your Requirement, List your property */}
+              {/* GROUP 2: UKG Calculator, UKG Suraksha, Post Your Requirement, List your property */}
               <div className="space-y-1">
                 {/* 4. UKG Calculator */}
                 <button
@@ -729,7 +730,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <ChevronRight className="w-3.5 h-3.5 opacity-60" />
                 </button>
 
-                {/* 5. UKG Assurance */}
+                {/* 5. UKG Suraksha */}
                 <button
                   type="button"
                   onClick={() => {
@@ -740,8 +741,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-800 dark:text-slate-100 transition-all cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <span>{isHindi ? 'यूकेजी एश्योरेंस' : 'UKG Assurance'}</span>
+                    <UKGSurakshaIcon className="w-5 h-5 shrink-0" />
+                    <span>{isHindi ? 'यूकेजी सुरक्षा' : 'UKG Suraksha'}</span>
                   </div>
                   <ChevronRight className="w-3.5 h-3.5 opacity-60" />
                 </button>
