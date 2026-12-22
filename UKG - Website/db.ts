@@ -454,8 +454,8 @@ class DatabaseService {
 
           const countRes = await client.query('SELECT COUNT(*) FROM ukg_properties');
           const count = parseInt(countRes.rows[0].count, 10);
-          if (count === 0) {
-            await this.seedFromDiskToPg(client);
+          if (count < 500) {
+            await this.seedFromDiskToPg(client, count > 0);
           }
         } finally {
           client.release();
@@ -660,8 +660,8 @@ class DatabaseService {
 
           const [rows]: any = await conn.query('SELECT COUNT(*) as cnt FROM ukg_properties');
           const count = rows[0]?.cnt || 0;
-          if (count === 0) {
-            await this.seedFromDiskToMysql(conn);
+          if (count < 500) {
+            await this.seedFromDiskToMysql(conn, count > 0);
           }
         } finally {
           conn.release();
@@ -727,33 +727,40 @@ class DatabaseService {
   }
 
   // --- Seeding Helpers ---
-  private async seedFromDiskToPg(client: any): Promise<void> {
+  private async seedFromDiskToPg(client: any, insertOnly = false): Promise<void> {
     const local = this.readJsonFile(this.propertiesFilePath).filter((p) => !this.isFakePropertyRecord(p));
     if (local.length === 0) return;
-    console.log(`[UKG DB] Seeding ${local.length} genuine properties to PostgreSQL...`);
+    console.log(`[UKG DB] Seeding ${local.length} properties to PostgreSQL (insertOnly=${insertOnly})...`);
+    const conflictClause = insertOnly
+      ? 'ON CONFLICT (id) DO NOTHING'
+      : 'ON CONFLICT (id) DO UPDATE SET data = $7, updated_at = $9';
     for (const p of local) {
       if (!p || !p.id) continue;
       const json = JSON.stringify(p);
       await client.query(
         `INSERT INTO ukg_properties (id, title, category, type, city, price, data, created_at, updated_at)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-         ON CONFLICT (id) DO UPDATE SET data = $7, updated_at = $9`,
+         ${conflictClause}`,
         [p.id, p.title || 'Untitled', p.category || '', p.type || '', p.city || '', p.price || 0, json, p.createdAt || new Date().toISOString(), new Date().toISOString()]
       );
     }
   }
 
-  private async seedFromDiskToMysql(conn: any): Promise<void> {
+  private async seedFromDiskToMysql(conn: any, insertOnly = false): Promise<void> {
     const local = this.readJsonFile(this.propertiesFilePath).filter((p) => !this.isFakePropertyRecord(p));
     if (local.length === 0) return;
-    console.log(`[UKG DB] Seeding ${local.length} genuine properties to MySQL...`);
+    console.log(`[UKG DB] Seeding ${local.length} properties to MySQL (insertOnly=${insertOnly})...`);
+    const query = insertOnly
+      ? `INSERT IGNORE INTO ukg_properties (id, title, category, type, city, price, data, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      : `INSERT INTO ukg_properties (id, title, category, type, city, price, data, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE data = VALUES(data), updated_at = VALUES(updated_at)`;
     for (const p of local) {
       if (!p || !p.id) continue;
       const json = JSON.stringify(p);
       await conn.query(
-        `INSERT INTO ukg_properties (id, title, category, type, city, price, data, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-         ON DUPLICATE KEY UPDATE data = VALUES(data), updated_at = VALUES(updated_at)`,
+        query,
         [p.id, p.title || 'Untitled', p.category || '', p.type || '', p.city || '', p.price || 0, json, p.createdAt || new Date().toISOString(), new Date().toISOString()]
       );
     }
