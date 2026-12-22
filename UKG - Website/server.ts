@@ -427,11 +427,11 @@ function sanitizePublicProperty(
   } = prop;
   safeProp.views = normalizedViews;
 
-  if (options?.redactOwnerContact) {
+  if (options?.redactOwnerContact || !sessionUser) {
     return safeProp;
   }
 
-  // 3. Individual Property Details endpoint: expose genuine lister name & phone number (never login email)
+  // 3. Individual Property Details endpoint (authenticated users only): expose genuine lister name & phone number (never login email)
   const fallbackLabel = prop.sellerType === 'Broker' ? 'Property Broker' : 'Property Owner';
   safeProp.sellerName = maskOwnerNamePublic(fullOwnerName, fallbackLabel);
   if (genuinePhone) {

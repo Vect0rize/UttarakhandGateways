@@ -138,13 +138,13 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
           'Provide truthful, accurate, and current personal and contact information.',
           'Keep your login credentials confidential and notify us promptly if you suspect unauthorized access to your account.',
           'Only list properties that you own or have clear, verifiable authorization from the lawful owner to advertise.',
-          'Accept that any phone number you submit in a property listing form will be shown on that listing’s detail page so interested buyers or tenants can call or message you via WhatsApp.',
+          'Accept that any phone number you submit in a property listing form will be shown only to signed-in users on that listing’s detail page so interested buyers or tenants can call or message you via WhatsApp.',
         ],
         bulletsHi: [
           'आप सही, वास्तविक और अद्यतन व्यक्तिगत व संपर्क जानकारी प्रदान करेंगे।',
           'अपने लॉगिन विवरण को सुरक्षित रखेंगे और अनधिकृत उपयोग की आशंका होने पर तुरंत हमें सूचित करेंगे।',
           'केवल उन्हीं संपत्तियों को लिस्ट करेंगे जिनका स्वामित्व आपके पास है या जिनके मालिक से आपको विज्ञापन देने की स्पष्ट अनुमति प्राप्त है।',
-          'प्रॉपर्टी लिस्टिंग फॉर्म में दिया गया आपका फोन नंबर विज्ञापन के विवरण पृष्ठ पर प्रदर्शित होगा ताकि इच्छुक खरीदार या किरायेदार आपको कॉल या व्हाट्सएप कर सकें।',
+          'प्रॉपर्टी लिस्टिंग फॉर्म में दिया गया आपका फोन नंबर विज्ञापन के विवरण पृष्ठ पर केवल लॉगिन किए हुए उपयोगकर्ताओं को प्रदर्शित होगा ताकि इच्छुक खरीदार या किरायेदार आपको कॉल या व्हाट्सएप कर सकें।',
         ],
       },
       {
@@ -243,9 +243,9 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
         titleEn: '2. Public Visibility of Lister Contact Numbers',
         titleHi: '2. लिस्टिंगकर्ता के फोन नंबर की सार्वजनिक दृश्यता',
         contentEn:
-          'UKG is designed to enable direct communication between property listers and interested buyers or tenants. When you submit a contact phone number on a property listing, that phone number and your lister display name are displayed on the individual property detail page (and kept off public browse cards to limit automated scraping) so interested visitors can call or message you via WhatsApp regarding the property. Only enter a contact number that belongs to you and that you consent to share for property inquiries. Your account login email and password are never displayed publicly.',
+          'UKG is designed to protect lister privacy while enabling direct communication. Your submitted contact phone number and display name are hidden from browse cards and logged-out visitors, and are displayed only to signed-in users on the individual property detail page so interested buyers or tenants can call or message you via WhatsApp regarding the property. Only enter a contact number that belongs to you and that you consent to share with signed-in users for property inquiries. Your account login email and password are never displayed publicly.',
         contentHi:
-          'UKG का उद्देश्य खरीदारों/किरायेदारों और प्रॉपर्टी लिस्टिंगकर्ताओं के बीच सीधा संवाद सुलभ बनाना है। जब आप किसी प्रॉपर्टी लिस्टिंग में अपना संपर्क फोन नंबर दर्ज करते हैं, तो वह फोन नंबर और आपका नाम उस प्रॉपर्टी के विवरण पृष्ठ (Detail Page) पर प्रदर्शित होता है (स्वचालित स्क्रैपिंग रोकने हेतु मुख्य सूची कार्ड पर छिपा रहता है) ताकि इच्छुक आगंतुक आपको कॉल या व्हाट्सएप संदेश भेज सकें। कृपया केवल वही फोन नंबर दर्ज करें जो आपका अपना हो। आपका लॉगिन ईमेल और पासवर्ड कभी भी सार्वजनिक नहीं किया जाता।',
+          'UKG का उद्देश्य लिस्टर की गोपनीयता की रक्षा करते हुए सीधा संवाद सुलभ बनाना है। आपका संपर्क फोन नंबर और नाम मुख्य सूची कार्ड और बिना लॉगिन वाले आगंतुकों से छिपा रहता है, और प्रॉपर्टी विवरण पृष्ठ पर केवल लॉगिन किए हुए उपयोगकर्ताओं को प्रदर्शित होता है ताकि इच्छुक खरीदार या किरायेदार आपको कॉल या व्हाट्सएप कर सकें। कृपया केवल वही फोन नंबर दर्ज करें जो आपका अपना हो। आपका लॉगिन ईमेल और पासवर्ड कभी भी सार्वजनिक नहीं किया जाता।',
       },
       {
         titleEn: '3. How We Use Your Information',
@@ -555,9 +555,9 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
         titleEn: '2. Consent to Public Contact Display',
         titleHi: '2. सार्वजनिक संपर्क प्रदर्शन हेतु सहमति',
         contentEn:
-          'You expressly consent to having your submitted lister name and contact phone number displayed on your individual property detail page and enabled for direct telephone calls and WhatsApp messages from interested buyers or tenants.',
+          'You expressly consent to having your submitted lister name and contact phone number displayed to signed-in users on your individual property detail page and enabled for direct telephone calls and WhatsApp messages from interested buyers or tenants.',
         contentHi:
-          'आप स्पष्ट सहमति देते हैं कि आपके द्वारा दर्ज किया गया नाम और संपर्क फोन नंबर आपकी प्रॉपर्टी के विवरण पृष्ठ पर प्रदर्शित किया जाएगा ताकि इच्छुक खरीदार या किरायेदार आपको सीधे फोन कॉल या व्हाट्सएप संदेश कर सकें।',
+          'आप स्पष्ट सहमति देते हैं कि आपके द्वारा दर्ज किया गया नाम और संपर्क फोन नंबर आपकी प्रॉपर्टी के विवरण पृष्ठ पर लॉगिन किए हुए उपयोगकर्ताओं को प्रदर्शित किया जाएगा ताकि इच्छुक खरीदार या किरायेदार आपको सीधे फोन कॉल या व्हाट्सएप संदेश कर सकें।',
       },
       {
         titleEn: '3. License to Display Listing Content & Responsibility for Claims',

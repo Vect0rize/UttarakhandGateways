@@ -5290,7 +5290,7 @@ function sanitizePublicProperty(prop, sessionUser, options) {
     ...safeProp
   } = prop;
   safeProp.views = normalizedViews;
-  if (options?.redactOwnerContact) {
+  if (options?.redactOwnerContact || !sessionUser) {
     return safeProp;
   }
   const fallbackLabel = prop.sellerType === "Broker" ? "Property Broker" : "Property Owner";

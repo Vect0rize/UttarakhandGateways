@@ -480,10 +480,48 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
 
 
 
-  const publicPhone = getPublicPropertyPhone(property);
-  const publicTelHref = getTelHref(publicPhone);
-  const publicWhatsAppHref = getWhatsAppContactUrl(publicPhone, buildDefaultWhatsAppMessage(property, isHindi));
-  const sellerDisplayName = getPropertyOwnerDisplayName(property, currentUser, isHindi);
+  const [hydratedAuthedProp, setHydratedAuthedProp] = useState<Partial<Property> | null>(null);
+  const effectiveProperty = useMemo(
+    () => (hydratedAuthedProp && property && hydratedAuthedProp.id === property.id ? { ...property, ...hydratedAuthedProp } : property),
+    [property, hydratedAuthedProp]
+  );
+
+  useEffect(() => {
+    if (!currentUser || !property?.id) {
+      setHydratedAuthedProp(null);
+      return;
+    }
+    if (getPublicPropertyPhone(property) && property.sellerName) return;
+    let cancelled = false;
+    const headers: Record<string, string> = {};
+    try {
+      const token = localStorage.getItem('ukg_session_token');
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+        headers['X-Session-Token'] = token;
+      }
+    } catch {}
+    fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(property.id)}`), {
+      credentials: isNativeAndroidApp() ? 'omit' : 'include',
+      headers,
+      cache: 'no-store',
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.success && data?.property) {
+          setHydratedAuthedProp(data.property);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUser?.id, property?.id]);
+
+  const publicPhone = currentUser ? getPublicPropertyPhone(effectiveProperty) : undefined;
+  const publicTelHref = currentUser ? getTelHref(publicPhone) : null;
+  const publicWhatsAppHref = currentUser ? getWhatsAppContactUrl(publicPhone, buildDefaultWhatsAppMessage(effectiveProperty, isHindi)) : null;
+  const sellerDisplayName = currentUser ? getPropertyOwnerDisplayName(effectiveProperty, currentUser, isHindi) : '';
   const isForRent = property?.type === 'Rent/Lease' || property?.purpose === 'rent' || Boolean(property?.isAvailableForRent) || (Boolean(property?.priceDisplay) && property.priceDisplay.toLowerCase().includes('/ month'));
 
   const airportInfo = property?.distanceFromAirport;
@@ -1137,7 +1175,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
           </div>
         </section>
 
-        {/* 7. SELLER INFO */}
+        {/* 7. SELLER INFO (Hidden until visitor signs in) */}
         <section className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0c241c] border-2 border-emerald-300/80 dark:border-emerald-800/80 shadow-md space-y-4">
           <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-emerald-800/60">
             <Phone className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -1145,82 +1183,121 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
           </h2>
 
           <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#081a13] border border-slate-200 dark:border-emerald-900/50 space-y-3.5">
-            {sellerDisplayName && (
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-black text-base flex items-center justify-center shrink-0 shadow-sm uppercase">
-                  {sellerDisplayName.charAt(0)}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">
-                    {property.sellerType === 'Broker'
-                      ? isHindi
-                        ? 'ब्रोकर:'
-                        : 'Broker:'
-                      : isHindi
-                        ? 'मालिक:'
-                        : 'Owner:'}
-                  </span>
-                  <span className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white truncate block">
-                    {sellerDisplayName}
-                  </span>
-                </div>
-              </div>
-            )}
-
-            {publicPhone && publicTelHref ? (
-              <div className="space-y-3 pt-2 border-t border-slate-200/70 dark:border-emerald-900/50">
-                <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                    <span className="font-mono font-extrabold text-sm sm:text-base text-slate-900 dark:text-white truncate">
-                      {formatPhoneForDisplay(publicPhone)}
-                    </span>
+            {!currentUser ? (
+              <div className="space-y-3 text-center sm:text-left">
+                <div className="flex flex-col sm:flex-row items-center gap-3">
+                  <div className="w-11 h-11 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-5 h-5" />
                   </div>
-                  <a
-                    href={publicTelHref}
-                    onClick={() => {
-                      if (property.id) {
-                        fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(property.id)}/inquiry`), {
-                          method: 'POST',
-                        }).catch(() => {});
-                      }
-                    }}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer no-underline"
-                  >
-                    <Phone className="w-3.5 h-3.5" />
-                    <span>{isHindi ? 'कॉल करें' : 'Call'}</span>
-                  </a>
-                </div>
-
-                {publicWhatsAppHref && (
-                  <a
-                    href={publicWhatsAppHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      if (property.id) {
-                        fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(property.id)}/inquiry`), {
-                          method: 'POST',
-                        }).catch(() => {});
-                      }
-                    }}
-                    className="w-full py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 no-underline"
-                  >
-                    <WhatsAppIcon className="w-4 h-4 fill-white" />
-                    <span>
-                      {isHindi
-                        ? 'व्हाट्सएप पर लिस्र्टर को संदेश भेजें'
-                        : 'Message Lister on WhatsApp'}
+                  <div className="min-w-0 flex-1">
+                    <span className="text-xs font-extrabold uppercase tracking-wide text-emerald-700 dark:text-emerald-300 block">
+                      {property.sellerType === 'Broker'
+                        ? (isHindi ? 'प्रॉपर्टी ब्रोकर' : 'Property Broker')
+                        : (isHindi ? 'प्रॉपर्टी मालिक' : 'Property Owner')}
                     </span>
-                  </a>
-                )}
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                      {isHindi
+                        ? 'लिस्टर का नाम, फ़ोन नंबर और WhatsApp देखने के लिए कृपया लॉगिन करें।'
+                        : 'Sign in to view the lister’s name, phone number, and WhatsApp contact.'}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openAuthModal(
+                      'login',
+                      isHindi
+                        ? 'लिस्टर का नाम और संपर्क नंबर देखने के लिए कृपया ईमेल OTP से लॉगिन करें।'
+                        : 'Please sign in with your email via OTP to view the lister’s contact details.'
+                    )
+                  }
+                  className="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span>{isHindi ? 'संपर्क देखने के लिए लॉगिन करें' : 'Sign In to View Contact Details'}</span>
+                </button>
               </div>
             ) : (
-              <p className="text-xs text-slate-500 dark:text-slate-400 pt-1">
-                {isHindi
-                  ? 'लिस्र्टर द्वारा सार्वजनिक फ़ोन नंबर प्रदान नहीं किया गया है।'
-                  : 'No public phone number was provided for this listing.'}
-              </p>
+              <>
+                {sellerDisplayName && (
+                  <div className="flex items-center gap-3">
+                    <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-black text-base flex items-center justify-center shrink-0 shadow-sm uppercase">
+                      {sellerDisplayName.charAt(0)}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">
+                        {property.sellerType === 'Broker'
+                          ? isHindi
+                            ? 'ब्रोकर:'
+                            : 'Broker:'
+                          : isHindi
+                            ? 'मालिक:'
+                            : 'Owner:'}
+                      </span>
+                      <span className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white truncate block">
+                        {sellerDisplayName}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {publicPhone && publicTelHref ? (
+                  <div className="space-y-3 pt-2 border-t border-slate-200/70 dark:border-emerald-900/50">
+                    <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <span className="font-mono font-extrabold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+                          {formatPhoneForDisplay(publicPhone)}
+                        </span>
+                      </div>
+                      <a
+                        href={publicTelHref}
+                        onClick={() => {
+                          if (property.id) {
+                            fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(property.id)}/inquiry`), {
+                              method: 'POST',
+                            }).catch(() => {});
+                          }
+                        }}
+                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer no-underline"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>{isHindi ? 'कॉल करें' : 'Call'}</span>
+                      </a>
+                    </div>
+
+                    {publicWhatsAppHref && (
+                      <a
+                        href={publicWhatsAppHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => {
+                          if (property.id) {
+                            fetch(resolveApiUrl(`/api/properties/${encodeURIComponent(property.id)}/inquiry`), {
+                              method: 'POST',
+                            }).catch(() => {});
+                          }
+                        }}
+                        className="w-full py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 no-underline"
+                      >
+                        <WhatsAppIcon className="w-4 h-4 fill-white" />
+                        <span>
+                          {isHindi
+                            ? 'व्हाट्सएप पर लिस्टर को संदेश भेजें'
+                            : 'Message Lister on WhatsApp'}
+                        </span>
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-xs text-slate-500 dark:text-slate-400 pt-1">
+                    {isHindi
+                      ? 'लिस्टर द्वारा सार्वजनिक फ़ोन नंबर प्रदान नहीं किया गया है।'
+                      : 'No public phone number was provided for this listing.'}
+                  </p>
+                )}
+              </>
             )}
           </div>
 
@@ -1310,34 +1387,54 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {publicTelHref && (
-            <a
-              href={publicTelHref}
-              className="py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 cursor-pointer no-underline"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              <span>{isHindi ? 'कॉल' : 'Call'}</span>
-            </a>
-          )}
-          {publicWhatsAppHref ? (
-            <a
-              href={publicWhatsAppHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="py-2.5 px-3.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 cursor-pointer no-underline"
-            >
-              <WhatsAppIcon className="w-4 h-4 fill-white" />
-              <span>WhatsApp</span>
-            </a>
-          ) : (
+          {!currentUser ? (
             <button
               type="button"
-              onClick={handleShareWhatsApp}
-              className="py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 cursor-pointer"
+              onClick={() =>
+                openAuthModal(
+                  'login',
+                  isHindi
+                    ? 'लिस्टर का नंबर देखने के लिए कृपया ईमेल OTP से लॉगिन करें।'
+                    : 'Please sign in with your email via OTP to view lister contact details.'
+                )
+              }
+              className="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 cursor-pointer"
             >
-              <WhatsAppIcon className="w-4 h-4 fill-white" />
-              <span>{isHindi ? 'शेयर' : 'Share'}</span>
+              <Phone className="w-3.5 h-3.5" />
+              <span>{isHindi ? 'संपर्क हेतु लॉगिन करें' : 'Sign In for Contact'}</span>
             </button>
+          ) : (
+            <>
+              {publicTelHref && (
+                <a
+                  href={publicTelHref}
+                  className="py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 cursor-pointer no-underline"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>{isHindi ? 'कॉल' : 'Call'}</span>
+                </a>
+              )}
+              {publicWhatsAppHref ? (
+                <a
+                  href={publicWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-2.5 px-3.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 cursor-pointer no-underline"
+                >
+                  <WhatsAppIcon className="w-4 h-4 fill-white" />
+                  <span>WhatsApp</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleShareWhatsApp}
+                  className="py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 cursor-pointer"
+                >
+                  <WhatsAppIcon className="w-4 h-4 fill-white" />
+                  <span>{isHindi ? 'शेयर' : 'Share'}</span>
+                </button>
+              )}
+            </>
           )}
         </div>
       </div>
