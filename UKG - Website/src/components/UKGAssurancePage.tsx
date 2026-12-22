@@ -194,7 +194,7 @@ export const UKGAssurancePage: React.FC<UKGAssurancePageProps> = ({
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white dark:bg-[#09291E] border border-emerald-200/90 dark:border-emerald-800/80 text-xs font-bold text-emerald-900 dark:text-emerald-200 hover:border-emerald-400 shadow-2xs transition-all cursor-pointer"
             >
               <Shield className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span>My Assurance Applications</span>
+              <span>My Suraksha Applications</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           )}
@@ -212,10 +212,12 @@ export const UKGAssurancePage: React.FC<UKGAssurancePageProps> = ({
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
+            {!embeddedInMobileApp && (
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#061D15]/90 border border-[#E5C158]/50 text-[#F5DC7E] text-[11px] font-bold uppercase tracking-[0.14em] shadow-sm">
                 <UKGSurakshaIcon className="w-4.5 h-4.5 shrink-0" />
                 <span>UKG Suraksha • Uttarakhand Property Review</span>
               </div>
+            )}
 
               <h1 className="font-serif-luxury text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.15] tracking-tight text-white">
                 Buy Property with Greater Confidence.
@@ -231,7 +233,7 @@ export const UKGAssurancePage: React.FC<UKGAssurancePageProps> = ({
                   onClick={handleBrowseToSelectProperty}
                   className="px-6 py-3.5 rounded-2xl bg-[#C2A691] hover:bg-[#d1b7a4] text-[#032D1F] font-extrabold text-sm shadow-lg shadow-black/20 transition-all active:scale-[0.99] cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  <span>Browse Properties for Assurance</span>
+                  <span>Browse Properties for Suraksha</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 

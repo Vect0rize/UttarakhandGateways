@@ -300,7 +300,7 @@ export const PropertyCalculator: React.FC<PropertyCalculatorProps> = ({
                   value={fromUnit}
                   onChange={(e) => setFromUnit(e.target.value as LandUnitKey)}
                   aria-label="From unit"
-                  className="w-[48%] max-w-[190px] shrink-0 px-3 py-2.5 sm:py-3 rounded-xl border border-slate-300 dark:border-emerald-700/70 bg-white dark:bg-[#04160f] text-xs sm:text-sm font-bold text-slate-900 dark:text-white shadow-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                  className="w-[57%] max-w-[225px] shrink-0 px-2.5 sm:px-3 py-2.5 sm:py-3 rounded-xl border border-slate-300 dark:border-emerald-700/70 bg-white dark:bg-[#04160f] text-xs sm:text-sm font-bold text-slate-900 dark:text-white shadow-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
                 >
                   {LAND_UNITS.map((u) => (
                     <option key={u.key} value={u.key} className="bg-white dark:bg-[#04160f] text-slate-900 dark:text-white">
@@ -344,7 +344,7 @@ export const PropertyCalculator: React.FC<PropertyCalculatorProps> = ({
                   value={toUnit}
                   onChange={(e) => setToUnit(e.target.value as LandUnitKey)}
                   aria-label="To unit"
-                  className="w-[48%] max-w-[190px] shrink-0 px-3 py-2.5 sm:py-3 rounded-xl border-2 border-emerald-500/60 bg-emerald-100 dark:bg-[#04160f] text-xs sm:text-sm font-bold text-emerald-950 dark:text-white shadow-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                  className="w-[57%] max-w-[225px] shrink-0 px-2.5 sm:px-3 py-2.5 sm:py-3 rounded-xl border-2 border-emerald-500/60 bg-emerald-100 dark:bg-[#04160f] text-xs sm:text-sm font-bold text-emerald-950 dark:text-white shadow-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
                 >
                   {LAND_UNITS.map((u) => (
                     <option key={u.key} value={u.key} className="bg-white dark:bg-[#04160f] text-slate-900 dark:text-white">

@@ -82,8 +82,8 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
     shortTitleHi: 'नियम एवं शर्तें',
     fullTitleEn: 'Terms & Conditions of Use',
     fullTitleHi: 'उपयोग के नियम एवं शर्तें',
-    lastUpdatedEn: 'November 2026',
-    lastUpdatedHi: 'नवंबर 2026',
+    lastUpdatedEn: 'December 2026',
+    lastUpdatedHi: 'दिसंबर 2026',
     badgeEn: 'Platform Terms',
     badgeHi: 'प्लेटफॉर्म शर्तें',
     summaryEn:
@@ -107,13 +107,13 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
         contentHi:
           'UKG लागू भारतीय कानूनों (सूचना प्रौद्योगिकी अधिनियम, 2000 की धारा 79 सहित) के तहत केवल एक ऑनलाइन मध्यवर्ती मंच के रूप में कार्य करता है। उपयोगकर्ताओं को हमारी भूमिका की सीमाएं स्पष्ट रूप से समझनी चाहिए:',
         bulletsEn: [
-          'UKG does not own, develop, sell, purchase, rent, lease, manage, inspect, or independently verify any listed property.',
+          'UKG does not own, develop, sell, purchase, rent, lease, or manage any listed property. Standard listings are not independently verified; buyers seeking assistance may separately request our optional UKG Suraksha review service (which is limited to accessible records and does not guarantee title).',
           'UKG does not act as a real estate agent, property broker, legal adviser, tax consultant, valuer, or financial adviser.',
           'All property descriptions, photographs, videos, prices, land measurements, ownership claims, and documents are uploaded by the respective listers.',
           'UKG does not participate in site visits, price negotiations, token payments, agreements, sale deeds, lease deeds, or property handovers between users.',
         ],
         bulletsHi: [
-          'UKG किसी भी सूचीबद्ध संपत्ति का मालिक नहीं है और न ही उसे बेचता, खरीदता, किराये पर देता, निरीक्षण करता या स्वतंत्र रूप से सत्यापित करता है।',
+          'UKG किसी भी सूचीबद्ध संपत्ति का मालिक नहीं है और न ही उसे बेचता, खरीदता, किराये पर देता या प्रबंधित करता है। सामान्य लिस्टिंग्स स्वतंत्र रूप से सत्यापित नहीं होती हैं; सहायता चाहने वाले खरीदार वैकल्पिक UKG Suraksha समीक्षा सेवा का अनुरोध कर सकते हैं (जो केवल उपलब्ध रिकॉर्ड्स तक सीमित है और स्वामित्व की गारंटी नहीं देती)।',
           'UKG रियल एस्टेट एजेंट, प्रॉपर्टी ब्रोकर, कानूनी सलाहकार या वित्तीय सलाहकार के रूप में कार्य नहीं करता है।',
           'संपत्ति का सभी विवरण, तस्वीरें, वीडियो, कीमतें, भूमि माप, स्वामित्व दावे और दस्तावेज संबंधित लिस्टिंगकर्ता द्वारा प्रदान किए जाते हैं।',
           'UKG उपयोगकर्ताओं के बीच साइट विजिट, मूल्य बातचीत, बयाना/भुगतान, अनुबंध या रजिस्ट्री प्रक्रिया में भाग नहीं लेता है।',
@@ -138,13 +138,13 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
           'Provide truthful, accurate, and current personal and contact information.',
           'Keep your login credentials confidential and notify us promptly if you suspect unauthorized access to your account.',
           'Only list properties that you own or have clear, verifiable authorization from the lawful owner to advertise.',
-          'Accept that any phone number you submit in a property listing form will be displayed publicly on that listing so interested buyers or tenants can call or message you via WhatsApp.',
+          'Accept that any phone number you submit in a property listing form will be shown on that listing’s detail page so interested buyers or tenants can call or message you via WhatsApp.',
         ],
         bulletsHi: [
           'आप सही, वास्तविक और अद्यतन व्यक्तिगत व संपर्क जानकारी प्रदान करेंगे।',
           'अपने लॉगिन विवरण को सुरक्षित रखेंगे और अनधिकृत उपयोग की आशंका होने पर तुरंत हमें सूचित करेंगे।',
           'केवल उन्हीं संपत्तियों को लिस्ट करेंगे जिनका स्वामित्व आपके पास है या जिनके मालिक से आपको विज्ञापन देने की स्पष्ट अनुमति प्राप्त है।',
-          'प्रॉपर्टी लिस्टिंग फॉर्म में दिया गया आपका फोन नंबर विज्ञापन पर सार्वजनिक रूप से प्रदर्शित होगा ताकि इच्छुक खरीदार या किरायेदार आपको कॉल या व्हाट्सएप कर सकें।',
+          'प्रॉपर्टी लिस्टिंग फॉर्म में दिया गया आपका फोन नंबर विज्ञापन के विवरण पृष्ठ पर प्रदर्शित होगा ताकि इच्छुक खरीदार या किरायेदार आपको कॉल या व्हाट्सएप कर सकें।',
         ],
       },
       {
@@ -210,8 +210,8 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
     shortTitleHi: 'गोपनीयता नीति',
     fullTitleEn: 'Privacy Policy',
     fullTitleHi: 'गोपनीयता नीति (Privacy Policy)',
-    lastUpdatedEn: 'November 2026',
-    lastUpdatedHi: 'नवंबर 2026',
+    lastUpdatedEn: 'December 2026',
+    lastUpdatedHi: 'दिसंबर 2026',
     badgeEn: 'Data Protection',
     badgeHi: 'डेटा सुरक्षा',
     summaryEn:
@@ -227,7 +227,7 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
         contentHi:
           'हम डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 और सूचना प्रौद्योगिकी अधिनियम, 2000 के अनुरूप प्लेटफॉर्म संचालन के लिए आवश्यक जानकारी ही एकत्र करते हैं:',
         bulletsEn: [
-          'Account Information: Your name, email address, encrypted password hash (if registering with password), or basic profile details received when you sign in using Google.',
+          'Account Information: Your name, email address, encrypted password hash (if registering with password), Email OTP sign-in verification, or basic profile details received when you sign in using Google.',
           'Property Listing Information: Property details, location, pricing, photographs, videos, documents, lister name, and the contact phone number you submit when posting a listing.',
           'Communications & Reports: Messages sent through platform tools, abuse reports, or support/grievance emails sent to us.',
           'Technical & Browser Data: IP address, browser/device type, session cookies, and browser local storage items (such as saved/bookmarked properties, theme, and language preferences) used for security, duplicate-view protection, and site functionality.',
@@ -243,9 +243,9 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
         titleEn: '2. Public Visibility of Lister Contact Numbers',
         titleHi: '2. लिस्टिंगकर्ता के फोन नंबर की सार्वजनिक दृश्यता',
         contentEn:
-          'UKG is designed to enable direct communication between property listers and interested buyers or tenants without login barriers. When you submit a contact phone number on a property listing, that phone number and your lister display name are published publicly on the listing page so visitors (including guests who are not logged in) can call you directly via telephone link or contact you via WhatsApp regarding the property. Only enter a contact number that belongs to you and that you consent to make publicly visible for property inquiries. Your account login email and password are never displayed publicly.',
+          'UKG is designed to enable direct communication between property listers and interested buyers or tenants. When you submit a contact phone number on a property listing, that phone number and your lister display name are displayed on the individual property detail page (and kept off public browse cards to limit automated scraping) so interested visitors can call or message you via WhatsApp regarding the property. Only enter a contact number that belongs to you and that you consent to share for property inquiries. Your account login email and password are never displayed publicly.',
         contentHi:
-          'UKG का उद्देश्य खरीदारों/किरायेदारों और प्रॉपर्टी लिस्टिंगकर्ताओं के बीच सीधा संवाद सुलभ बनाना है। जब आप किसी प्रॉपर्टी लिस्टिंग में अपना संपर्क फोन नंबर दर्ज करते हैं, तो वह फोन नंबर और आपका नाम उस लिस्टिंग पर सार्वजनिक रूप से प्रदर्शित होता है ताकि वेबसाइट के आगंतुक (बिना लॉगिन किए भी) प्रॉपर्टी के संबंध में आपको सीधे कॉल या व्हाट्सएप संदेश भेज सकें। कृपया केवल वही फोन नंबर दर्ज करें जो आपका अपना हो और जिसे आप प्रॉपर्टी पूछताछ हेतु सार्वजनिक करने के लिए सहमत हों। आपका लॉगिन ईमेल और पासवर्ड कभी भी सार्वजनिक नहीं किया जाता।',
+          'UKG का उद्देश्य खरीदारों/किरायेदारों और प्रॉपर्टी लिस्टिंगकर्ताओं के बीच सीधा संवाद सुलभ बनाना है। जब आप किसी प्रॉपर्टी लिस्टिंग में अपना संपर्क फोन नंबर दर्ज करते हैं, तो वह फोन नंबर और आपका नाम उस प्रॉपर्टी के विवरण पृष्ठ (Detail Page) पर प्रदर्शित होता है (स्वचालित स्क्रैपिंग रोकने हेतु मुख्य सूची कार्ड पर छिपा रहता है) ताकि इच्छुक आगंतुक आपको कॉल या व्हाट्सएप संदेश भेज सकें। कृपया केवल वही फोन नंबर दर्ज करें जो आपका अपना हो। आपका लॉगिन ईमेल और पासवर्ड कभी भी सार्वजनिक नहीं किया जाता।',
       },
       {
         titleEn: '3. How We Use Your Information',
@@ -312,8 +312,8 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
     shortTitleHi: 'कुकी नीति',
     fullTitleEn: 'Cookie & Browser Storage Policy',
     fullTitleHi: 'कुकी एवं ब्राउज़र स्टोरेज नीति',
-    lastUpdatedEn: 'November 2026',
-    lastUpdatedHi: 'नवंबर 2026',
+    lastUpdatedEn: 'December 2026',
+    lastUpdatedHi: 'दिसंबर 2026',
     badgeEn: 'Browser Storage',
     badgeHi: 'ब्राउज़र स्टोरेज',
     summaryEn:
@@ -364,8 +364,8 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
     shortTitleHi: 'अस्वीकरण (Disclaimer)',
     fullTitleEn: 'Platform, Property & Legal Disclaimer',
     fullTitleHi: 'प्लेटफॉर्म, प्रॉपर्टी एवं विधिक अस्वीकरण',
-    lastUpdatedEn: 'November 2026',
-    lastUpdatedHi: 'नवंबर 2026',
+    lastUpdatedEn: 'December 2026',
+    lastUpdatedHi: 'दिसंबर 2026',
     badgeEn: 'Important Notice',
     badgeHi: 'महत्वपूर्ण सूचना',
     summaryEn:
@@ -426,8 +426,8 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
     shortTitleHi: 'शिकायत निवारण',
     fullTitleEn: 'Grievance Redressal & Takedown Mechanism',
     fullTitleHi: 'शिकायत निवारण एवं सामग्री हटाने की प्रक्रिया',
-    lastUpdatedEn: 'November 2026',
-    lastUpdatedHi: 'नवंबर 2026',
+    lastUpdatedEn: 'December 2026',
+    lastUpdatedHi: 'दिसंबर 2026',
     badgeEn: 'IT Rules Compliance',
     badgeHi: 'आईटी नियम अनुपालन',
     summaryEn:
@@ -480,14 +480,14 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
     shortTitleHi: 'प्रॉपर्टी लिस्टिंग नीति',
     fullTitleEn: 'Property Listing & Upload Guidelines',
     fullTitleHi: 'प्रॉपर्टी लिस्टिंग एवं अपलोड दिशानिर्देश',
-    lastUpdatedEn: 'November 2026',
-    lastUpdatedHi: 'नवंबर 2026',
+    lastUpdatedEn: 'December 2026',
+    lastUpdatedHi: 'दिसंबर 2026',
     badgeEn: 'Listing Rules',
     badgeHi: 'लिस्टिंग नियम',
     summaryEn:
-      'Standards for property accuracy, genuine photographs, file upload rules (20 MB limit), and honest role disclosure.',
+      'Standards for property accuracy, genuine photographs, file upload rules (50 MB limit), and honest role disclosure.',
     summaryHi:
-      'सही प्रॉपर्टी विवरण, वास्तविक तस्वीरें, फाइल अपलोड नियम (20 MB सीमा) और भूमिका के स्पष्ट खुलासे के मानक।',
+      'सही प्रॉपर्टी विवरण, वास्तविक तस्वीरें, फाइल अपलोड नियम (50 MB सीमा) और भूमिका के स्पष्ट खुलासे के मानक।',
     sections: [
       {
         titleEn: '1. Genuine Property & Role Disclosure',
@@ -498,20 +498,20 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
           'UKG पर पोस्ट की गई प्रत्येक प्रॉपर्टी उत्तराखंड में उपलब्ध एक वास्तविक संपत्ति होनी चाहिए। लिस्टिंगकर्ता को सही रूप से बताना होगा कि वह संपत्ति मालिक (Owner) है या ब्रोकर/एजेंट, और सही स्थान, क्षेत्रफल व मूल्य दर्ज करना होगा।',
       },
       {
-        titleEn: '2. File Uploads, Image Optimization & 20 MB Size Limit',
-        titleHi: '2. फाइल अपलोड, इमेज ऑप्टिमाइजेशन एवं 20 MB सीमा',
+        titleEn: '2. File Uploads, Image Optimization & 50 MB Size Limit',
+        titleHi: '2. फाइल अपलोड, इमेज ऑप्टिमाइजेशन एवं 50 MB सीमा',
         contentEn:
           'To keep pages fast and secure for all visitors:',
         contentHi:
           'वेबसाइट को तेज़ और सुरक्षित बनाए रखने के लिए:',
         bulletsEn: [
-          'Each uploaded photograph, document, or supported media file must not exceed 20 MB per file.',
+          'Each uploaded photograph, document, or supported media file must not exceed 50 MB per file.',
           'Only genuine photographs of the actual property or locality may be uploaded. Watermarked competitor screenshots, misleading stock renders presented as actual photos, or unlawful images are not permitted.',
           'Uploaded property images are automatically resized, orientation-corrected, and compressed into optimized web formats (such as WebP) before storage.',
           'Unsupported, corrupted, or potentially dangerous executable/script files are strictly rejected.',
         ],
         bulletsHi: [
-          'प्रत्येक अपलोड की गई फोटो, दस्तावेज या समर्थित मीडिया फाइल का आकार अधिकतम 20 MB प्रति फाइल होना चाहिए।',
+          'प्रत्येक अपलोड की गई फोटो, दस्तावेज या समर्थित मीडिया फाइल का आकार अधिकतम 50 MB प्रति फाइल होना चाहिए।',
           'केवल वास्तविक संपत्ति की असली तस्वीरें ही अपलोड करें। भ्रामक या कॉपीराइट उल्लंघन वाली तस्वीरें प्रतिबंधित हैं।',
           'अपलोड की गई प्रॉपर्टी तस्वीरों को बेहतर वेब लोडिंग के लिए स्वतः ऑप्टिमाइज और कंप्रेस (जैसे WebP फॉर्मेट में) किया जाता है।',
           'असमर्थित या असुरक्षित/खतरनाक फाइलें स्वीकार नहीं की जाती हैं।',
@@ -531,13 +531,13 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
   seller_agreement: {
     id: 'seller_agreement',
     shortTitleEn: 'User / Seller Agreement',
-    shortTitleHi: 'लिस्र्टर / विक्रेता अनुबंध',
+    shortTitleHi: 'लिस्टर / विक्रेता अनुबंध',
     fullTitleEn: 'Lister & Advertiser Declaration',
     fullTitleHi: 'लिस्टिंगकर्ता एवं विज्ञापनदाता घोषणा',
-    lastUpdatedEn: 'November 2026',
-    lastUpdatedHi: 'नवंबर 2026',
+    lastUpdatedEn: 'December 2026',
+    lastUpdatedHi: 'दिसंबर 2026',
     badgeEn: 'Lister Terms',
-    badgeHi: 'लिस्र्टर शर्तें',
+    badgeHi: 'लिस्टर शर्तें',
     summaryEn:
       'Commitments accepted by owners, landlords, and brokers when publishing a property listing on Uttarakhand Gateways.',
     summaryHi:
@@ -555,9 +555,9 @@ export const LEGAL_POLICIES: Record<LegalPolicyId, LegalPolicy> = {
         titleEn: '2. Consent to Public Contact Display',
         titleHi: '2. सार्वजनिक संपर्क प्रदर्शन हेतु सहमति',
         contentEn:
-          'You expressly consent to having your submitted lister name and contact phone number displayed publicly on your listing page and enabled for direct telephone calls and WhatsApp messages from interested visitors without requiring visitors to log in.',
+          'You expressly consent to having your submitted lister name and contact phone number displayed on your individual property detail page and enabled for direct telephone calls and WhatsApp messages from interested buyers or tenants.',
         contentHi:
-          'आप स्पष्ट सहमति देते हैं कि आपके द्वारा दर्ज किया गया नाम और संपर्क फोन नंबर आपकी लिस्टिंग पर सार्वजनिक रूप से प्रदर्शित किया जाएगा ताकि इच्छुक आगंतुक बिना लॉगिन किए भी आपको सीधे फोन कॉल या व्हाट्सएप संदेश कर सकें।',
+          'आप स्पष्ट सहमति देते हैं कि आपके द्वारा दर्ज किया गया नाम और संपर्क फोन नंबर आपकी प्रॉपर्टी के विवरण पृष्ठ पर प्रदर्शित किया जाएगा ताकि इच्छुक खरीदार या किरायेदार आपको सीधे फोन कॉल या व्हाट्सएप संदेश कर सकें।',
       },
       {
         titleEn: '3. License to Display Listing Content & Responsibility for Claims',

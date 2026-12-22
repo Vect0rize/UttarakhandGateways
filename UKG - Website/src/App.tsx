@@ -2597,9 +2597,9 @@ export default function App() {
         )}
 
         {/* Post Your Requirement CTA Banner — Placed Above Land Calculator */}
-        <section className="my-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#0E3A2B] via-[#0B3124] to-[#072118] text-white border border-[#E5C158]/40 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <section className="my-12 p-5 sm:p-8 rounded-3xl bg-gradient-to-br from-[#0E3A2B] via-[#0B3124] to-[#072118] text-white border border-[#E5C158]/40 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
-            <h3 className="font-serif-luxury text-xl sm:text-2xl font-bold text-white">
+            <h3 className="font-serif-luxury text-2xl sm:text-3xl font-extrabold leading-tight text-white">
               {isHindi ? 'मनपसंद प्रॉपर्टी नहीं मिली?' : "Can't Find What You Need?"}
             </h3>
             <p className="text-xs sm:text-sm text-emerald-100/90">

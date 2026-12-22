@@ -16,7 +16,7 @@ import {
   CheckCircle2,
   ChevronRight,
 } from 'lucide-react';
-import { LAWYER_CONFIRMATION_NOTES, LEGAL_POLICIES, LegalPolicyId } from '../data/legalPolicies';
+import { LEGAL_POLICIES, LegalPolicyId } from '../data/legalPolicies';
 import { useLanguage } from '../context/LanguageContext';
 import { resolveApiUrl, isNativeAndroidApp } from '../config/apiConfig';
 
@@ -82,7 +82,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
     { id: 'disclaimer', titleEn: 'Disclaimer', titleHi: 'अस्वीकरण', icon: <AlertTriangle className="w-4 h-4" /> },
     { id: 'grievance', titleEn: 'Grievance Redressal', titleHi: 'शिकायत निवारण', icon: <HelpCircle className="w-4 h-4" /> },
     { id: 'listing_policy', titleEn: 'Property Listing Policy', titleHi: 'लिस्टिंग नीति', icon: <Building2 className="w-4 h-4" /> },
-    { id: 'seller_agreement', titleEn: 'User / Seller Agreement', titleHi: 'लिस्र्टर अनुबंध', icon: <Handshake className="w-4 h-4" /> },
+    { id: 'seller_agreement', titleEn: 'User / Seller Agreement', titleHi: 'लिस्टर अनुबंध', icon: <Handshake className="w-4 h-4" /> },
   ];
 
   const handleCopyLink = () => {
@@ -143,11 +143,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[150] flex items-center justify-center p-2 sm:p-4 md:p-6 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl max-h-[92vh] flex flex-col bg-white dark:bg-[#071c14] border border-emerald-300 dark:border-emerald-800/80 rounded-3xl shadow-2xl shadow-emerald-950/40 text-slate-800 dark:text-slate-100 modal-animate-pop overflow-hidden"
+        className="w-full max-w-5xl max-h-[92dvh] flex flex-col bg-white dark:bg-[#071c14] border border-emerald-300 dark:border-emerald-800/80 rounded-t-3xl sm:rounded-3xl shadow-2xl shadow-emerald-950/40 text-slate-800 dark:text-slate-100 modal-animate-pop overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* MODAL HEADER */}
@@ -511,14 +511,14 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                       />
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 pt-1">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                       <span className="text-[11px] text-slate-500 dark:text-slate-400">
                         {modalIsHindi ? 'सीधे शिकायत डेस्क को भेजा जाता है' : 'Submitted directly to the platform compliance desk'}
                       </span>
                       <button
                         type="submit"
                         disabled={isSubmittingGrievance}
-                        className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
+                        className="w-full sm:w-auto justify-center px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>{isSubmittingGrievance ? (modalIsHindi ? 'भेजा जा रहा है...' : 'Submitting...') : (modalIsHindi ? 'शिकायत भेजें' : 'Submit Grievance')}</span>
@@ -529,31 +529,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               </div>
             )}
 
-            {/* LAWYER CONFIRMATION NOTICE */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 space-y-2">
-              <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold text-xs">
-                <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                <span>
-                  {modalIsHindi
-                    ? 'विधिक समीक्षा सूचना — प्रकाशन से पूर्व योग्य भारतीय वकील द्वारा पुष्टि हेतु बिंदु'
-                    : 'Legal Review Notice — Points for Confirmation by a Qualified Indian Lawyer'}
-                </span>
-              </div>
-              <ul className="space-y-1 text-[11px] text-amber-900/90 dark:text-amber-100/85 list-disc pl-5">
-                {LAWYER_CONFIRMATION_NOTES.map((note, idx) => (
-                  <li key={idx}>
-                    <strong>{modalIsHindi ? note.topicHi : note.topicEn}:</strong>{' '}
-                    {modalIsHindi ? note.detailHi : note.detailEn}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
               <span>
-                {modalIsHindi ? 'लागू कानून: भारत के कानून (आईटी अधिनियम २००० एवं डीपीडीपी अधिनियम २०२३)।' : 'Governed by applicable laws of India (IT Act 2000 & DPDP Act 2023).'}
+                {modalIsHindi ? 'लागू कानून: भारत के कानून (आईटी अधिनियम 2000 एवं डीपीडीपी अधिनियम 2023)। संपर्क: ukg@uttarakhandgateways.com' : 'Governed by applicable laws of India (IT Act 2000 & DPDP Act 2023). Contact: ukg@uttarakhandgateways.com'}
               </span>
-              <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400 shrink-0">
                 Uttarakhand Gateways • NO PLATFORM FEE
               </span>
             </div>

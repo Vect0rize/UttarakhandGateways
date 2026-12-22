@@ -263,11 +263,11 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({
     }
   };
 
-  // Position cleanly ABOVE MobileBottomNav (56px + safe-area) & BottomNavigationBar (64-72px + safe-area)
+  // Position snugly right ABOVE MobileBottomNav (~57px + safe-area) & BottomNavigationBar without overlapping
   const containerPositionClasses = hasBottomNav
     ? isOpen
-      ? 'fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] right-3 sm:right-5 z-[60]'
-      : 'fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom,0px))] right-3.5 sm:right-5 z-[55]'
+      ? 'fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-3 sm:right-5 z-[60]'
+      : 'fixed bottom-[calc(4.05rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(4.4rem+env(safe-area-inset-bottom,0px))] right-3.5 sm:right-5 z-[55]'
     : isOpen
       ? 'fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-6 right-3 sm:right-5 z-[60]'
       : 'fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-6 right-4 sm:right-5 z-[55]';

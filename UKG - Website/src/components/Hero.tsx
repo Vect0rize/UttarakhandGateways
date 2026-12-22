@@ -155,11 +155,11 @@ export const Hero: React.FC<HeroProps> = ({
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs sm:text-sm font-extrabold tracking-wide text-white">
+                  <span className="text-sm sm:text-base font-black tracking-wide text-white">
                     {isHindi ? 'यूकेजी सुरक्षा' : 'UKG Suraksha'}
                   </span>
-                  <span className="hidden min-[400px]:inline-block px-2 py-0.5 rounded-full bg-[#E5C158]/15 border border-[#E5C158]/45 text-[9px] font-extrabold uppercase tracking-wider text-[#F5DC7E]">
-                    {isHindi ? 'दस्तावेज़ व साइट जांच' : 'Pre-Purchase Review'}
+                  <span className="hidden min-[400px]:inline-block px-2 py-0.5 rounded-full bg-[#E5C158]/20 border border-[#E5C158]/55 text-[10px] font-extrabold uppercase tracking-wider text-[#F5DC7E]">
+                    {isHindi ? 'वेरीफाइड' : 'Verified'}
                   </span>
                 </div>
                 <p className="text-[11px] sm:text-xs text-emerald-100/90 font-medium leading-snug truncate">

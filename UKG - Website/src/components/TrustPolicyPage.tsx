@@ -13,9 +13,10 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
-import { LAWYER_CONFIRMATION_NOTES, LEGAL_POLICIES, type LegalPolicyId } from '../data/legalPolicies';
+import { LEGAL_POLICIES, type LegalPolicyId } from '../data/legalPolicies';
 import { getPageSeoMeta } from '../data/seoMetadata';
 import { useLanguage } from '../context/LanguageContext';
+import { UKGSurakshaIcon } from './UKGSurakshaIcon';
 
 export type TrustPageRouteKey =
   | 'about'
@@ -31,11 +32,13 @@ interface TrustPolicyPageProps {
   routeKey: TrustPageRouteKey;
   onNavigatePath: (path: string) => void;
   totalPropertiesCount?: number;
+  embeddedInMobileApp?: boolean;
 }
 
 export const TrustPolicyPage: React.FC<TrustPolicyPageProps> = ({
   routeKey,
   onNavigatePath,
+  embeddedInMobileApp = false,
 }) => {
   const { isHindi } = useLanguage();
 
@@ -174,7 +177,7 @@ export const TrustPolicyPage: React.FC<TrustPolicyPageProps> = ({
   const policy = policyKey ? LEGAL_POLICIES[policyKey] : null;
 
   return (
-    <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-20">
+    <main className={`max-w-5xl mx-auto px-3.5 sm:px-6 ${embeddedInMobileApp ? 'pt-4 pb-16' : 'pt-20 sm:pt-28 pb-20'} overflow-x-hidden`}>
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-emerald-200/70">
         <a
@@ -191,13 +194,13 @@ export const TrustPolicyPage: React.FC<TrustPolicyPageProps> = ({
       </nav>
 
       {routeKey === 'assurance' && (
-        <article className="bg-white dark:bg-[#10231a] border border-emerald-900/15 dark:border-emerald-700/30 rounded-3xl p-6 sm:p-10 shadow-xl space-y-8">
-          <header className="border-b border-slate-200 dark:border-emerald-800/40 pb-6 space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{isHindi ? 'यूकेजी भरोसा और पारदर्शिता' : 'UKG Suraksha'}</span>
+        <article className="bg-white dark:bg-[#10231a] border border-emerald-900/15 dark:border-emerald-700/30 rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 shadow-xl space-y-6 sm:space-y-8 overflow-hidden break-words">
+          <header className="border-b border-slate-200 dark:border-emerald-800/40 pb-5 space-y-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#061D15] border border-[#E5C158]/50 text-[#F5DC7E] text-xs font-extrabold uppercase tracking-wider">
+              <UKGSurakshaIcon className="w-4.5 h-4.5 shrink-0" />
+              <span>{isHindi ? 'यूकेजी सुरक्षा' : 'UKG Suraksha'}</span>
             </span>
-            <h1 className="font-serif-luxury text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
+            <h1 className="font-serif-luxury text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
               {isHindi ? 'यूकेजी सुरक्षा (UKG Suraksha)' : 'UKG Suraksha — Direct, Transparent & Privacy-First'}
             </h1>
             <p className="text-slate-600 dark:text-emerald-100/85 text-sm sm:text-base leading-relaxed max-w-3xl">
@@ -285,13 +288,13 @@ export const TrustPolicyPage: React.FC<TrustPolicyPageProps> = ({
       )}
 
       {(routeKey === 'about' || routeKey === 'contact') && (
-        <article className="bg-white dark:bg-[#10231a] border border-emerald-900/15 dark:border-emerald-700/30 rounded-3xl p-6 sm:p-10 shadow-xl space-y-8">
-          <header className="border-b border-slate-200 dark:border-emerald-800/40 pb-6 space-y-3">
+        <article className="bg-white dark:bg-[#10231a] border border-emerald-900/15 dark:border-emerald-700/30 rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 shadow-xl space-y-6 sm:space-y-8 overflow-hidden break-words">
+          <header className="border-b border-slate-200 dark:border-emerald-800/40 pb-5 space-y-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>{isHindi ? 'उत्तराखंड रियल एस्टेट पोर्टल' : 'About Us & Contact'}</span>
             </span>
-            <h1 className="font-serif-luxury text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
+            <h1 className="font-serif-luxury text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
               {isHindi ? 'उत्तराखंड गेटवेज के बारे में' : 'About Uttarakhand Gateways'}
             </h1>
             <p className="text-slate-600 dark:text-emerald-100/85 text-sm sm:text-base leading-relaxed max-w-3xl">
@@ -471,15 +474,15 @@ export const TrustPolicyPage: React.FC<TrustPolicyPageProps> = ({
       )}
 
       {policy && (
-        <article className="bg-white dark:bg-[#10231a] border border-emerald-900/15 dark:border-emerald-700/30 rounded-3xl p-6 sm:p-10 shadow-xl space-y-6">
-          <header className="border-b border-slate-200 dark:border-emerald-800/40 pb-6">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold uppercase tracking-wider mb-3">
+        <article className="bg-white dark:bg-[#10231a] border border-emerald-900/15 dark:border-emerald-700/30 rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 shadow-xl space-y-5 sm:space-y-6 overflow-hidden break-words">
+          <header className="border-b border-slate-200 dark:border-emerald-800/40 pb-4 sm:pb-6">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider mb-3">
               {isHindi ? policy.badgeHi : policy.badgeEn} • {isHindi ? policy.lastUpdatedHi : policy.lastUpdatedEn}
             </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-2">
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-2 leading-tight">
               {isHindi ? policy.fullTitleHi : policy.fullTitleEn}
             </h1>
-            <p className="text-slate-600 dark:text-emerald-100/80 text-base">
+            <p className="text-slate-600 dark:text-emerald-100/80 text-sm sm:text-base leading-relaxed">
               {isHindi ? policy.summaryHi : policy.summaryEn}
             </p>
           </header>
@@ -504,23 +507,15 @@ export const TrustPolicyPage: React.FC<TrustPolicyPageProps> = ({
             ))}
           </div>
 
-          <section className="p-5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 space-y-3">
-            <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold text-sm">
-              <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-              <span>
-                {isHindi
-                  ? 'विधिक समीक्षा सूचना (प्रकाशन से पूर्व भारतीय वकील द्वारा पुष्टि योग्य बिंदु)'
-                  : 'Legal Review Notice — Points for Confirmation by a Qualified Indian Lawyer'}
-              </span>
-            </div>
-            <ul className="space-y-1.5 text-xs text-amber-900/90 dark:text-amber-100/85 list-disc pl-5">
-              {LAWYER_CONFIRMATION_NOTES.map((note, idx) => (
-                <li key={idx}>
-                  <strong>{isHindi ? note.topicHi : note.topicEn}:</strong>{' '}
-                  {isHindi ? note.detailHi : note.detailEn}
-                </li>
-              ))}
-            </ul>
+          <section className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-[#0b1b14] border border-slate-200 dark:border-emerald-900/60 text-xs sm:text-sm text-slate-600 dark:text-emerald-100/85 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>
+              {isHindi
+                ? 'लागू कानून: भारत के कानून (आईटी अधिनियम 2000 एवं डीपीडीपी अधिनियम 2023)। संपर्क: ukg@uttarakhandgateways.com'
+                : 'Governed by applicable laws of India (IT Act 2000 & DPDP Act 2023). Legal & Grievance Contact: ukg@uttarakhandgateways.com'}
+            </span>
+            <span className="font-bold text-emerald-700 dark:text-emerald-400 shrink-0">
+              Uttarakhand Gateways
+            </span>
           </section>
 
           <footer className="pt-6 border-t border-slate-200 dark:border-emerald-800/40 flex flex-wrap items-center justify-between gap-3">
