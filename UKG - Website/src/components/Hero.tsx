@@ -67,8 +67,8 @@ export const Hero: React.FC<HeroProps> = ({
           </h2>
         </div>
 
-        {/* CTA Buttons Sequence: Buy, Rent, Post Ad (with FREE mark) */}
-        <div className="flex flex-row items-center justify-center gap-2.5 sm:gap-3 w-full max-w-md mb-5 sm:mb-6 relative z-30">
+        {/* CTA Buttons Sequence: Buy, Rent, Post Ad (with SELL pill & hanging FREE sign) */}
+        <div className="flex flex-row items-center justify-center gap-2.5 sm:gap-3 w-full max-w-md mb-9 sm:mb-10 relative z-30">
           {/* 1. Buy */}
           <a
             id="hero-buy-btn"
@@ -115,16 +115,34 @@ export const Hero: React.FC<HeroProps> = ({
             className="relative flex-1 px-3 sm:px-6 py-3 sm:py-3.5 rounded-full font-extrabold text-xs sm:text-base border shadow-md backdrop-blur-md hover:scale-[1.02] active:scale-95 transition-all duration-300 cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 bg-[#F4F4F1]/95 dark:bg-[#0C3628] hover:bg-white dark:hover:bg-[#134433] text-[#0E3A2B] dark:text-[#F4F3EF] border-[#CDD6D0] dark:border-[#AA8F7C]/40 hover:border-[#AA8F7C] focus:ring-[#AA8F7C] whitespace-nowrap"
             title={isHindi ? 'विज्ञापन पोस्ट करें' : 'Post Ad'}
           >
+            <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.8] shrink-0 text-[#0E3A2B] dark:text-[#C2A691]" aria-hidden="true" />
+            <span className="leading-none">{isHindi ? 'विज्ञापन दें' : 'Post Ad'}</span>
             <span
-              className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center justify-center h-[18px] px-2.5 rounded-full bg-gradient-to-r from-[#F5DC7E] via-[#E5C158] to-[#C2A691] text-[#032D1F] text-[9px] sm:text-[9.5px] font-black uppercase tracking-[0.12em] leading-none shadow-md ring-1 ring-[#FFF3B2]/70 pointer-events-none whitespace-nowrap"
-              style={{ textIndent: isHindi ? '0' : '0.12em' }}
+              className="inline-flex items-center justify-center h-[19px] px-2 rounded-full bg-[#C2A691] text-[#032D1F] text-[9.5px] sm:text-[10px] font-black leading-none uppercase tracking-[0.08em] shadow-xs whitespace-nowrap"
+              style={{ textIndent: isHindi ? '0' : '0.08em' }}
             >
               {isHindi ? 'बेचें' : 'SELL'}
             </span>
-            <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.8] shrink-0 text-[#0E3A2B] dark:text-[#C2A691]" aria-hidden="true" />
-            <span className="leading-none">{isHindi ? 'विज्ञापन दें' : 'Post Ad'}</span>
-            <span className="inline-flex items-center justify-center bg-[#C2A691] text-[#032D1F] text-[10px] font-black leading-none px-1.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
-              FREE
+
+            {/* Hanging FREE Signboard */}
+            <span
+              aria-hidden="true"
+              className="ukg-hanging-sign pointer-events-none absolute top-[calc(100%-1px)] right-4 sm:right-5 flex flex-col items-center z-20"
+            >
+              <svg width="34" height="9" viewBox="0 0 34 9" fill="none" className="block -mb-[1px]">
+                <circle cx="8" cy="1.5" r="1.3" fill="#E5C158" />
+                <circle cx="26" cy="1.5" r="1.3" fill="#E5C158" />
+                <line x1="8" y1="2.2" x2="7" y2="9" stroke="#C2A691" strokeWidth="1.15" strokeLinecap="round" />
+                <line x1="26" y1="2.2" x2="27" y2="9" stroke="#C2A691" strokeWidth="1.15" strokeLinecap="round" />
+              </svg>
+              <span
+                className="relative inline-flex items-center justify-center h-[17px] px-2.5 rounded-[4px] bg-gradient-to-b from-[#F8E496] via-[#E5C158] to-[#C2A691] border border-[#7E603A]/60 shadow-[0_5px_12px_rgba(0,0,0,0.38)] text-[#032D1F] text-[8.5px] sm:text-[9px] font-black uppercase tracking-[0.14em] leading-none whitespace-nowrap"
+                style={{ textIndent: isHindi ? '0' : '0.14em' }}
+              >
+                <span className="absolute top-[1.5px] left-[3.5px] w-[2.5px] h-[2.5px] rounded-full bg-[#4A3519]/70" />
+                <span className="absolute top-[1.5px] right-[3.5px] w-[2.5px] h-[2.5px] rounded-full bg-[#4A3519]/70" />
+                {isHindi ? 'फ्री' : 'FREE'}
+              </span>
             </span>
           </a>
         </div>

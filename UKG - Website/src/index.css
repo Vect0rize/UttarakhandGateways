@@ -355,3 +355,26 @@ input[type="number"] {
 .pb-nav {
   padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
 }
+
+/* Subtle pendulum sway for hanging FREE signboard */
+@keyframes ukgSignSway {
+  0%, 100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+.ukg-hanging-sign {
+  transform-origin: 50% 0%;
+  animation: ukgSignSway 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ukg-hanging-sign {
+    animation: none;
+    transform: none;
+  }
+}
