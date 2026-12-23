@@ -112,9 +112,12 @@ export const Hero: React.FC<HeroProps> = ({
                 onSellClick();
               }
             }}
-            className="flex-1 px-3 sm:px-6 py-3 sm:py-3.5 rounded-full font-extrabold text-xs sm:text-base border shadow-md backdrop-blur-md hover:scale-[1.02] active:scale-95 transition-all duration-300 cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 bg-[#F4F4F1]/95 dark:bg-[#0C3628] hover:bg-white dark:hover:bg-[#134433] text-[#0E3A2B] dark:text-[#F4F3EF] border-[#CDD6D0] dark:border-[#AA8F7C]/40 hover:border-[#AA8F7C] focus:ring-[#AA8F7C] whitespace-nowrap"
+            className="relative flex-1 px-3 sm:px-6 py-3 sm:py-3.5 rounded-full font-extrabold text-xs sm:text-base border shadow-md backdrop-blur-md hover:scale-[1.02] active:scale-95 transition-all duration-300 cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 bg-[#F4F4F1]/95 dark:bg-[#0C3628] hover:bg-white dark:hover:bg-[#134433] text-[#0E3A2B] dark:text-[#F4F3EF] border-[#CDD6D0] dark:border-[#AA8F7C]/40 hover:border-[#AA8F7C] focus:ring-[#AA8F7C] whitespace-nowrap"
             title={isHindi ? 'विज्ञापन पोस्ट करें' : 'Post Ad'}
           >
+            <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#F5DC7E] via-[#E5C158] to-[#C2A691] text-[#032D1F] text-[9px] sm:text-[9.5px] font-black uppercase tracking-[0.14em] leading-none shadow-md ring-1 ring-[#FFF3B2]/70 pointer-events-none">
+              {isHindi ? 'बेचें' : 'SELL'}
+            </span>
             <span className="text-[#0E3A2B] dark:text-[#C2A691] text-base leading-none font-black">+</span>
             <span>{isHindi ? 'विज्ञापन दें' : 'Post Ad'}</span>
             <span className="bg-[#C2A691] text-[#032D1F] text-[10px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
