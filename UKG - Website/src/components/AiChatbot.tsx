@@ -263,21 +263,24 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({
     }
   };
 
-  // Position snugly right ABOVE MobileBottomNav (~57px + safe-area) & BottomNavigationBar without overlapping
+  // Position snugly at the bottom on desktop/Safari (no double safe-area offset) and cleanly above MobileBottomNav in app view
   const containerPositionClasses = hasBottomNav
     ? isOpen
-      ? 'fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-3 sm:right-5 z-[60]'
-      : 'fixed bottom-[calc(4.05rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(4.4rem+env(safe-area-inset-bottom,0px))] right-3.5 sm:right-5 z-[55]'
+      ? 'fixed bottom-[calc(4.15rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] right-3 sm:right-5 z-[60]'
+      : 'fixed bottom-[calc(3.95rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] right-3.5 sm:right-5 z-[55]'
     : isOpen
-      ? 'fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-6 right-3 sm:right-5 z-[60]'
-      : 'fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-6 right-4 sm:right-5 z-[55]';
+      ? 'fixed bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] sm:bottom-5 right-3 sm:right-5 z-[60]'
+      : 'fixed bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] sm:bottom-5 right-3.5 sm:right-5 z-[55]';
 
   const windowHeightClasses = hasBottomNav
     ? 'h-[min(500px,calc(100dvh-8.75rem-env(safe-area-inset-bottom,0px)))]'
     : 'h-[min(540px,calc(100dvh-5rem-env(safe-area-inset-bottom,0px)))]';
 
   return (
-    <div className={`${containerPositionClasses} flex items-center gap-2`}>
+    <div
+      className={`${containerPositionClasses} flex items-center gap-2`}
+      style={{ WebkitTransform: 'translate3d(0,0,0)', transform: 'translate3d(0,0,0)' }}
+    >
       {/* Sleek Compact Action Button - Calculator */}
       {!isOpen && (
         <button
