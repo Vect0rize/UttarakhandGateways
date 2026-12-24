@@ -60,16 +60,18 @@ export const TrendingCarousel: React.FC<TrendingCarouselProps> = ({
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [propertyToDelete, setPropertyToDelete] = useState<Property | null>(null);
 
-  // Curate properties by views and recency
+  // Curate real user properties by views and recency
   const trendingList = React.useMemo(() => {
-    return [...properties].sort((a, b) => {
-      const viewsA = a.views || 0;
-      const viewsB = b.views || 0;
-      if (viewsB !== viewsA) return viewsB - viewsA;
-      const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-      const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-      return timeB - timeA;
-    });
+    return properties
+      .filter((p) => !String(p.ownerId || '').startsWith('user-ukg-'))
+      .sort((a, b) => {
+        const viewsA = a.views || 0;
+        const viewsB = b.views || 0;
+        if (viewsB !== viewsA) return viewsB - viewsA;
+        const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        return timeB - timeA;
+      });
   }, [properties]);
 
   // Reset horizontal scroll position so the first card never touches the left wall

@@ -1564,15 +1564,16 @@ export default function App() {
     }, 1200);
   };
 
-  // Curated Featured Properties for the Highlights Carousel
+  // Curated Featured Properties for the Highlights Carousel (real user listings only)
   const featuredProperties = useMemo(() => {
     if (!platformConfig.showFeaturedSection) return [];
-    const explicitlyFeatured = properties.filter((p) => Boolean(p.featured));
+    const realProperties = properties.filter((p) => !String(p.ownerId || '').startsWith('user-ukg-'));
+    const explicitlyFeatured = realProperties.filter((p) => Boolean(p.featured));
     if (platformConfig.featuredMode === 'manual_only') {
       return explicitlyFeatured;
     }
     const featuredIds = new Set(explicitlyFeatured.map((p) => p.id));
-    const others = properties.filter((p) => !featuredIds.has(p.id) && !p.isSold);
+    const others = realProperties.filter((p) => !featuredIds.has(p.id) && !p.isSold);
     return [...explicitlyFeatured, ...others].slice(0, Math.max(8, explicitlyFeatured.length));
   }, [properties, platformConfig.showFeaturedSection, platformConfig.featuredMode]);
 
