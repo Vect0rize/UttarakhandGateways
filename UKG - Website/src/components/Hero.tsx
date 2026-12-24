@@ -155,7 +155,7 @@ export const Hero: React.FC<HeroProps> = ({
         )}
 
         {/* UKG Suraksha Info Button Below Search Bar */}
-        <div className="w-full max-w-2xl mx-auto flex justify-center mt-3.5 sm:mt-4 mb-2 px-1 relative z-30">
+        <div className="w-full max-w-2xl mx-auto flex justify-center mt-3.5 sm:mt-4 mb-2 relative z-30">
           <a
             id="hero-ukg-assurance-btn"
             href="/ukg-assurance"
@@ -165,31 +165,28 @@ export const Hero: React.FC<HeroProps> = ({
                 onAssuranceClick();
               }
             }}
-            className="group w-full sm:w-auto sm:min-w-[460px] flex items-center justify-between gap-3 px-3.5 sm:px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#082A1E] via-[#0E3A2B] to-[#0A3123] dark:from-[#062117] dark:via-[#0D3829] dark:to-[#08291D] hover:from-[#0B3325] hover:via-[#124534] hover:to-[#0E3A2B] text-[#FAF9F6] border border-[#E5C158]/60 hover:border-[#F5DC7E] shadow-lg shadow-[#032D1F]/20 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer no-underline text-left"
+            className="group w-full sm:w-auto sm:min-w-[460px] flex items-center justify-between gap-2.5 sm:gap-3 px-3 sm:px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#082A1E] via-[#0E3A2B] to-[#0A3123] dark:from-[#062117] dark:via-[#0D3829] dark:to-[#08291D] hover:from-[#0B3325] hover:via-[#124534] hover:to-[#0E3A2B] text-[#FAF9F6] border border-[#E5C158]/60 hover:border-[#F5DC7E] shadow-lg shadow-[#032D1F]/20 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer no-underline text-left"
             title={
               isHindi
                 ? 'यूकेजी सुरक्षा: खरीदने से पहले प्रॉपर्टी दस्तावेज़ और साइट की जांच'
                 : 'UKG Suraksha: Verify Property Documents & Site Before You Buy'
             }
           >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#061D15] border border-[#E5C158]/45 flex items-center justify-center shadow-xs shrink-0">
-                <UKGSurakshaIcon className="w-[30px] h-[30px]" title="UKG Suraksha" />
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#061D15] border border-[#E5C158]/45 flex items-center justify-center shadow-xs shrink-0">
+                <UKGSurakshaIcon className="w-[26px] h-[26px] sm:w-[30px] sm:h-[30px]" title="UKG Suraksha" />
               </div>
 
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-[15px] leading-none font-black tracking-wide text-white whitespace-nowrap">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <span className="text-[13.5px] sm:text-[15px] leading-none font-black tracking-wide text-white whitespace-nowrap">
                     {isHindi ? 'यूकेजी सुरक्षा' : 'UKG Suraksha'}
                   </span>
-                  <span
-                    className="inline-flex items-center justify-center h-[19px] px-2 rounded-full bg-[#E5C158]/20 border border-[#E5C158]/55 text-[9.5px] font-extrabold uppercase tracking-[0.08em] leading-none text-[#F5DC7E] shrink-0 whitespace-nowrap"
-                    style={{ textIndent: isHindi ? '0' : '0.08em' }}
-                  >
+                  <span className="inline-flex items-center justify-center h-[18px] pl-[calc(0.45rem+0.08em)] pr-[0.45rem] rounded-full bg-[#E5C158]/20 border border-[#E5C158]/55 text-[8.5px] sm:text-[9px] font-extrabold uppercase tracking-[0.08em] leading-none text-[#F5DC7E] shrink-0 whitespace-nowrap">
                     {isHindi ? 'वेरीफाइड' : 'Verified'}
                   </span>
                 </div>
-                <p className="text-[11px] text-emerald-100/90 font-medium leading-snug truncate mt-1">
+                <p className="text-[10.5px] sm:text-[11px] text-emerald-100/90 font-medium leading-snug truncate mt-1">
                   {isHindi
                     ? 'खरीदने से पहले दस्तावेज़ व साइट जांच कराएं'
                     : 'Verify Documents & Site Before You Buy'}
@@ -197,9 +194,9 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
             </div>
 
-            <span className="shrink-0 inline-flex items-center justify-center gap-1 h-[32px] px-3 rounded-xl bg-gradient-to-r from-[#F5DC7E] to-[#C2A691] group-hover:brightness-105 text-[#032D1F] text-[11px] font-extrabold leading-none shadow-xs transition-all">
+            <span className="shrink-0 inline-flex items-center justify-center gap-1 h-[30px] sm:h-[32px] px-2.5 sm:px-3 rounded-xl bg-gradient-to-r from-[#F5DC7E] to-[#C2A691] group-hover:brightness-105 text-[#032D1F] text-[10.5px] sm:text-[11px] font-extrabold leading-none shadow-xs transition-all whitespace-nowrap">
               <span>{isHindi ? 'जानें' : 'Explore'}</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </span>
           </a>
         </div>
