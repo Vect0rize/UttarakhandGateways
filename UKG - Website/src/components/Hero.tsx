@@ -165,7 +165,7 @@ export const Hero: React.FC<HeroProps> = ({
                 onAssuranceClick();
               }
             }}
-            className="group w-full sm:w-auto sm:min-w-[460px] inline-flex items-center justify-between gap-3 sm:gap-4 px-3.5 sm:px-4 py-2.5 rounded-2xl sm:rounded-full bg-gradient-to-r from-[#082A1E] via-[#0E3A2B] to-[#0A3123] dark:from-[#062117] dark:via-[#0D3829] dark:to-[#08291D] hover:from-[#0B3325] hover:via-[#124534] hover:to-[#0E3A2B] text-[#FAF9F6] border border-[#E5C158]/60 hover:border-[#F5DC7E] shadow-lg shadow-[#032D1F]/20 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer no-underline text-left"
+            className="group w-full sm:w-auto sm:min-w-[460px] flex items-center justify-between gap-3 px-3.5 sm:px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#082A1E] via-[#0E3A2B] to-[#0A3123] dark:from-[#062117] dark:via-[#0D3829] dark:to-[#08291D] hover:from-[#0B3325] hover:via-[#124534] hover:to-[#0E3A2B] text-[#FAF9F6] border border-[#E5C158]/60 hover:border-[#F5DC7E] shadow-lg shadow-[#032D1F]/20 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer no-underline text-left"
             title={
               isHindi
                 ? 'यूकेजी सुरक्षा: खरीदने से पहले प्रॉपर्टी दस्तावेज़ और साइट की जांच'
@@ -173,28 +173,31 @@ export const Hero: React.FC<HeroProps> = ({
             }
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-full bg-[#061D15] border border-[#E5C158]/45 flex items-center justify-center shadow-sm shrink-0">
-                <UKGSurakshaIcon className="w-7 h-7" title="UKG Suraksha" />
+              <div className="w-10 h-10 rounded-xl bg-[#061D15] border border-[#E5C158]/45 flex items-center justify-center shadow-xs shrink-0">
+                <UKGSurakshaIcon className="w-[30px] h-[30px]" title="UKG Suraksha" />
               </div>
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm sm:text-base font-black tracking-wide text-white">
+                  <span className="text-[15px] leading-none font-black tracking-wide text-white whitespace-nowrap">
                     {isHindi ? 'यूकेजी सुरक्षा' : 'UKG Suraksha'}
                   </span>
-                  <span className="hidden min-[400px]:inline-block px-2 py-0.5 rounded-full bg-[#E5C158]/20 border border-[#E5C158]/55 text-[10px] font-extrabold uppercase tracking-wider text-[#F5DC7E]">
+                  <span
+                    className="inline-flex items-center justify-center h-[19px] px-2 rounded-full bg-[#E5C158]/20 border border-[#E5C158]/55 text-[9.5px] font-extrabold uppercase tracking-[0.08em] leading-none text-[#F5DC7E] shrink-0 whitespace-nowrap"
+                    style={{ textIndent: isHindi ? '0' : '0.08em' }}
+                  >
                     {isHindi ? 'वेरीफाइड' : 'Verified'}
                   </span>
                 </div>
-                <p className="text-[11px] sm:text-xs text-emerald-100/90 font-medium leading-snug truncate">
+                <p className="text-[11px] text-emerald-100/90 font-medium leading-snug truncate mt-1">
                   {isHindi
-                    ? 'खरीदने से पहले प्रॉपर्टी कागज़ात व साइट की जांच कराएं'
-                    : 'Verify Property Documents & Site Before You Buy'}
+                    ? 'खरीदने से पहले दस्तावेज़ व साइट जांच कराएं'
+                    : 'Verify Documents & Site Before You Buy'}
                 </p>
               </div>
             </div>
 
-            <span className="shrink-0 inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full bg-gradient-to-r from-[#F5DC7E] to-[#C2A691] group-hover:brightness-105 text-[#032D1F] text-[11px] sm:text-xs font-extrabold shadow-xs transition-all">
+            <span className="shrink-0 inline-flex items-center justify-center gap-1 h-[32px] px-3 rounded-xl bg-gradient-to-r from-[#F5DC7E] to-[#C2A691] group-hover:brightness-105 text-[#032D1F] text-[11px] font-extrabold leading-none shadow-xs transition-all">
               <span>{isHindi ? 'जानें' : 'Explore'}</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </span>
