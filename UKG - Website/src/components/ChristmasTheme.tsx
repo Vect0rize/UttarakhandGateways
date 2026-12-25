@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 /**
  * Single master switch for the seasonal Christmas theme.
@@ -17,31 +17,26 @@ interface FlakeSpec {
 }
 
 const SNOWFLAKES: FlakeSpec[] = [
-  { left: '2%',  size: 4, delay: '-1.0s', duration: '12s', opacity: 0.72 },
-  { left: '6%',  size: 6, delay: '-5.5s', duration: '15s', opacity: 0.55, desktopOnly: true },
-  { left: '10%', size: 3, delay: '-3.2s', duration: '14s', opacity: 0.65 },
-  { left: '15%', size: 5, delay: '-8.0s', duration: '11s', opacity: 0.78, star: true },
-  { left: '20%', size: 3, delay: '-2.1s', duration: '17s', opacity: 0.52 },
-  { left: '25%', size: 6, delay: '-6.8s', duration: '13s', opacity: 0.60, desktopOnly: true },
-  { left: '29%', size: 4, delay: '-9.4s', duration: '15s', opacity: 0.68 },
-  { left: '34%', size: 3, delay: '-1.7s', duration: '16s', opacity: 0.50, desktopOnly: true },
-  { left: '39%', size: 5, delay: '-4.6s', duration: '12s', opacity: 0.74 },
-  { left: '43%', size: 4, delay: '-10.2s', duration: '14s', opacity: 0.62, desktopOnly: true },
+  { left: '3%',  size: 4, delay: '-1.0s', duration: '12s', opacity: 0.72 },
+  { left: '8%',  size: 5, delay: '-5.5s', duration: '15s', opacity: 0.56, desktopOnly: true },
+  { left: '12%', size: 3, delay: '-3.2s', duration: '14s', opacity: 0.64 },
+  { left: '17%', size: 5, delay: '-8.0s', duration: '11s', opacity: 0.78, star: true },
+  { left: '22%', size: 3, delay: '-2.1s', duration: '17s', opacity: 0.52 },
+  { left: '27%', size: 5, delay: '-6.8s', duration: '13s', opacity: 0.60, desktopOnly: true },
+  { left: '32%', size: 4, delay: '-9.4s', duration: '15s', opacity: 0.66 },
+  { left: '37%', size: 3, delay: '-1.7s', duration: '16s', opacity: 0.50, desktopOnly: true },
+  { left: '42%', size: 5, delay: '-4.6s', duration: '12s', opacity: 0.74 },
   { left: '48%', size: 6, delay: '-2.8s', duration: '11s', opacity: 0.72, star: true },
-  { left: '52%', size: 3, delay: '-7.3s', duration: '16s', opacity: 0.54 },
-  { left: '57%', size: 4, delay: '-5.0s', duration: '13s', opacity: 0.66, desktopOnly: true },
-  { left: '61%', size: 5, delay: '-0.8s', duration: '12s', opacity: 0.76 },
-  { left: '66%', size: 3, delay: '-9.1s', duration: '17s', opacity: 0.50 },
-  { left: '70%', size: 6, delay: '-3.9s', duration: '14s', opacity: 0.62, desktopOnly: true },
-  { left: '75%', size: 4, delay: '-6.2s', duration: '11s', opacity: 0.72, star: true },
-  { left: '79%', size: 3, delay: '-11.0s', duration: '15s', opacity: 0.55 },
-  { left: '84%', size: 5, delay: '-2.4s', duration: '13s', opacity: 0.70, desktopOnly: true },
-  { left: '88%', size: 4, delay: '-8.5s', duration: '12s', opacity: 0.68 },
-  { left: '92%', size: 6, delay: '-4.1s', duration: '16s', opacity: 0.58 },
-  { left: '96%', size: 3, delay: '-7.7s', duration: '14s', opacity: 0.64 },
+  { left: '53%', size: 3, delay: '-7.3s', duration: '16s', opacity: 0.54 },
+  { left: '59%', size: 4, delay: '-5.0s', duration: '13s', opacity: 0.66, desktopOnly: true },
+  { left: '64%', size: 5, delay: '-0.8s', duration: '12s', opacity: 0.74 },
+  { left: '69%', size: 3, delay: '-9.1s', duration: '17s', opacity: 0.50 },
+  { left: '74%', size: 4, delay: '-6.2s', duration: '11s', opacity: 0.72, star: true },
+  { left: '79%', size: 3, delay: '-11.0s', duration: '15s', opacity: 0.55, desktopOnly: true },
+  { left: '84%', size: 5, delay: '-2.4s', duration: '13s', opacity: 0.70 },
+  { left: '89%', size: 4, delay: '-8.5s', duration: '12s', opacity: 0.68 },
+  { left: '94%', size: 5, delay: '-4.1s', duration: '16s', opacity: 0.58 },
 ];
-
-const BULB_COLORS = ['#F8E496', '#DC3E44', '#FFFFFF', '#2F9E6B', '#F0B646'];
 
 const CHRISTMAS_CSS = `
   @keyframes ukgSnowFall {
@@ -53,45 +48,61 @@ const CHRISTMAS_CSS = `
       opacity: var(--ukg-flake-opacity, 0.7);
     }
     50% {
-      transform: translate3d(18px, 50vh, 0) rotate(120deg);
+      transform: translate3d(16px, 50vh, 0) rotate(120deg);
     }
     92% {
       opacity: var(--ukg-flake-opacity, 0.7);
     }
     100% {
-      transform: translate3d(-14px, 103vh, 0) rotate(240deg);
+      transform: translate3d(-12px, 103vh, 0) rotate(240deg);
       opacity: 0;
     }
   }
 
-  @keyframes ukgLightTwinkle {
+  @keyframes ukgTreeTwinkle {
     0%, 100% {
-      opacity: 0.45;
+      opacity: 0.42;
       transform: scale(0.88);
     }
     50% {
       opacity: 1;
-      transform: scale(1.12);
+      transform: scale(1.18);
     }
   }
 
-  @keyframes ukgOrnamentSway {
-    0%, 100% {
-      transform: rotate(-3.2deg);
-    }
-    50% {
-      transform: rotate(3.2deg);
-    }
+  @keyframes ukgTreeShake {
+    0%   { transform: rotate(0deg); }
+    20%  { transform: rotate(-6deg); }
+    45%  { transform: rotate(5deg); }
+    70%  { transform: rotate(-3deg); }
+    88%  { transform: rotate(1.5deg); }
+    100% { transform: rotate(0deg); }
   }
 
-  @keyframes ukgStarShimmer {
+  @keyframes ukgStarPulse {
     0%, 100% {
-      opacity: 0.75;
-      transform: scale(0.94);
+      opacity: 0.8;
+      transform: scale(0.92);
     }
     50% {
       opacity: 1;
-      transform: scale(1.06);
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes ukgPomSway {
+    0%, 100% { transform: rotate(-2.5deg); }
+    50% { transform: rotate(2.5deg); }
+  }
+
+  @keyframes ukgSparkBurst {
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--sx), var(--sy), 0) scale(0.2);
     }
   }
 
@@ -100,7 +111,7 @@ const CHRISTMAS_CSS = `
     top: -14px;
     border-radius: 9999px;
     background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(235,245,255,0.75) 100%);
-    box-shadow: 0 0 6px rgba(14, 58, 43, 0.25);
+    box-shadow: 0 0 6px rgba(14, 58, 43, 0.24);
     animation: ukgSnowFall linear infinite;
     will-change: transform, opacity;
   }
@@ -114,7 +125,7 @@ const CHRISTMAS_CSS = `
     background: transparent !important;
     box-shadow: none !important;
     color: rgba(255, 255, 255, 0.92);
-    text-shadow: 0 0 5px rgba(14, 58, 43, 0.32);
+    text-shadow: 0 0 5px rgba(14, 58, 43, 0.30);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -123,86 +134,45 @@ const CHRISTMAS_CSS = `
   }
 
   .dark .ukg-snowflake-star {
-    color: rgba(255, 252, 240, 0.94);
+    color: rgba(255, 252, 240, 0.95);
     text-shadow: 0 0 6px rgba(248, 228, 150, 0.5);
   }
 
-  .ukg-xmas-bulb {
-    animation: ukgLightTwinkle ease-in-out infinite;
-    will-change: opacity, transform;
-  }
-
-  .ukg-ornament {
-    transform-origin: 50% 0%;
-    animation: ukgOrnamentSway ease-in-out infinite;
-    will-change: transform;
-  }
-
-  .ukg-star-shimmer {
+  .ukg-tree-bulb {
     transform-origin: center;
-    animation: ukgStarShimmer 2.8s ease-in-out infinite;
+    transform-box: fill-box;
+    animation: ukgTreeTwinkle 1.9s ease-in-out infinite;
+  }
+
+  .ukg-tree-star {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: ukgStarPulse 2.4s ease-in-out infinite;
+  }
+
+  .ukg-tree-shake {
+    transform-origin: 50% 92%;
+    animation: ukgTreeShake 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ukg-hat-sway {
+    transform-origin: 42% 88%;
+    animation: ukgPomSway 3.6s ease-in-out infinite;
+  }
+
+  .ukg-spark-dot {
+    animation: ukgSparkBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ukg-snowflake {
-      display: none !important;
-    }
-    .ukg-xmas-bulb,
-    .ukg-ornament,
-    .ukg-star-shimmer {
+    .ukg-snowflake { display: none !important; }
+    .ukg-tree-bulb, .ukg-tree-star, .ukg-tree-shake, .ukg-hat-sway, .ukg-spark-dot {
       animation: none !important;
-      opacity: 0.92 !important;
       transform: none !important;
+      opacity: 1 !important;
     }
   }
 `;
-
-export const ChristmasLightsBar: React.FC = () => {
-  if (!ENABLE_CHRISTMAS_THEME) return null;
-
-  const bulbCount = 30;
-  return (
-    <div
-      aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[14px] z-[70] pointer-events-none overflow-hidden select-none"
-    >
-      {/* Evergreen + gold garland cord */}
-      <div className="w-full h-[2px] bg-gradient-to-r from-[#0B3B28]/70 via-[#E5C158]/60 to-[#0B3B28]/70" />
-      <div className="w-full flex items-start justify-around px-0.5">
-        {Array.from({ length: bulbCount }).map((_, idx) => {
-          const color = BULB_COLORS[idx % BULB_COLORS.length];
-          const delay = `${((idx % 6) * 0.38).toFixed(2)}s`;
-          const duration = `${(2.0 + (idx % 3) * 0.5).toFixed(2)}s`;
-          const drop = idx % 3 === 0 ? '3px' : idx % 3 === 1 ? '5.5px' : '4px';
-          return (
-            <span
-              key={idx}
-              className={`ukg-xmas-bulb flex-col items-center shrink-0 ${
-                idx % 2 === 1 ? 'hidden sm:flex' : 'flex'
-              }`}
-              style={{
-                animationDelay: delay,
-                animationDuration: duration,
-              }}
-            >
-              <span
-                className="w-[1px] bg-[#C2A691]/70"
-                style={{ height: drop }}
-              />
-              <span
-                className="w-[5.5px] h-[7px] rounded-full"
-                style={{
-                  backgroundColor: color,
-                  boxShadow: `0 0 7px ${color}, 0 0 2px #fff`,
-                }}
-              />
-            </span>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
 
 export const ChristmasSnowfall: React.FC = () => {
   if (!ENABLE_CHRISTMAS_THEME) return null;
@@ -236,290 +206,252 @@ export const ChristmasSnowfall: React.FC = () => {
   );
 };
 
+/**
+ * Only renders the gentle snowfall globally (keeps the rest of the site clean).
+ */
 export const ChristmasThemeOverlay: React.FC = () => {
   if (!ENABLE_CHRISTMAS_THEME) return null;
 
   return (
     <>
       <style>{CHRISTMAS_CSS}</style>
-      <ChristmasLightsBar />
       <ChristmasSnowfall />
     </>
   );
 };
 
 /**
- * Full festive alpine-Christmas decoration for the Website/App Hero section:
- * - Draped pine boughs with ruby holly berries in top corners
- * - Swaying gold & ruby-red glass baubles on golden cords
- * - Snow-dusted pine tree silhouettes flanking the mountain horizon
- * - Crisp snow-frost rim along the bottom edge
+ * Playful plush Santa hat tilted cleanly on top of the "U" in "Uttarakhand".
  */
-export const HeroChristmasDecor: React.FC = () => {
+export const HeroSantaHat: React.FC<{ mini?: boolean }> = ({ mini = false }) => {
   if (!ENABLE_CHRISTMAS_THEME) return null;
 
   return (
-    <div
+    <svg
+      viewBox="0 0 64 52"
+      fill="none"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-10 overflow-hidden select-none"
+      className={`ukg-hat-sway pointer-events-none select-none absolute ${
+        mini
+          ? '-top-[10px] -left-[7px] w-[19px] h-[16px]'
+          : '-top-[15px] -left-[10px] min-[375px]:-top-[17px] min-[375px]:-left-[11px] sm:-top-[26px] sm:-left-[18px] md:-top-[32px] md:-left-[22px] lg:-top-[36px] lg:-left-[25px] w-[26px] h-[21px] min-[375px]:w-[30px] min-[375px]:h-[24px] sm:w-[46px] sm:h-[38px] md:w-[56px] md:h-[46px] lg:w-[64px] lg:h-[52px]'
+      }`}
     >
-      {/* Subtle warm festive glow behind hero title */}
-      <div
-        className="absolute left-1/2 top-[28%] -translate-x-1/2 -translate-y-1/2 w-[560px] h-[260px] rounded-full opacity-35 dark:opacity-25"
-        style={{
-          background:
-            'radial-gradient(ellipse at center, rgba(248,228,150,0.38) 0%, rgba(220,62,68,0.08) 45%, transparent 72%)',
-        }}
+      <defs>
+        <linearGradient id="ukgHatRed" x1="12" y1="8" x2="48" y2="38" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#EB4A52" />
+          <stop offset="55%" stopColor="#C92B34" />
+          <stop offset="100%" stopColor="#8E1920" />
+        </linearGradient>
+      </defs>
+      {/* Draped crimson hat body */}
+      <path
+        d="M8 38 C10 18, 22 6, 38 11 C46 13.5, 51 21, 54 27 C49 23, 44 21, 39 24 C38 29, 39 34, 38 38 Z"
+        fill="url(#ukgHatRed)"
       />
-
-      {/* Top-Left Pine Bough & Holly Garland */}
-      <svg
-        viewBox="0 0 220 130"
-        fill="none"
-        className="absolute top-[52px] sm:top-[62px] left-0 w-[135px] sm:w-[210px] h-auto opacity-90"
-      >
-        <path d="M-4 6 Q48 16 112 42 Q154 58 196 48" stroke="#124731" strokeWidth="5" strokeLinecap="round" />
-        <path d="M-4 14 Q42 32 88 74" stroke="#0D3624" strokeWidth="4" strokeLinecap="round" />
-        {/* Pine needles */}
-        {[
-          'M12 10 L6 28', 'M24 14 L22 34', 'M38 18 L34 38', 'M52 24 L46 44',
-          'M66 30 L58 50', 'M82 36 L74 56', 'M98 42 L90 60', 'M116 46 L112 63',
-          'M134 50 L132 66', 'M152 52 L152 67', 'M172 52 L176 66',
-          'M16 20 L34 10', 'M36 26 L54 14', 'M58 32 L76 20', 'M82 38 L100 26',
-          'M108 44 L126 32', 'M136 48 L154 36', 'M162 49 L178 38',
-          'M18 28 L8 46', 'M32 38 L22 56', 'M48 48 L38 66', 'M64 58 L54 74',
-        ].map((d, i) => (
-          <path key={i} d={d} stroke={i % 2 === 0 ? '#1C6B49' : '#268057'} strokeWidth="2.4" strokeLinecap="round" />
-        ))}
-        {/* Frost highlight flecks */}
-        <circle cx="28" cy="14" r="1.4" fill="#fff" fillOpacity="0.7" />
-        <circle cx="64" cy="28" r="1.5" fill="#fff" fillOpacity="0.65" />
-        <circle cx="110" cy="40" r="1.3" fill="#fff" fillOpacity="0.7" />
-        <circle cx="152" cy="48" r="1.4" fill="#fff" fillOpacity="0.65" />
-        {/* Ruby Holly Berry Clusters */}
-        <g>
-          <circle cx="32" cy="24" r="4" fill="#D1363E" />
-          <circle cx="39" cy="27" r="3.6" fill="#E34B52" />
-          <circle cx="34" cy="31" r="3.4" fill="#B52A31" />
-          <circle cx="31" cy="22.8" r="1.1" fill="#FFD1D3" fillOpacity="0.8" />
-        </g>
-        <g>
-          <circle cx="96" cy="44" r="3.8" fill="#D1363E" />
-          <circle cx="102.5" cy="47.5" r="3.4" fill="#E34B52" />
-          <circle cx="98" cy="51" r="3.2" fill="#B52A31" />
-          <circle cx="95" cy="42.8" r="1" fill="#FFD1D3" fillOpacity="0.8" />
-        </g>
-        <circle cx="150" cy="52" r="3.4" fill="#F2CB61" />
-        <circle cx="149" cy="50.8" r="1" fill="#FFF7D6" />
-      </svg>
-
-      {/* Top-Right Pine Bough & Holly Garland (mirrored) */}
-      <svg
-        viewBox="0 0 220 130"
-        fill="none"
-        className="absolute top-[52px] sm:top-[62px] right-0 w-[135px] sm:w-[210px] h-auto opacity-90 -scale-x-100"
-      >
-        <path d="M-4 6 Q48 16 112 42 Q154 58 196 48" stroke="#124731" strokeWidth="5" strokeLinecap="round" />
-        <path d="M-4 14 Q42 32 88 74" stroke="#0D3624" strokeWidth="4" strokeLinecap="round" />
-        {[
-          'M12 10 L6 28', 'M24 14 L22 34', 'M38 18 L34 38', 'M52 24 L46 44',
-          'M66 30 L58 50', 'M82 36 L74 56', 'M98 42 L90 60', 'M116 46 L112 63',
-          'M134 50 L132 66', 'M152 52 L152 67', 'M172 52 L176 66',
-          'M16 20 L34 10', 'M36 26 L54 14', 'M58 32 L76 20', 'M82 38 L100 26',
-          'M108 44 L126 32', 'M136 48 L154 36', 'M162 49 L178 38',
-          'M18 28 L8 46', 'M32 38 L22 56', 'M48 48 L38 66', 'M64 58 L54 74',
-        ].map((d, i) => (
-          <path key={i} d={d} stroke={i % 2 === 0 ? '#1C6B49' : '#268057'} strokeWidth="2.4" strokeLinecap="round" />
-        ))}
-        <circle cx="28" cy="14" r="1.4" fill="#fff" fillOpacity="0.7" />
-        <circle cx="64" cy="28" r="1.5" fill="#fff" fillOpacity="0.65" />
-        <circle cx="110" cy="40" r="1.3" fill="#fff" fillOpacity="0.7" />
-        <circle cx="152" cy="48" r="1.4" fill="#fff" fillOpacity="0.65" />
-        <g>
-          <circle cx="32" cy="24" r="4" fill="#D1363E" />
-          <circle cx="39" cy="27" r="3.6" fill="#E34B52" />
-          <circle cx="34" cy="31" r="3.4" fill="#B52A31" />
-          <circle cx="31" cy="22.8" r="1.1" fill="#FFD1D3" fillOpacity="0.8" />
-        </g>
-        <g>
-          <circle cx="96" cy="44" r="3.8" fill="#D1363E" />
-          <circle cx="102.5" cy="47.5" r="3.4" fill="#E34B52" />
-          <circle cx="98" cy="51" r="3.2" fill="#B52A31" />
-          <circle cx="95" cy="42.8" r="1" fill="#FFD1D3" fillOpacity="0.8" />
-        </g>
-        <circle cx="150" cy="52" r="3.4" fill="#F2CB61" />
-        <circle cx="149" cy="50.8" r="1" fill="#FFF7D6" />
-      </svg>
-
-      {/* Hanging Glass Baubles (Left) */}
-      <div
-        className="ukg-ornament hidden sm:flex flex-col items-center absolute top-[62px] left-[74px] md:left-[120px]"
-        style={{ animationDuration: '4.1s' }}
-      >
-        <span className="w-[1px] h-14 bg-gradient-to-b from-[#E5C158]/80 to-[#F8E496]" />
-        <span className="w-2.5 h-1.5 rounded-t-xs bg-[#E5C158] border border-[#8E6F36]/70" />
-        <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#F05B61] via-[#C92B34] to-[#7B151C] shadow-[0_6px_16px_rgba(201,43,52,0.45)] border border-[#FFD6D8]/35 relative">
-          <span className="absolute top-1 left-1.5 w-2 h-1.5 rounded-full bg-white/55 blur-[0.5px]" />
-        </span>
-      </div>
-
-      <div
-        className="ukg-ornament hidden md:flex flex-col items-center absolute top-[66px] left-[168px]"
-        style={{ animationDuration: '4.8s', animationDelay: '-1.4s' }}
-      >
-        <span className="w-[1px] h-9 bg-gradient-to-b from-[#E5C158]/80 to-[#F8E496]" />
-        <span className="w-2 h-1.5 rounded-t-xs bg-[#D4AF5A]" />
-        <span className="w-5 h-5 rounded-full bg-gradient-to-br from-[#FFF2B8] via-[#E5C158] to-[#9E7628] shadow-[0_5px_14px_rgba(229,193,88,0.45)] border border-white/45 relative">
-          <span className="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-white/65" />
-        </span>
-      </div>
-
-      {/* Hanging Glass Baubles (Right) */}
-      <div
-        className="ukg-ornament hidden sm:flex flex-col items-center absolute top-[62px] right-[74px] md:right-[120px]"
-        style={{ animationDuration: '4.4s', animationDelay: '-0.8s' }}
-      >
-        <span className="w-[1px] h-14 bg-gradient-to-b from-[#E5C158]/80 to-[#F8E496]" />
-        <span className="w-2.5 h-1.5 rounded-t-xs bg-[#E5C158] border border-[#8E6F36]/70" />
-        <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#FFF2B8] via-[#E5C158] to-[#9E7628] shadow-[0_6px_16px_rgba(229,193,88,0.45)] border border-white/45 relative">
-          <span className="absolute top-1 left-1.5 w-2 h-1.5 rounded-full bg-white/65 blur-[0.5px]" />
-        </span>
-      </div>
-
-      <div
-        className="ukg-ornament hidden md:flex flex-col items-center absolute top-[66px] right-[168px]"
-        style={{ animationDuration: '5.1s', animationDelay: '-2.1s' }}
-      >
-        <span className="w-[1px] h-9 bg-gradient-to-b from-[#E5C158]/80 to-[#F8E496]" />
-        <span className="w-2 h-1.5 rounded-t-xs bg-[#D4AF5A]" />
-        <span className="w-5 h-5 rounded-full bg-gradient-to-br from-[#F05B61] via-[#C92B34] to-[#7B151C] shadow-[0_5px_14px_rgba(201,43,52,0.45)] border border-[#FFD6D8]/35 relative">
-          <span className="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-white/55" />
-        </span>
-      </div>
-
-      {/* Snow-Dusted Pine Trees Flanking Bottom Mountain Horizon */}
-      <svg
-        viewBox="0 0 120 120"
-        fill="none"
-        className="hidden sm:block absolute bottom-6 left-2 md:left-8 w-20 md:w-28 h-auto opacity-65 dark:opacity-80"
-      >
-        <polygon points="36,16 14,56 58,56" fill="#0F4731" />
-        <polygon points="36,36 10,82 62,82" fill="#0B3927" />
-        <polygon points="36,58 6,108 66,108" fill="#082C1E" />
-        <rect x="31" y="108" width="10" height="10" fill="#4A3222" />
-        {/* Snow tips */}
-        <path d="M36 16 L26 34 Q36 30 46 34 Z" fill="#F4F7FA" fillOpacity="0.88" />
-        <path d="M22 46 Q36 42 50 46 L54 54 Q36 48 18 54 Z" fill="#F4F7FA" fillOpacity="0.72" />
-        <path d="M16 72 Q36 67 56 72 L60 80 Q36 74 12 80 Z" fill="#F4F7FA" fillOpacity="0.58" />
-        {/* Tree topper star & tiny glowing ornaments */}
-        <circle cx="36" cy="14" r="3" fill="#F8E496" className="ukg-star-shimmer" />
-        <circle cx="28" cy="52" r="2.2" fill="#E0464E" />
-        <circle cx="44" cy="68" r="2.2" fill="#F8E496" />
-        <circle cx="26" cy="88" r="2.2" fill="#F8E496" />
-        <circle cx="46" cy="96" r="2.2" fill="#E0464E" />
-
-        {/* Secondary smaller pine */}
-        <polygon points="84,48 68,78 100,78" fill="#134E36" />
-        <polygon points="84,66 64,104 104,104" fill="#0B3927" />
-        <rect x="80" y="104" width="8" height="12" fill="#4A3222" />
-        <path d="M84 48 L76 62 Q84 58 92 62 Z" fill="#F4F7FA" fillOpacity="0.8" />
-        <circle cx="84" cy="46" r="2.2" fill="#F8E496" />
-        <circle cx="78" cy="88" r="1.8" fill="#E0464E" />
-        <circle cx="91" cy="76" r="1.8" fill="#F8E496" />
-      </svg>
-
-      <svg
-        viewBox="0 0 120 120"
-        fill="none"
-        className="hidden sm:block absolute bottom-6 right-2 md:right-8 w-20 md:w-28 h-auto opacity-65 dark:opacity-80 -scale-x-100"
-      >
-        <polygon points="36,16 14,56 58,56" fill="#0F4731" />
-        <polygon points="36,36 10,82 62,82" fill="#0B3927" />
-        <polygon points="36,58 6,108 66,108" fill="#082C1E" />
-        <rect x="31" y="108" width="10" height="10" fill="#4A3222" />
-        <path d="M36 16 L26 34 Q36 30 46 34 Z" fill="#F4F7FA" fillOpacity="0.88" />
-        <path d="M22 46 Q36 42 50 46 L54 54 Q36 48 18 54 Z" fill="#F4F7FA" fillOpacity="0.72" />
-        <path d="M16 72 Q36 67 56 72 L60 80 Q36 74 12 80 Z" fill="#F4F7FA" fillOpacity="0.58" />
-        <circle cx="36" cy="14" r="3" fill="#F8E496" className="ukg-star-shimmer" />
-        <circle cx="28" cy="52" r="2.2" fill="#E0464E" />
-        <circle cx="44" cy="68" r="2.2" fill="#F8E496" />
-        <circle cx="26" cy="88" r="2.2" fill="#F8E496" />
-        <circle cx="46" cy="96" r="2.2" fill="#E0464E" />
-
-        <polygon points="84,48 68,78 100,78" fill="#134E36" />
-        <polygon points="84,66 64,104 104,104" fill="#0B3927" />
-        <rect x="80" y="104" width="8" height="12" fill="#4A3222" />
-        <path d="M84 48 L76 62 Q84 58 92 62 Z" fill="#F4F7FA" fillOpacity="0.8" />
-        <circle cx="84" cy="46" r="2.2" fill="#F8E496" />
-        <circle cx="78" cy="88" r="1.8" fill="#E0464E" />
-        <circle cx="91" cy="76" r="1.8" fill="#F8E496" />
-      </svg>
-    </div>
+      {/* Subtle velvet highlight */}
+      <path
+        d="M15 30 C17 18, 24 12, 33 13"
+        stroke="#FF9EA3"
+        strokeOpacity="0.45"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      {/* Plush white fur brim */}
+      <rect x="4" y="34" width="38" height="10" rx="5" fill="#F8FAFC" stroke="#D7E0E8" strokeWidth="1" />
+      <circle cx="11" cy="39" r="3.2" fill="#FFFFFF" />
+      <circle cx="23" cy="39.5" r="3.5" fill="#FFFFFF" />
+      <circle cx="35" cy="39" r="3.2" fill="#FFFFFF" />
+      {/* Fluffy pom-pom */}
+      <circle cx="54.5" cy="27.5" r="6" fill="#F8FAFC" stroke="#D7E0E8" strokeWidth="1" />
+      <circle cx="52.8" cy="25.8" r="2.2" fill="#FFFFFF" />
+    </svg>
   );
 };
 
 /**
- * Compact festive holly & bauble accent for the top corners of the Mobile App Home hero area.
+ * Delicate sculpted Himalayan snow caps resting along the upper contour of hero text.
  */
-export const MobileHomeChristmasDecor: React.FC = () => {
+export const HeroTextSnowCap: React.FC<{ variant?: 'left' | 'right' }> = ({ variant = 'left' }) => {
   if (!ENABLE_CHRISTMAS_THEME) return null;
 
   return (
-    <div
+    <svg
+      viewBox="0 0 180 18"
+      fill="none"
+      preserveAspectRatio="none"
       aria-hidden="true"
-      className="pointer-events-none absolute top-0 left-0 right-0 h-14 overflow-hidden z-10 select-none"
+      className="pointer-events-none select-none absolute -top-[3px] sm:-top-[5px] left-1 right-1 h-[7px] sm:h-[11px] md:h-[13px] w-[calc(100%-8px)] opacity-90"
     >
-      {/* Left pine corner sprig */}
-      <svg viewBox="0 0 110 56" fill="none" className="absolute top-0 left-0 w-[86px] h-auto opacity-90">
-        <path d="M-2 2 Q28 10 64 26 Q86 34 102 28" stroke="#134E36" strokeWidth="3.2" strokeLinecap="round" />
-        {['M10 6 L6 18', 'M22 10 L18 22', 'M34 14 L30 26', 'M48 20 L44 31', 'M62 24 L60 35', 'M78 28 L80 37'].map(
-          (d, i) => (
-            <path key={i} d={d} stroke={i % 2 === 0 ? '#1C6B49' : '#268057'} strokeWidth="2" strokeLinecap="round" />
-          )
-        )}
-        <circle cx="24" cy="14" r="3" fill="#D1363E" />
-        <circle cx="29.5" cy="16.5" r="2.6" fill="#E34B52" />
-        <circle cx="64" cy="24" r="2.4" fill="#F2CB61" />
-      </svg>
-      {/* Right pine corner sprig */}
-      <svg viewBox="0 0 110 56" fill="none" className="absolute top-0 right-0 w-[86px] h-auto opacity-90 -scale-x-100">
-        <path d="M-2 2 Q28 10 64 26 Q86 34 102 28" stroke="#134E36" strokeWidth="3.2" strokeLinecap="round" />
-        {['M10 6 L6 18', 'M22 10 L18 22', 'M34 14 L30 26', 'M48 20 L44 31', 'M62 24 L60 35', 'M78 28 L80 37'].map(
-          (d, i) => (
-            <path key={i} d={d} stroke={i % 2 === 0 ? '#1C6B49' : '#268057'} strokeWidth="2" strokeLinecap="round" />
-          )
-        )}
-        <circle cx="24" cy="14" r="3" fill="#D1363E" />
-        <circle cx="29.5" cy="16.5" r="2.6" fill="#E34B52" />
-        <circle cx="64" cy="24" r="2.4" fill="#F2CB61" />
-      </svg>
-    </div>
+      {variant === 'left' ? (
+        <path
+          d="M6 12 Q18 3 34 9 Q46 13 58 6 Q74 1 92 9 Q106 14 122 5 Q140 1 156 8 Q166 13 176 9 L176 15 Q162 17 148 14 Q128 17 110 14 Q86 18 62 13 Q36 17 12 15 Z"
+          fill="#F6F9FC"
+        />
+      ) : (
+        <path
+          d="M4 11 Q22 2 42 8 Q58 13 78 5 Q96 1 116 9 Q136 14 156 6 Q168 3 176 10 L176 15 Q158 17 140 14 Q112 18 84 14 Q52 17 22 14 Z"
+          fill="#F6F9FC"
+        />
+      )}
+    </svg>
   );
 };
 
+const LIGHT_MODES = [
+  { name: 'Warm Gold',       colors: ['#FFF4BA', '#E5C158', '#FFD97A', '#FFFFFF'] },
+  { name: 'Classic Festive', colors: ['#F04A52', '#F8E496', '#33C784', '#FFFFFF'] },
+  { name: 'Himalayan Frost', colors: ['#A8E6FF', '#FFFFFF', '#D6ECFF', '#E5C158'] },
+];
+
+const BULB_COORDS = [
+  { x: 25, y: 27, d: '0.0s' },
+  { x: 36, y: 31, d: '0.4s' },
+  { x: 21, y: 42, d: '0.8s' },
+  { x: 32, y: 45, d: '1.2s' },
+  { x: 42, y: 42, d: '0.2s' },
+  { x: 17, y: 58, d: '0.6s' },
+  { x: 29, y: 61, d: '1.0s' },
+  { x: 41, y: 59, d: '1.4s' },
+  { x: 47, y: 63, d: '0.3s' },
+];
+
+const SPARKS = [
+  { sx: '-24px', sy: '-20px', color: '#FFF4BA' },
+  { sx: '24px',  sy: '-22px', color: '#E5C158' },
+  { sx: '-28px', sy: '4px',   color: '#F04A52' },
+  { sx: '28px',  sy: '6px',   color: '#A8E6FF' },
+  { sx: '0px',   sy: '-30px', color: '#FFFFFF' },
+  { sx: '-14px', sy: '-28px', color: '#33C784' },
+  { sx: '16px',  sy: '-26px', color: '#FFF4BA' },
+];
+
 /**
- * Tiny shimmering North Star emblem placed gently above the hero wordmark.
+ * Innovative interactive snow-dusted alpine Christmas tree.
+ * Click/tap to gently shake it, emit sparkles, and cycle its twinkling light mode!
  */
-export const ChristmasHeroStar: React.FC = () => {
+export const InteractiveChristmasTree: React.FC<{ mini?: boolean }> = ({ mini = false }) => {
+  const [modeIdx, setModeIdx] = useState(0);
+  const [burstKey, setBurstKey] = useState(0);
+
   if (!ENABLE_CHRISTMAS_THEME) return null;
 
+  const mode = LIGHT_MODES[modeIdx];
+
+  const handleInteract = (e: React.MouseEvent | React.KeyboardEvent) => {
+    e.stopPropagation();
+    setModeIdx((prev) => (prev + 1) % LIGHT_MODES.length);
+    setBurstKey((prev) => prev + 1);
+  };
+
   return (
-    <div aria-hidden="true" className="flex items-center justify-center gap-2 mb-1 sm:mb-1.5 pointer-events-none select-none">
-      <span className="w-6 sm:w-10 h-px bg-gradient-to-r from-transparent to-[#E5C158]/70" />
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="ukg-star-shimmer">
-        <path
-          d="M12 1.5 L14.1 9.1 L22 12 L14.1 14.9 L12 22.5 L9.9 14.9 L2 12 L9.9 9.1 Z"
-          fill="url(#ukgXmasStarGrad)"
-        />
+    <span
+      role="button"
+      tabIndex={0}
+      onClick={handleInteract}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleInteract(e);
+        }
+      }}
+      title={`Tap tree to change lights (${mode.name})`}
+      aria-label={`Interactive Christmas tree — current lights: ${mode.name}. Activate to change lights.`}
+      className={`relative inline-flex items-end justify-center shrink-0 cursor-pointer select-none focus:outline-none group ${
+        mini
+          ? 'w-[22px] h-[27px] ml-1 -mb-[2px]'
+          : 'w-[28px] h-[36px] min-[375px]:w-[32px] min-[375px]:h-[41px] sm:w-[48px] sm:h-[60px] md:w-[58px] md:h-[72px] lg:w-[68px] lg:h-[84px] ml-0.5 sm:ml-1.5 -mb-0.5 sm:-mb-1'
+      }`}
+    >
+      {/* Sparkle burst on click/tap */}
+      {burstKey > 0 && (
+        <span key={burstKey} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[45%]">
+          {SPARKS.map((sp, idx) => (
+            <span
+              key={idx}
+              className="ukg-spark-dot absolute w-1.5 h-1.5 rounded-full"
+              style={
+                {
+                  backgroundColor: sp.color,
+                  boxShadow: `0 0 6px ${sp.color}`,
+                  '--sx': sp.sx,
+                  '--sy': sp.sy,
+                } as React.CSSProperties
+              }
+            />
+          ))}
+        </span>
+      )}
+
+      <svg
+        key={burstKey > 0 ? `shake-${burstKey}` : 'idle'}
+        viewBox="0 0 64 82"
+        fill="none"
+        className={`w-full h-full overflow-visible drop-shadow-[0_4px_10px_rgba(3,45,31,0.35)] transition-transform duration-200 group-hover:scale-105 ${
+          burstKey > 0 ? 'ukg-tree-shake' : ''
+        }`}
+      >
         <defs>
-          <linearGradient id="ukgXmasStarGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFF5C8" />
+          <linearGradient id={`ukgPineTierTop-${mini ? 'm' : 'h'}`} x1="32" y1="14" x2="32" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#1D7A52" />
+            <stop offset="100%" stopColor="#0E4A32" />
+          </linearGradient>
+          <linearGradient id={`ukgPineTierMid-${mini ? 'm' : 'h'}`} x1="32" y1="28" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#176644" />
+            <stop offset="100%" stopColor="#0A3A27" />
+          </linearGradient>
+          <linearGradient id={`ukgPineTierLow-${mini ? 'm' : 'h'}`} x1="32" y1="42" x2="32" y2="70" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#125438" />
+            <stop offset="100%" stopColor="#072D1E" />
+          </linearGradient>
+          <linearGradient id={`ukgTreeStarGrad-${mini ? 'm' : 'h'}`} x1="25" y1="2" x2="39" y2="18" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFF8D2" />
             <stop offset="55%" stopColor="#E5C158" />
-            <stop offset="100%" stopColor="#C28F3A" />
+            <stop offset="100%" stopColor="#B8862D" />
           </linearGradient>
         </defs>
+
+        {/* Ground snow mound */}
+        <ellipse cx="32" cy="76" rx="22" ry="4.5" fill="#F2F6FA" fillOpacity="0.88" />
+        {/* Trunk */}
+        <rect x="27.5" y="67" width="9" height="10" rx="1.8" fill="#5D3E29" />
+
+        {/* Lower pine tier */}
+        <path d="M32 41 L8 69 Q32 73 56 69 Z" fill={`url(#ukgPineTierLow-${mini ? 'm' : 'h'})`} />
+        <path d="M16 61 Q32 58 48 61 L51 66 Q32 62 13 66 Z" fill="#F4F8FB" fillOpacity="0.34" />
+        {/* Middle pine tier */}
+        <path d="M32 27 L12 52 Q32 56 52 52 Z" fill={`url(#ukgPineTierMid-${mini ? 'm' : 'h'})`} />
+        <path d="M19 45 Q32 42 45 45 L48 49 Q32 46 16 49 Z" fill="#F4F8FB" fillOpacity="0.45" />
+        {/* Top pine tier */}
+        <path d="M32 14 L17 36 Q32 39 47 36 Z" fill={`url(#ukgPineTierTop-${mini ? 'm' : 'h'})`} />
+        {/* Top snow cap */}
+        <path d="M32 14 L24 25 Q32 22 40 25 Z" fill="#F8FBFE" fillOpacity="0.88" />
+
+        {/* Delicate golden garland swoops */}
+        <path d="M21 31 Q32 36 42 30" stroke="#E5C158" strokeOpacity="0.65" strokeWidth="1.2" strokeLinecap="round" fill="none" />
+        <path d="M16 47 Q32 53 47 45" stroke="#E5C158" strokeOpacity="0.65" strokeWidth="1.3" strokeLinecap="round" fill="none" />
+        <path d="M12 62 Q32 69 51 61" stroke="#E5C158" strokeOpacity="0.65" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+
+        {/* Twinkling fairy-light bulbs (color-cycled on tap!) */}
+        {BULB_COORDS.map((b, i) => {
+          const col = mode.colors[i % mode.colors.length];
+          return (
+            <g key={`${modeIdx}-${i}`}>
+              <circle cx={b.x} cy={b.y} r={mini ? '3.4' : '4.2'} fill={col} fillOpacity="0.28" className="ukg-tree-bulb" style={{ animationDelay: b.d }} />
+              <circle cx={b.x} cy={b.y} r={mini ? '1.9' : '2.2'} fill={col} className="ukg-tree-bulb" style={{ animationDelay: b.d }} />
+            </g>
+          );
+        })}
+
+        {/* Glowing North Star topper */}
+        <g className="ukg-tree-star">
+          <circle cx="32" cy="10" r="8" fill="#FFF2B2" fillOpacity="0.24" />
+          <path
+            d="M32 1.5 L34.2 7.8 L40.5 10 L34.2 12.2 L32 18.5 L29.8 12.2 L23.5 10 L29.8 7.8 Z"
+            fill={`url(#ukgTreeStarGrad-${mini ? 'm' : 'h'})`}
+          />
+        </g>
       </svg>
-      <span className="w-6 sm:w-10 h-px bg-gradient-to-l from-transparent to-[#E5C158]/70" />
-    </div>
+    </span>
   );
 };

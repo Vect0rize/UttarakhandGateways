@@ -3,7 +3,7 @@ import { ArrowRight, Plus } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { isNativeAndroidApp } from '../config/apiConfig';
 import { UKGSurakshaIcon } from './UKGSurakshaIcon';
-import { ChristmasHeroStar, HeroChristmasDecor } from './ChristmasTheme';
+import { HeroSantaHat, HeroTextSnowCap, InteractiveChristmasTree } from './ChristmasTheme';
 
 interface HeroProps {
   onSellClick: () => void;
@@ -37,20 +37,22 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Solid Color Backdrop: Oaken Chalk Ivory in Light Mode & Deep Forest Evergreen in Dark Mode */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#eaece8] via-[#f2f3f0] to-[#f1f2ef] dark:from-[#0E3A2B] dark:via-[#082F21] dark:to-[#032D1F] z-0 overflow-hidden" />
 
-      {/* Festive Alpine-Christmas Hero Decorations (pine garlands, baubles, trees) */}
-      <HeroChristmasDecor />
-
       {/* Main Hero Content Container */}
       <div className="relative z-30 max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center w-full">
         
-        {/* Hero Title: Balanced prominent scale across mobile and desktop */}
-        <div className="relative w-full flex flex-col items-center pt-1 sm:pt-2">
-          <ChristmasHeroStar />
-          <h1 className="font-serif-luxury text-[26px] min-[375px]:text-[30px] sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-[0.025em] text-[#0E3A2B] dark:text-[#F4F3EF] drop-shadow-md leading-tight text-center flex items-center justify-center gap-1.5 sm:gap-3 whitespace-nowrap">
-            <span>Uttarakhand</span>
-            <span className="italic text-[#AA8F7C] dark:text-[#C2A691]">
+        {/* Hero Title: Festive Decorated Wordmark + Interactive Twinkling Christmas Tree */}
+        <div className="relative w-full flex flex-col items-center pt-5 sm:pt-7">
+          <h1 className="font-serif-luxury text-[24px] min-[375px]:text-[28px] sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-[0.025em] text-[#0E3A2B] dark:text-[#F4F3EF] drop-shadow-md leading-tight text-center flex items-center justify-center gap-1.5 sm:gap-3 whitespace-nowrap">
+            <span className="relative inline-block">
+              <HeroSantaHat />
+              <HeroTextSnowCap variant="left" />
+              Uttarakhand
+            </span>
+            <span className="relative inline-block italic text-[#AA8F7C] dark:text-[#C2A691]">
+              <HeroTextSnowCap variant="right" />
               Gateways
             </span>
+            <InteractiveChristmasTree />
           </h1>
         </div>
 
