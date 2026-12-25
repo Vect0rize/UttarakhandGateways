@@ -3,6 +3,7 @@ import { ArrowRight, Plus } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { isNativeAndroidApp } from '../config/apiConfig';
 import { UKGSurakshaIcon } from './UKGSurakshaIcon';
+import { ChristmasGreetingPill } from './ChristmasTheme';
 
 interface HeroProps {
   onSellClick: () => void;
@@ -41,6 +42,7 @@ export const Hero: React.FC<HeroProps> = ({
         
         {/* Hero Title: Balanced prominent scale across mobile and desktop */}
         <div className="relative w-full flex flex-col items-center pt-1 sm:pt-2">
+          <ChristmasGreetingPill />
           <h1 className="font-serif-luxury text-[26px] min-[375px]:text-[30px] sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-[0.025em] text-[#0E3A2B] dark:text-[#F4F3EF] drop-shadow-md leading-tight text-center flex items-center justify-center gap-1.5 sm:gap-3 whitespace-nowrap">
             <span>Uttarakhand</span>
             <span className="italic text-[#AA8F7C] dark:text-[#C2A691]">

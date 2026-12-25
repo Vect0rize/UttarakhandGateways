@@ -21,6 +21,7 @@ import { PropertyCalculator } from './components/PropertyCalculator';
 import { InboxPage } from './components/InboxPage';
 import { AiChatbot } from './components/AiChatbot';
 import { BackToTopButton } from './components/BackToTopButton';
+import { ChristmasThemeOverlay } from './components/ChristmasTheme';
 import { ChatConfirmationModal } from './components/ChatConfirmationModal';
 import { 
   RotateCcw, 
@@ -2151,6 +2152,9 @@ export default function App() {
           <rect width="100%" height="100%" fill="url(#topo-contours)" />
         </svg>
       </div>
+
+      {/* Subtle Lite Christmas Theme Overlay (lights bar + gentle CSS snowfall) */}
+      <ChristmasThemeOverlay />
 
       {/* Navigation Bar with Theme Toggle, Common List CTA, Inbox, and 3-lines menu at corner */}
       <Navbar
