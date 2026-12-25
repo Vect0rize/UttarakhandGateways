@@ -50,9 +50,8 @@ export const Hero: React.FC<HeroProps> = ({
             </span>
             <span className="relative inline-block italic text-[#AA8F7C] dark:text-[#C2A691]">
               <HeroTextSnowCap variant="right" />
-              Gateways
+              G<InteractiveChristmasTree inlineLetter />teways
             </span>
-            <InteractiveChristmasTree />
           </h1>
         </div>
 

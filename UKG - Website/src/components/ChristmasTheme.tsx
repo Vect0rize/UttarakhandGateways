@@ -330,11 +330,16 @@ const SPARKS = [
  * Innovative interactive snow-dusted alpine Christmas tree.
  * Click/tap to gently shake it, emit sparkles, and cycle its twinkling light mode!
  */
-export const InteractiveChristmasTree: React.FC<{ mini?: boolean }> = ({ mini = false }) => {
+export const InteractiveChristmasTree: React.FC<{ mini?: boolean; inlineLetter?: boolean }> = ({
+  mini = false,
+  inlineLetter = false,
+}) => {
   const [modeIdx, setModeIdx] = useState(0);
   const [burstKey, setBurstKey] = useState(0);
 
-  if (!ENABLE_CHRISTMAS_THEME) return null;
+  if (!ENABLE_CHRISTMAS_THEME) {
+    return inlineLetter ? <>a</> : null;
+  }
 
   const mode = LIGHT_MODES[modeIdx];
 
@@ -356,13 +361,18 @@ export const InteractiveChristmasTree: React.FC<{ mini?: boolean }> = ({ mini = 
         }
       }}
       title={`Tap tree to change lights (${mode.name})`}
-      aria-label={`Interactive Christmas tree — current lights: ${mode.name}. Activate to change lights.`}
-      className={`relative inline-flex items-end justify-center shrink-0 cursor-pointer select-none focus:outline-none group ${
-        mini
-          ? 'w-[22px] h-[27px] ml-1 -mb-[2px]'
-          : 'w-[28px] h-[36px] min-[375px]:w-[32px] min-[375px]:h-[41px] sm:w-[48px] sm:h-[60px] md:w-[58px] md:h-[72px] lg:w-[68px] lg:h-[84px] ml-0.5 sm:ml-1.5 -mb-0.5 sm:-mb-1'
+      aria-label={`a (interactive Christmas tree — current lights: ${mode.name})`}
+      className={`relative inline-flex items-baseline justify-center shrink-0 cursor-pointer select-none focus:outline-none group ${
+        inlineLetter
+          ? mini
+            ? 'w-[0.76em] h-[0.95em] mx-[0.02em] align-[-0.08em]'
+            : 'w-[0.74em] h-[0.98em] mx-[0.02em] align-[-0.09em]'
+          : mini
+            ? 'w-[22px] h-[27px] ml-1 -mb-[2px]'
+            : 'w-[28px] h-[36px] min-[375px]:w-[32px] min-[375px]:h-[41px] sm:w-[48px] sm:h-[60px] md:w-[58px] md:h-[72px] lg:w-[68px] lg:h-[84px] ml-0.5 sm:ml-1.5 -mb-0.5 sm:-mb-1'
       }`}
     >
+      {inlineLetter && <span className="sr-only">a</span>}
       {/* Sparkle burst on click/tap */}
       {burstKey > 0 && (
         <span key={burstKey} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[45%]">
