@@ -401,7 +401,8 @@ function sanitizePublicProperty(
 
   const normalizedViews = Math.max(0, Math.floor(Number(prop.views) || 0));
   const fullOwnerName = resolveCleanOwnerFullName(prop);
-  const genuinePhone = extractGenuineListerPhone(prop);
+  const isSyntheticCatalogOwner = String(prop.ownerId || '').startsWith('user-ukg-');
+  const genuinePhone = isSyntheticCatalogOwner ? '' : extractGenuineListerPhone(prop);
 
   // 1. Platform Administrator or Direct Property Owner receives complete unmasked details (needed for Listing Analysis & Edit)
   if (sessionUser && (isPlatformAdmin(sessionUser) || canUserManageProperty(prop, sessionUser))) {
@@ -410,7 +411,7 @@ function sanitizePublicProperty(
       views: normalizedViews,
       sellerName: fullOwnerName,
       fullSellerName: fullOwnerName,
-      sellerPhone: genuinePhone || prop.sellerPhone || undefined,
+      sellerPhone: isSyntheticCatalogOwner ? '' : (genuinePhone || prop.sellerPhone || undefined),
     };
   }
 
