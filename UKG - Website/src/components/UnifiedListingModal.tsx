@@ -1616,78 +1616,81 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
           {/* 2. Bedrooms / Bathrooms / Balconies & 3. Furnishing (Hidden when Land/Plot is selected) */}
           {!isLandOrPlotSelected && (
             <>
-              {/* Rooms Counters */}
+              {/* Rooms Manual Inputs (no upper limit) */}
               <div className="grid grid-cols-3 gap-3">
                 {/* Bedrooms */}
                 <div className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
-                  <span className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+                  <label
+                    htmlFor="unified-bedrooms-input"
+                    className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5"
+                  >
                     {isHindi ? 'बेडरूम (Bedrooms)' : 'Bedrooms'}
-                  </span>
-                  <div className="flex items-center justify-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setBedrooms((prev) => Math.max(0, prev - 1))}
-                      className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center hover:bg-emerald-100 active:scale-95 cursor-pointer"
-                    >
-                      -
-                    </button>
-                    <span className="font-extrabold text-sm w-5">{bedrooms}</span>
-                    <button
-                      type="button"
-                      onClick={() => setBedrooms((prev) => Math.min(10, prev + 1))}
-                      className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center hover:bg-emerald-100 active:scale-95 cursor-pointer"
-                    >
-                      +
-                    </button>
-                  </div>
+                  </label>
+                  <input
+                    id="unified-bedrooms-input"
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    step={1}
+                    value={bedrooms}
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setBedrooms(raw === '' ? 0 : Math.max(0, Math.floor(Number(raw) || 0)));
+                    }}
+                    placeholder="0"
+                    className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-extrabold text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
                 </div>
 
                 {/* Bathrooms */}
                 <div className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
-                  <span className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+                  <label
+                    htmlFor="unified-bathrooms-input"
+                    className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5"
+                  >
                     {isHindi ? 'बाथरूम (Baths)' : 'Bathrooms'}
-                  </span>
-                  <div className="flex items-center justify-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setBathrooms((prev) => Math.max(0, prev - 1))}
-                      className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center hover:bg-emerald-100 active:scale-95 cursor-pointer"
-                    >
-                      -
-                    </button>
-                    <span className="font-extrabold text-sm w-5">{bathrooms}</span>
-                    <button
-                      type="button"
-                      onClick={() => setBathrooms((prev) => Math.min(10, prev + 1))}
-                      className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center hover:bg-emerald-100 active:scale-95 cursor-pointer"
-                    >
-                      +
-                    </button>
-                  </div>
+                  </label>
+                  <input
+                    id="unified-bathrooms-input"
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    step={1}
+                    value={bathrooms}
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setBathrooms(raw === '' ? 0 : Math.max(0, Math.floor(Number(raw) || 0)));
+                    }}
+                    placeholder="0"
+                    className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-extrabold text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
                 </div>
 
                 {/* Balconies */}
                 <div className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
-                  <span className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+                  <label
+                    htmlFor="unified-balconies-input"
+                    className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5"
+                  >
                     {isHindi ? 'बालकनी (Balconies)' : 'Balconies'}
-                  </span>
-                  <div className="flex items-center justify-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setBalconies((prev) => Math.max(0, prev - 1))}
-                      className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center hover:bg-emerald-100 active:scale-95 cursor-pointer"
-                    >
-                      -
-                    </button>
-                    <span className="font-extrabold text-sm w-5">{balconies}</span>
-                    <button
-                      type="button"
-                      onClick={() => setBalconies((prev) => Math.min(6, prev + 1))}
-                      className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center hover:bg-emerald-100 active:scale-95 cursor-pointer"
-                    >
-                      +
-                    </button>
-                  </div>
+                  </label>
+                  <input
+                    id="unified-balconies-input"
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    step={1}
+                    value={balconies}
+                    onFocus={(e) => e.target.select()}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setBalconies(raw === '' ? 0 : Math.max(0, Math.floor(Number(raw) || 0)));
+                    }}
+                    placeholder="0"
+                    className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-extrabold text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
                 </div>
               </div>
 

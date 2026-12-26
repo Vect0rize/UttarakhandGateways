@@ -850,36 +850,36 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                           {isHindi ? 'कमरे (Bedrooms) *' : 'Bedrooms *'}
                         </label>
-                        <select
+                        <input
                           required
+                          type="number"
+                          inputMode="numeric"
+                          min={0}
+                          step={1}
                           value={bedrooms}
-                          onChange={(e) => setBedrooms(Number(e.target.value))}
+                          onFocus={(e) => e.target.select()}
+                          onChange={(e) => setBedrooms(e.target.value === '' ? 0 : Math.max(0, Math.floor(Number(e.target.value) || 0)))}
+                          placeholder="0"
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        >
-                          <option value={0}>Studio</option>
-                          <option value={1}>1 BHK</option>
-                          <option value={2}>2 BHK</option>
-                          <option value={3}>3 BHK</option>
-                          <option value={4}>4 BHK</option>
-                          <option value={5}>5+ BHK</option>
-                        </select>
+                        />
                       </div>
 
                       <div>
                         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                           {isHindi ? 'बाथरूम (Baths) *' : 'Bathrooms *'}
                         </label>
-                        <select
+                        <input
                           required
-                          value={bathrooms || 1}
-                          onChange={(e) => setBathrooms(Number(e.target.value))}
+                          type="number"
+                          inputMode="numeric"
+                          min={0}
+                          step={1}
+                          value={bathrooms}
+                          onFocus={(e) => e.target.select()}
+                          onChange={(e) => setBathrooms(e.target.value === '' ? 0 : Math.max(0, Math.floor(Number(e.target.value) || 0)))}
+                          placeholder="0"
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        >
-                          <option value={1}>1 Bath</option>
-                          <option value={2}>2 Baths</option>
-                          <option value={3}>3 Baths</option>
-                          <option value={4}>4+ Baths</option>
-                        </select>
+                        />
                       </div>
                     </>
                   )}
