@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { RoomCountInput } from './RoomCountInput';
 import { createPortal } from 'react-dom';
 import {
   X,
@@ -1626,20 +1627,12 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
                   >
                     {isHindi ? 'बेडरूम (Bedrooms)' : 'Bedrooms'}
                   </label>
-                  <input
+                  <RoomCountInput
                     id="unified-bedrooms-input"
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    step={1}
                     value={bedrooms}
-                    onFocus={(e) => e.target.select()}
-                    onChange={(e) => {
-                      const raw = e.target.value;
-                      setBedrooms(raw === '' ? 0 : Math.max(0, Math.floor(Number(raw) || 0)));
-                    }}
+                    onChange={setBedrooms}
                     placeholder="0"
-                    className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-extrabold text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-extrabold text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -1651,20 +1644,12 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
                   >
                     {isHindi ? 'बाथरूम (Baths)' : 'Bathrooms'}
                   </label>
-                  <input
+                  <RoomCountInput
                     id="unified-bathrooms-input"
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    step={1}
                     value={bathrooms}
-                    onFocus={(e) => e.target.select()}
-                    onChange={(e) => {
-                      const raw = e.target.value;
-                      setBathrooms(raw === '' ? 0 : Math.max(0, Math.floor(Number(raw) || 0)));
-                    }}
+                    onChange={setBathrooms}
                     placeholder="0"
-                    className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-extrabold text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-extrabold text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -1676,20 +1661,12 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
                   >
                     {isHindi ? 'बालकनी (Balconies)' : 'Balconies'}
                   </label>
-                  <input
+                  <RoomCountInput
                     id="unified-balconies-input"
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    step={1}
                     value={balconies}
-                    onFocus={(e) => e.target.select()}
-                    onChange={(e) => {
-                      const raw = e.target.value;
-                      setBalconies(raw === '' ? 0 : Math.max(0, Math.floor(Number(raw) || 0)));
-                    }}
+                    onChange={setBalconies}
                     placeholder="0"
-                    className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-extrabold text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-extrabold text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
               </div>

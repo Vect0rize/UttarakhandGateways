@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { RoomCountInput } from './RoomCountInput';
 import { 
   X, 
   Building2, 
@@ -746,17 +747,12 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                       <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Bedrooms
                       </label>
-                      <input
-                        type="number"
-                        inputMode="numeric"
-                        min={0}
-                        step={1}
+                      <RoomCountInput
                         value={bedrooms}
-                        onFocus={(e) => e.target.select()}
-                        onChange={(e) => setBedrooms(e.target.value === '' ? 0 : Math.max(0, Math.floor(Number(e.target.value) || 0)))}
+                        onChange={setBedrooms}
                         disabled={rentalCategory === 'Commercial'}
                         placeholder="0"
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:opacity-50"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:opacity-50"
                       />
                     </div>
                   )}
@@ -767,16 +763,11 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                       <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Bathrooms
                       </label>
-                      <input
-                        type="number"
-                        inputMode="numeric"
-                        min={0}
-                        step={1}
+                      <RoomCountInput
                         value={bathrooms}
-                        onFocus={(e) => e.target.select()}
-                        onChange={(e) => setBathrooms(e.target.value === '' ? 0 : Math.max(0, Math.floor(Number(e.target.value) || 0)))}
+                        onChange={setBathrooms}
                         placeholder="0"
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:opacity-50"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 disabled:opacity-50"
                       />
                     </div>
                   )}
