@@ -89,11 +89,11 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
 
   // Basic Information
   const [title, setTitle] = useState('');
-  const [bedrooms, setBedrooms] = useState<number>(2);
-  const [bathrooms, setBathrooms] = useState<number>(2);
-  const [furnishing, setFurnishing] = useState<FurnishingStatus>('Furnished');
-  const [tenantPreference, setTenantPreference] = useState<TenantPreference>('Anyone');
-  const [availableFrom, setAvailableFrom] = useState<string>('Immediate');
+  const [bedrooms, setBedrooms] = useState<number>(0);
+  const [bathrooms, setBathrooms] = useState<number>(0);
+  const [furnishing, setFurnishing] = useState<FurnishingStatus | ''>('');
+  const [tenantPreference, setTenantPreference] = useState<TenantPreference | ''>('');
+  const [availableFrom, setAvailableFrom] = useState<string>('');
 
   // Size
   const [areaValue, setAreaValue] = useState<string>('');
@@ -337,10 +337,6 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
       setErrorMessage(isHindi ? 'कृपया वैध किराया राशि दर्ज करें।' : 'Please enter a valid rental amount.');
       return;
     }
-    if (numericAreaSqFt <= 0) {
-      setErrorMessage(isHindi ? 'कृपया प्रॉपर्टी का क्षेत्रफल दर्ज करें।' : 'Please enter the property area.');
-      return;
-    }
     if (!sellerPhone.trim() || sellerPhone.trim().replace(/\D/g, '').length < 10) {
       setErrorMessage(isHindi ? 'कृपया वैध 10-अंकीय संपर्क फ़ोन नंबर दर्ज करें (अनिवार्य)।' : 'Please enter a valid 10-digit contact phone number (Compulsory).');
       return;
@@ -403,29 +399,33 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
       city,
       region: ['Dehradun', 'Mussoorie', 'Rishikesh', 'Haridwar', 'Devprayag', 'Uttarkashi', 'Chakrata', 'Dhanaulti', 'Kanatal', 'Tehri Garhwal', 'Rudraprayag', 'Kotdwar'].includes(city) ? 'Garhwal' : 'Kumaon',
       areaSqFt: numericAreaSqFt,
-      areaValue: enteredAreaNum,
-      areaDisplay: formatAreaValueWithUnit(enteredAreaNum, areaUnit, false),
+      areaValue: enteredAreaNum > 0 ? enteredAreaNum : undefined,
+      areaDisplay: enteredAreaNum > 0 ? formatAreaValueWithUnit(enteredAreaNum, areaUnit, false) : '',
       areaUnit: areaUnit,
       pricingUnit: rentalFrequency === 'month' ? 'Per Month' : rentalFrequency === 'quarter' ? 'Per Quarter' : 'Per Year',
       configuration: isLandOrPlot 
-        ? `${formatAreaValueWithUnit(enteredAreaNum, areaUnit, false)} Lease Plot` 
+        ? (enteredAreaNum > 0 ? `${formatAreaValueWithUnit(enteredAreaNum, areaUnit, false)} Lease Plot` : propertySubtype)
         : propertySubtype.includes('PG')
-        ? `${bedrooms > 1 ? `${bedrooms}-Sharing` : 'Single Room'} PG (${furnishing})`
+        ? `${bedrooms > 1 ? `${bedrooms}-Sharing` : 'Single Room'} PG${furnishing ? ` (${furnishing})` : ''}`
         : bedrooms === 0
-        ? `Studio Apartment (${furnishing})`
-        : `${bedrooms} BHK ${propertySubtype} (${furnishing})`,
+        ? `${propertySubtype}${furnishing ? ` (${furnishing})` : ''}`
+        : `${bedrooms} BHK ${propertySubtype}${furnishing ? ` (${furnishing})` : ''}`,
       bedrooms: isLandOrPlot || rentalCategory === 'Commercial' ? 0 : bedrooms,
       bathrooms: isLandOrPlot ? 0 : bathrooms,
-      possession: availableFrom === 'Immediate' ? 'Immediate Move-in' : `Available ${availableFrom}`,
+      possession: availableFrom ? (availableFrom === 'Immediate' ? 'Immediate Move-in' : `Available ${availableFrom}`) : undefined,
       reraStatus: 'Verified Rental Agreement',
       images: effectiveImages,
       videoUrl: videoUrl.trim() || undefined,
       description: description.trim() || (isHindi 
-        ? `उत्तराखंड में किराये हेतु उत्तम संपत्ति। सुसज्जित: ${furnishing}, प्राथमिकता: ${tenantPreference}। सुरक्षा जमा: ₹${securityDeposit}, रखरखाव: ${maintenanceCharges}।` 
-        : `Well-maintained rental in ${city}. Furnishing: ${furnishing}, Preferred Tenants: ${tenantPreference}. Security Deposit: ₹${securityDeposit}, Maintenance: ${maintenanceCharges}. NO PLATFORM FEE.`),
-      highlights: parsedHighlights.length > 0 ? parsedHighlights : ['NO PLATFORM FEE', ...(isLandOrPlot ? [] : [furnishing]), `${tenantPreference} Welcome`],
+        ? `उत्तराखंड में किराये हेतु उत्तम संपत्ति।${furnishing ? ` सुसज्जित: ${furnishing}.` : ''}${tenantPreference ? ` प्राथमिकता: ${tenantPreference}.` : ''}${securityDeposit ? ` सुरक्षा जमा: ₹${securityDeposit}.` : ''}${maintenanceCharges ? ` रखरखाव: ${maintenanceCharges}.` : ''}` 
+        : `Well-maintained rental in ${city}.${furnishing ? ` Furnishing: ${furnishing}.` : ''}${tenantPreference ? ` Preferred Tenants: ${tenantPreference}.` : ''}${securityDeposit ? ` Security Deposit: ₹${securityDeposit}.` : ''}${maintenanceCharges ? ` Maintenance: ${maintenanceCharges}.` : ''} NO PLATFORM FEE.`),
+      highlights: parsedHighlights.length > 0 ? parsedHighlights : [
+        'NO PLATFORM FEE',
+        ...(isLandOrPlot || !furnishing ? [] : [furnishing]),
+        ...(tenantPreference ? [`${tenantPreference} Welcome`] : []),
+      ],
       amenities: isLandOrPlot ? [] : finalAmenities,
-      furnishing: isLandOrPlot ? undefined : furnishing,
+      furnishing: isLandOrPlot || !furnishing ? undefined : furnishing,
       sellerName: (sellerType === 'Owner' && currentUser?.username)
         ? currentUser.username
         : (sellerName.trim() || currentUser?.username || (sellerType === 'Broker' ? 'Verified Rental Broker' : 'Direct Property Owner')),
@@ -776,14 +776,14 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                   {!isLandOrPlot && (
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                        Furnishing *
+                        Furnishing (Optional)
                       </label>
                       <select
-                        required
                         value={furnishing}
-                        onChange={(e) => setFurnishing(e.target.value as FurnishingStatus)}
+                        onChange={(e) => setFurnishing(e.target.value as FurnishingStatus | '')}
                         className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                       >
+                        <option value="">Not specified (Optional)</option>
                         <option value="Furnished">Fully Furnished</option>
                         <option value="Semi-Furnished">Semi-Furnished</option>
                         <option value="Unfurnished">Unfurnished</option>
@@ -794,13 +794,14 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                   {/* Preferred Tenants */}
                   <div className={isLandOrPlot ? 'col-span-2 sm:col-span-4' : ''}>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      Preferred Tenants
+                      Preferred Tenants (Optional)
                     </label>
                     <select
                       value={tenantPreference}
-                      onChange={(e) => setTenantPreference(e.target.value as TenantPreference)}
+                      onChange={(e) => setTenantPreference(e.target.value as TenantPreference | '')}
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                     >
+                      <option value="">Not specified (Optional)</option>
                       <option value="Anyone">Anyone / All Welcome</option>
                       <option value="Family Only">Family Only</option>
                       <option value="Working Professionals">Working Professionals</option>
@@ -820,12 +821,11 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    {isHindi ? 'क्षेत्रफल (Area) *' : 'Area *'}
+                    {isHindi ? 'क्षेत्रफल (Area - वैकल्पिक)' : 'Area (Optional)'}
                   </label>
                   <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 overflow-hidden focus-within:ring-2 focus-within:ring-teal-500">
                     <input
                       type="number"
-                      required
                       min="1"
                       step="any"
                       value={areaValue}
@@ -952,6 +952,7 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                         onChange={(e) => setMaintenanceCharges(e.target.value)}
                         className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                       >
+                        <option value="">Not specified (Optional)</option>
                         <option value="Included in Rent">Included in Rent</option>
                         <option value="₹1,000 / month">₹1,000 / month (Extra)</option>
                         <option value="₹2,000 / month">₹2,000 / month (Extra)</option>

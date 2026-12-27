@@ -216,13 +216,13 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
   const [locationAddress, setLocationAddress] = useState('');
 
   // Config & Area
-  const [bedrooms, setBedrooms] = useState<number>(2);
-  const [bathrooms, setBathrooms] = useState<number>(2);
-  const [balconies, setBalconies] = useState<number>(1);
+  const [bedrooms, setBedrooms] = useState<number>(0);
+  const [bathrooms, setBathrooms] = useState<number>(0);
+  const [balconies, setBalconies] = useState<number>(0);
   const [areaValue, setAreaValue] = useState<string>('');
   const [areaUnit, setAreaUnit] = useState<AreaUnit>('sqft');
   const [facing, setFacing] = useState<string>('');
-  const [furnishing, setFurnishing] = useState<'Furnished' | 'Semi-Furnished' | 'Unfurnished'>('Semi-Furnished');
+  const [furnishing, setFurnishing] = useState<'Furnished' | 'Semi-Furnished' | 'Unfurnished' | ''>('');
 
   // Pricing (Sale vs Rent) — genuinely empty by default
   const [totalPriceInput, setTotalPriceInput] = useState<string>('');
@@ -234,8 +234,8 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
   const [monthlyRentInput, setMonthlyRentInput] = useState<string>('');
   const [securityDepositInput, setSecurityDepositInput] = useState<string>('');
   const [maintenanceInput, setMaintenanceInput] = useState<string>('');
-  const [availableFrom, setAvailableFrom] = useState<string>('Immediate');
-  const [tenantPreferences, setTenantPreferences] = useState<string[]>(['Family', 'Working Professionals']);
+  const [availableFrom, setAvailableFrom] = useState<string>('');
+  const [tenantPreferences, setTenantPreferences] = useState<string[]>([]);
 
   // Rent Period: Monthly, Quarterly, Yearly
   const [rentPeriod, setRentPeriod] = useState<'monthly' | 'quarterly' | 'yearly'>('monthly');
@@ -307,9 +307,9 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
       setType(property.type || (isRental ? 'Apartment' : 'Villa'));
       setCity(property.city || 'Dehradun');
       setLocationAddress(property.location || '');
-      setBedrooms(property.bedrooms ?? 2);
-      setBathrooms(property.bathrooms ?? 2);
-      setBalconies(property.balconies ?? (isLandOrPlotType(property.type) ? 0 : 1));
+      setBedrooms(property.bedrooms ?? 0);
+      setBathrooms(property.bathrooms ?? 0);
+      setBalconies(property.balconies ?? 0);
 
       const { areaValue: savedAreaVal, areaUnit: savedAreaUnit } = getPropertyAreaInput(property);
       const effectiveAreaVal =
@@ -317,7 +317,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
       setAreaValue(effectiveAreaVal > 0 ? effectiveAreaVal.toString() : '');
       setAreaUnit(savedAreaUnit || 'sqft');
 
-      setFurnishing(property.furnishing || 'Semi-Furnished');
+      setFurnishing(property.furnishing || '');
       setFacing(property.facing || '');
 
       if (isRental) {
@@ -331,11 +331,11 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
         setMonthlyRentInput(property.monthlyRent || property.price ? String(property.monthlyRent || property.price) : '');
         setSecurityDepositInput(property.securityDeposit ? String(property.securityDeposit) : '');
         setMaintenanceInput(property.maintenanceCharges ? String(property.maintenanceCharges) : '');
-        setAvailableFrom(property.availableFrom || 'Immediate');
+        setAvailableFrom(property.availableFrom || '');
         setTenantPreferences(
           Array.isArray(property.preferredTenants) && property.preferredTenants.length > 0
             ? property.preferredTenants
-            : ['Family', 'Working Professionals']
+            : []
         );
       } else {
         const initPrice = property.price || 0;
@@ -381,13 +381,13 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
       setType(initialType === 'rent' ? 'Apartment' : 'Villa');
       setCity('Dehradun');
       setLocationAddress('');
-      setBedrooms(2);
-      setBathrooms(2);
-      setBalconies(1);
+      setBedrooms(0);
+      setBathrooms(0);
+      setBalconies(0);
       setAreaValue('');
       setAreaUnit('sqft');
       setFacing('');
-      setFurnishing('Semi-Furnished');
+      setFurnishing('');
       setRentPeriod('monthly');
       setTotalPriceInput('');
       setRatePerUnitInput('');
@@ -395,8 +395,8 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
       setMonthlyRentInput('');
       setSecurityDepositInput('');
       setMaintenanceInput('');
-      setAvailableFrom('Immediate');
-      setTenantPreferences(['Family', 'Working Professionals']);
+      setAvailableFrom('');
+      setTenantPreferences([]);
       setImages([]);
       setVideos([]);
       setDocuments([]);
@@ -942,15 +942,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
       return;
     }
 
-    const parsedArea = parseFloat(areaValue);
-    if (isNaN(parsedArea) || parsedArea <= 0) {
-      setErrorMsg(
-        isHindi
-          ? 'कृपया एक मान्य संपत्ति क्षेत्रफल दर्ज करें।'
-          : 'Please enter a valid positive property area.'
-      );
-      return;
-    }
+    const parsedArea = parseFloat(areaValue) || 0;
 
     if (transactionType === 'sale') {
       const parsedPrice = parseFloat(totalPriceInput.replace(/,/g, ''));
@@ -1015,7 +1007,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
 
       // Numeric area calculation in sqft for standard filtering
       const unitConfig = getAreaUnitConfig(areaUnit);
-      const computedSqFt = Math.round(parsedArea * unitConfig.toSqFt);
+      const computedSqFt = parsedArea > 0 ? Math.round(parsedArea * unitConfig.toSqFt) : 0;
 
       const isLand = isLandOrPlotType(type) || category === 'Agriculture';
 
@@ -1056,13 +1048,18 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
           : undefined;
 
       // Configuration string
+      const furnishingSuffix = furnishing ? ` (${furnishing})` : '';
       const configStr = isLand
-        ? `${formatAreaValueWithUnit(parsedArea, areaUnit, false)} Plot`
+        ? parsedArea > 0
+          ? `${formatAreaValueWithUnit(parsedArea, areaUnit, false)} Plot`
+          : `${type}`
         : type === 'Studio'
-        ? `Studio Apartment (${furnishing})`
+        ? `Studio Apartment${furnishingSuffix}`
         : type === 'PG'
-        ? `${bedrooms > 1 ? `${bedrooms}-Sharing` : 'Single'} PG (${furnishing})`
-        : `${bedrooms} BHK ${type} (${furnishing})`;
+        ? `${bedrooms > 1 ? `${bedrooms}-Sharing` : 'Single'} PG${furnishingSuffix}`
+        : bedrooms > 0
+        ? `${bedrooms} BHK ${type}${furnishingSuffix}`
+        : `${type}${furnishingSuffix}`;
 
       // Cleaned Amenities
       const finalAmenities = selectedAmenities.filter(
@@ -1070,8 +1067,11 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
       );
 
       // Highlights
-      const highlights: string[] = isLand ? ['NO PLATFORM FEE'] : ['NO PLATFORM FEE', furnishing];
-      if (transactionType === 'rent') {
+      const highlights: string[] = ['NO PLATFORM FEE'];
+      if (!isLand && furnishing) {
+        highlights.push(furnishing);
+      }
+      if (transactionType === 'rent' && tenantPreferences.length > 0) {
         highlights.push(`Tenants: ${tenantPreferences.slice(0, 2).join(', ')}`);
       }
 
@@ -1101,8 +1101,8 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
         city,
         region,
         areaSqFt: computedSqFt,
-        areaValue: parsedArea,
-        areaDisplay: formatAreaValueWithUnit(parsedArea, areaUnit, false),
+        areaValue: parsedArea > 0 ? parsedArea : undefined,
+        areaDisplay: parsedArea > 0 ? formatAreaValueWithUnit(parsedArea, areaUnit, false) : '',
         areaUnit,
         facing: facing.trim() || undefined,
         ratePerSqFt: saleRatePerSqFt,
@@ -1123,11 +1123,11 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
           (transactionType === 'rent'
             ? isLand
               ? `${configStr} available for rent in ${city}.`
-              : `${configStr} available for rent in ${city}. Furnishing: ${furnishing}. Preferred Tenants: ${tenantPreferences.join(', ')}.`
+              : `${configStr} available for rent in ${city}.${furnishing ? ` Furnishing: ${furnishing}.` : ''}${tenantPreferences.length > 0 ? ` Preferred Tenants: ${tenantPreferences.join(', ')}.` : ''}`
             : `${configStr} available for sale in ${city}.`),
         highlights,
         amenities: finalAmenities,
-        furnishing: isLand ? undefined : furnishing,
+        furnishing: isLand || !furnishing ? undefined : furnishing,
         sellerName: sellerName.trim() || currentUser?.username || 'Direct Owner',
         sellerPhone: cleanPhone,
         sellerEmail: (currentUser as any)?.email || undefined,
@@ -1144,8 +1144,8 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
         securityDeposit:
           transactionType === 'rent' ? parseFloat(securityDepositInput) || 0 : undefined,
         maintenanceCharges: transactionType === 'rent' ? parseFloat(maintenanceInput) || 0 : 0,
-        availableFrom: transactionType === 'rent' ? availableFrom : undefined,
-        preferredTenants: transactionType === 'rent' ? tenantPreferences : undefined,
+        availableFrom: transactionType === 'rent' && availableFrom ? availableFrom : undefined,
+        preferredTenants: transactionType === 'rent' && tenantPreferences.length > 0 ? tenantPreferences : undefined,
         createdAt: property?.createdAt || new Date().toISOString(),
         postedAt: property?.postedAt || 'Just now',
         views: property?.views ?? 0,
@@ -1578,12 +1578,11 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                {isHindi ? 'क्षेत्रफल (Area) *' : 'Area *'}
+                {isHindi ? 'क्षेत्रफल (Area - वैकल्पिक)' : 'Area (Optional)'}
               </label>
               <input
                 type="text"
                 inputMode="decimal"
-                required
                 value={areaValue}
                 onWheel={(e) => e.currentTarget.blur()}
                 onChange={(e) => handleAreaValueChange(e.target.value)}
@@ -1594,7 +1593,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                {isHindi ? 'माप इकाई (Area Unit) *' : 'Area Unit *'}
+                {isHindi ? 'माप इकाई (Area Unit - वैकल्पिक)' : 'Area Unit (Optional)'}
               </label>
               <select
                 value={areaUnit}
@@ -1674,14 +1673,14 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
               {/* Furnishing */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                  {isHindi ? 'सुसज्जित स्थिति (Furnishing Status):' : 'Furnishing Status:'}
+                  {isHindi ? 'सुसज्जित स्थिति (Furnishing Status - वैकल्पिक):' : 'Furnishing Status (Optional):'}
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {(['Furnished', 'Semi-Furnished', 'Unfurnished'] as const).map((f) => (
                     <button
                       key={f}
                       type="button"
-                      onClick={() => setFurnishing(f)}
+                      onClick={() => setFurnishing((prev) => (prev === f ? '' : f))}
                       className={`py-2 px-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                         furnishing === f
                           ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
@@ -1992,10 +1991,11 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    {isHindi ? 'उपलब्धता तिथि (Available From) *' : 'Available From *'}
+                    {isHindi ? 'उपलब्धता तिथि (Available From - वैकल्पिक)' : 'Available From (Optional)'}
                   </label>
                   <select
                     value={
+                      availableFrom === '' ||
                       ['Immediate', 'Within 7 Days', 'Within 15 Days', 'Within 30 Days', 'After 30 Days'].includes(availableFrom)
                         ? availableFrom
                         : 'Specific Date'
@@ -2012,6 +2012,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
                     }}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-emerald-900/80 bg-white dark:bg-slate-900 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-teal-500 outline-none cursor-pointer"
                   >
+                    <option value="">{isHindi ? 'निर्दिष्ट नहीं (वैकल्पिक)' : 'Not specified (Optional)'}</option>
                     <option value="Immediate">{isHindi ? 'तत्काल उपलब्ध (Immediate / Ready to Move)' : 'Immediate (Ready to Move)'}</option>
                     <option value="Within 7 Days">{isHindi ? '7 दिनों के भीतर (Within 7 Days)' : 'Within 7 Days'}</option>
                     <option value="Within 15 Days">{isHindi ? '15 दिनों के भीतर (Within 15 Days)' : 'Within 15 Days'}</option>
@@ -2020,7 +2021,8 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
                     <option value="Specific Date">{isHindi ? 'विशिष्ट तिथि चुनें (Pick Specific Date)' : 'Pick Specific Date'}</option>
                   </select>
 
-                  {!['Immediate', 'Within 7 Days', 'Within 15 Days', 'Within 30 Days', 'After 30 Days'].includes(availableFrom) && (
+                  {availableFrom !== '' &&
+                    !['Immediate', 'Within 7 Days', 'Within 15 Days', 'Within 30 Days', 'After 30 Days'].includes(availableFrom) && (
                     <div className="mt-2">
                       <input
                         type="date"
@@ -2038,7 +2040,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                     <Users className="w-3.5 h-3.5 inline mr-1 text-teal-600" />
-                    {isHindi ? 'किरायेदार प्राथमिकता (कई विकल्प चुनें) *' : 'Preferred Tenant Categories (Choose Multiple) *'}
+                    {isHindi ? 'किरायेदार प्राथमिकता (वैकल्पिक, कई चुनें)' : 'Preferred Tenant Categories (Optional)'}
                   </label>
                   <span className="text-[10px] text-teal-600 font-bold bg-teal-50 dark:bg-teal-950 px-2 py-0.5 rounded-full border border-teal-200 dark:border-teal-800">
                     {tenantPreferences.length} {isHindi ? 'चुने गए' : 'selected'}

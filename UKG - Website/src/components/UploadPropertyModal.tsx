@@ -172,8 +172,8 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
   const [ratePerUnitInput, setRatePerUnitInput] = useState<string>('');
   const pricingUnit = areaUnit; // Keep unit same as land area unit, no separate dropdown
 
-  const [bedrooms, setBedrooms] = useState<number>(2);
-  const [bathrooms, setBathrooms] = useState<number>(2);
+  const [bedrooms, setBedrooms] = useState<number>(0);
+  const [bathrooms, setBathrooms] = useState<number>(0);
   const [facing, setFacing] = useState('');
   const [possession, setPossession] = useState<string>('');
   const [reraStatus, setReraStatus] = useState<string>('');
@@ -184,11 +184,11 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
   const [peakName, setPeakName] = useState('');
   const [altitudeMsl, setAltitudeMsl] = useState('');
 
-  // Uttarakhand Hill Infrastructure & Legal Verification
-  const [roadAccess, setRoadAccess] = useState('20 ft Motorable Road');
-  const [bhooKanoonStatus, setBhooKanoonStatus] = useState('Section 143 Converted (All-India Outsider Eligible)');
-  const [waterSource, setWaterSource] = useState('Jal Sansthan Connection & Spring Line');
-  const [homestaySubsidyEligible, setHomestaySubsidyEligible] = useState(true);
+  // Uttarakhand Hill Infrastructure & Legal Verification (all optional, no forced defaults)
+  const [roadAccess, setRoadAccess] = useState('');
+  const [bhooKanoonStatus, setBhooKanoonStatus] = useState('');
+  const [waterSource, setWaterSource] = useState('');
+  const [homestaySubsidyEligible, setHomestaySubsidyEligible] = useState(false);
   
   const [description, setDescription] = useState('');
   const [isEnhancingDesc, setIsEnhancingDesc] = useState(false);
@@ -196,7 +196,7 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
   const [descEnhanceNotice, setDescEnhanceNotice] = useState<string | null>(null);
 
   // Configuration & Amenities state
-  const [furnishing, setFurnishing] = useState<'Furnished' | 'Semi-Furnished' | 'Unfurnished'>('Semi-Furnished');
+  const [furnishing, setFurnishing] = useState<'Furnished' | 'Semi-Furnished' | 'Unfurnished' | ''>('');
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
   const [customAmenityInput, setCustomAmenityInput] = useState<string>('');
   const [customAmenitiesList, setCustomAmenitiesList] = useState<string[]>([]);
@@ -515,11 +515,6 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
       return;
     }
 
-    if (enteredAreaNum <= 0) {
-      alert(isHindi ? 'कृपया प्रॉपर्टी का वैध क्षेत्रफल दर्ज करें।' : 'Please enter a valid property area.');
-      return;
-    }
-
     if (calculatedTotalPrice <= 0) {
       alert(isHindi ? 'कृपया प्रॉपर्टी की कीमत दर्ज करें।' : 'Please enter the property price.');
       return;
@@ -532,11 +527,6 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
 
     if (!sellerPhone.trim() || sellerPhone.trim().replace(/\D/g, '').length < 10) {
       alert(isHindi ? 'कृपया वैध 10-अंकीय संपर्क फ़ोन नंबर दर्ज करें (अनिवार्य)।' : 'Please enter a valid 10-digit contact phone number (Compulsory).');
-      return;
-    }
-
-    if (!description.trim()) {
-      alert(isHindi ? 'कृपया प्रॉपर्टी का विस्तृत विवरण दर्ज करें।' : 'Please enter the property description.');
       return;
     }
 
@@ -587,13 +577,13 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
       region: ['Dehradun', 'Mussoorie', 'Rishikesh', 'Haridwar', 'Devprayag', 'Uttarkashi', 'Chakrata', 'Dhanaulti', 'Kanatal', 'Tehri Garhwal', 'Rudraprayag', 'Kotdwar'].includes(city) ? 'Garhwal' : 'Kumaon',
       altitudeMsl: altitudeMsl.trim() || undefined,
       areaSqFt: numericAreaSqFt || 0,
-      areaValue: enteredAreaNum || undefined,
-      areaDisplay: formatAreaValueWithUnit(enteredAreaNum, areaUnit, false) || `${numericAreaSqFt.toLocaleString('en-IN')} Sq.Ft`,
+      areaValue: enteredAreaNum > 0 ? enteredAreaNum : undefined,
+      areaDisplay: enteredAreaNum > 0 ? (formatAreaValueWithUnit(enteredAreaNum, areaUnit, false) || `${numericAreaSqFt.toLocaleString('en-IN')} Sq.Ft`) : '',
       areaUnit,
       pricingUnit,
       configuration: '',
       bedrooms: isLandOrPlot ? 0 : (bedrooms || 0),
-      bathrooms: isLandOrPlot ? 0 : (bathrooms || 1),
+      bathrooms: isLandOrPlot ? 0 : (bathrooms || 0),
       facing: facing.trim() || undefined,
       possession: possession.trim() || undefined,
       reraStatus: reraStatus.trim() || undefined,
@@ -605,7 +595,7 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
       videoUrl: effectiveVideoUrl,
       description: description.trim(),
       highlights: parsedTags,
-      furnishing: isLandOrPlot ? undefined : (furnishing || 'Unfurnished'),
+      furnishing: isLandOrPlot || !furnishing ? undefined : furnishing,
       amenities: combinedAmenities,
       legalStatus: reraStatus.trim() || undefined,
       featured: false,
@@ -849,10 +839,9 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                     <>
                       <div>
                         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                          {isHindi ? 'कमरे (Bedrooms) *' : 'Bedrooms *'}
+                          {isHindi ? 'कमरे (Bedrooms)' : 'Bedrooms'}
                         </label>
                         <RoomCountInput
-                          required
                           value={bedrooms}
                           onChange={setBedrooms}
                           placeholder="0"
@@ -862,10 +851,9 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
 
                       <div>
                         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                          {isHindi ? 'बाथरूम (Baths) *' : 'Bathrooms *'}
+                          {isHindi ? 'बाथरूम (Baths)' : 'Bathrooms'}
                         </label>
                         <RoomCountInput
-                          required
                           value={bathrooms}
                           onChange={setBathrooms}
                           placeholder="0"
@@ -877,14 +865,13 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
 
                   <div className={isLandOrPlotType(type) ? 'col-span-2 sm:col-span-4' : 'col-span-2'}>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      {isHindi ? 'क्षेत्रफल *' : 'Area *'}
+                      {isHindi ? 'क्षेत्रफल (वैकल्पिक)' : 'Area (Optional)'}
                     </label>
                     <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 overflow-hidden">
                       <input
                         type="number"
                         min="1"
                         step="any"
-                        required
                         value={areaValue}
                         onChange={(e) => handleAreaValueChange(e.target.value)}
                         placeholder={isHindi ? 'क्षेत्रफल दर्ज करें' : 'Enter area'}
@@ -911,14 +898,14 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                 {!isLandOrPlotType(type) && (
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                      {isHindi ? 'फर्निशिंग स्थिति (Furnishing Status) *:' : 'Furnishing Status *:'}
+                      {isHindi ? 'फर्निशिंग स्थिति (Furnishing Status - वैकल्पिक):' : 'Furnishing Status (Optional):'}
                     </label>
                     <div className="grid grid-cols-3 gap-2">
                       {(['Furnished', 'Semi-Furnished', 'Unfurnished'] as const).map((status) => (
                         <button
                           key={status}
                           type="button"
-                          onClick={() => setFurnishing(status)}
+                          onClick={() => setFurnishing((prev) => (prev === status ? '' : status))}
                           className={`py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center flex items-center justify-center gap-1.5 ${
                             furnishing === status
                               ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs ring-1 ring-emerald-500'
@@ -1028,6 +1015,7 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                       onChange={(e) => setRoadAccess(e.target.value)}
                       className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     >
+                      <option value="">{isHindi ? 'निर्दिष्ट नहीं (वैकल्पिक)' : 'Not specified (Optional)'}</option>
                       <option value="20 ft Motorable Road">20 ft Motorable Road (20 फीट पक्की सड़क)</option>
                       <option value="15 ft Paved Road">15 ft Paved Road (15 फीट संपर्क मार्ग)</option>
                       <option value="30 ft Double Lane Highway">30 ft Highway Frontage (राष्ट्रीय/राज्य राजमार्ग)</option>
@@ -1045,6 +1033,7 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                       onChange={(e) => setBhooKanoonStatus(e.target.value)}
                       className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     >
+                      <option value="">{isHindi ? 'निर्दिष्ट नहीं (वैकल्पिक)' : 'Not specified (Optional)'}</option>
                       <option value="Section 143 Converted (All-India Outsider Eligible)">Section 143 Converted (All-India Outsider Freehold)</option>
                       <option value="Within 250 Sq.M Limit (Outsider Allowed)">Within 250 Sq.M Legal Limit (Outsider Allowed)</option>
                       <option value="Commercial / Tourism Permitted">Commercial / Tourism Project Permitted</option>
@@ -1061,6 +1050,7 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                       onChange={(e) => setWaterSource(e.target.value)}
                       className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     >
+                      <option value="">{isHindi ? 'निर्दिष्ट नहीं (वैकल्पिक)' : 'Not specified (Optional)'}</option>
                       <option value="Jal Sansthan Connection & Spring Line">Jal Sansthan Connection & Spring Line</option>
                       <option value="Natural Himalayan Spring (Gadhera / Chhan)">Natural Himalayan Spring (प्राकृतिक स्रोत)</option>
                       <option value="Borewell with Storage Tank">Borewell & Overhead Tank (बोरवेल व टंकी)</option>
@@ -1371,7 +1361,7 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      {isHindi ? 'प्रॉपर्टी का विस्तृत विवरण *' : 'Full Property Description *'}
+                      {isHindi ? 'प्रॉपर्टी का विस्तृत विवरण (वैकल्पिक)' : 'Full Property Description (Optional)'}
                     </label>
                     <div className="flex items-center gap-2">
                       {prevDescription && (
@@ -1418,7 +1408,6 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                   </div>
                   <textarea
                     rows={4}
-                    required
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Enter key details about your property, road access, view, or layout..."
