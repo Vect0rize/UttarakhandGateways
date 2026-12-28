@@ -29,7 +29,8 @@ import {
   Lock,
   Check,
   Plus,
-  RotateCcw
+  RotateCcw,
+  ChevronDown
 } from 'lucide-react';
 import { Property, PropertyCategory, PropertyType, UttarakhandCity } from '../types';
 import { CITIES } from '../data/properties';
@@ -103,7 +104,11 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
   const [rentPriceInput, setRentPriceInput] = useState<string>('');
   const [rentalFrequency, setRentalFrequency] = useState<RentalFrequency>('month');
   const [securityDeposit, setSecurityDeposit] = useState<string>('');
-  const [maintenanceCharges, setMaintenanceCharges] = useState<string>('');
+  const [collapsedSections, setCollapsedSections] = useState<Record<number, boolean>>({});
+  const toggleSection = (num: number) =>
+    setCollapsedSections((prev) => ({ ...prev, [num]: !prev[num] }));
+  const ensureSectionOpen = (num: number) =>
+    setCollapsedSections((prev) => (prev[num] ? { ...prev, [num]: false } : prev));
 
   // Location
   const [city, setCity] = useState<UttarakhandCity>('Dehradun');
@@ -330,14 +335,27 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
     setErrorMessage(null);
 
     if (!title.trim()) {
+      ensureSectionOpen(2);
       setErrorMessage(isHindi ? 'कृपया प्रॉपर्टी का शीर्षक दर्ज करें।' : 'Please enter a property title.');
       return;
     }
+    if (enteredAreaNum <= 0 || numericAreaSqFt <= 0 || !areaUnit) {
+      ensureSectionOpen(3);
+      setErrorMessage(isHindi ? 'कृपया प्रॉपर्टी का मान्य क्षेत्रफल और माप इकाई दर्ज करें।' : 'Please enter a valid property area value and unit.');
+      return;
+    }
     if (numericRent <= 0) {
+      ensureSectionOpen(4);
       setErrorMessage(isHindi ? 'कृपया वैध किराया राशि दर्ज करें।' : 'Please enter a valid rental amount.');
       return;
     }
+    if (!sellerName.trim()) {
+      ensureSectionOpen(8);
+      setErrorMessage(isHindi ? 'कृपया मालिक / ब्रोकर का नाम दर्ज करें।' : 'Please enter the owner or broker name.');
+      return;
+    }
     if (!sellerPhone.trim() || sellerPhone.trim().replace(/\D/g, '').length < 10) {
+      ensureSectionOpen(8);
       setErrorMessage(isHindi ? 'कृपया वैध 10-अंकीय संपर्क फ़ोन नंबर दर्ज करें (अनिवार्य)।' : 'Please enter a valid 10-digit contact phone number (Compulsory).');
       return;
     }
@@ -417,8 +435,8 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
       images: effectiveImages,
       videoUrl: videoUrl.trim() || undefined,
       description: description.trim() || (isHindi 
-        ? `उत्तराखंड में किराये हेतु उत्तम संपत्ति।${furnishing ? ` सुसज्जित: ${furnishing}.` : ''}${tenantPreference ? ` प्राथमिकता: ${tenantPreference}.` : ''}${securityDeposit ? ` सुरक्षा जमा: ₹${securityDeposit}.` : ''}${maintenanceCharges ? ` रखरखाव: ${maintenanceCharges}.` : ''}` 
-        : `Well-maintained rental in ${city}.${furnishing ? ` Furnishing: ${furnishing}.` : ''}${tenantPreference ? ` Preferred Tenants: ${tenantPreference}.` : ''}${securityDeposit ? ` Security Deposit: ₹${securityDeposit}.` : ''}${maintenanceCharges ? ` Maintenance: ${maintenanceCharges}.` : ''} NO PLATFORM FEE.`),
+        ? `उत्तराखंड में किराये हेतु उत्तम संपत्ति।${furnishing ? ` सुसज्जित: ${furnishing}.` : ''}${tenantPreference ? ` प्राथमिकता: ${tenantPreference}.` : ''}${securityDeposit ? ` सुरक्षा जमा: ₹${securityDeposit}.` : ''}` 
+        : `Well-maintained rental in ${city}.${furnishing ? ` Furnishing: ${furnishing}.` : ''}${tenantPreference ? ` Preferred Tenants: ${tenantPreference}.` : ''}${securityDeposit ? ` Security Deposit: ₹${securityDeposit}.` : ''} NO PLATFORM FEE.`),
       highlights: parsedHighlights.length > 0 ? parsedHighlights : [
         'NO PLATFORM FEE',
         ...(isLandOrPlot || !furnishing ? [] : [furnishing]),
@@ -557,7 +575,7 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form noValidate onSubmit={handleSubmit} className="space-y-6">
               
               {errorMessage && (
                 <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 flex items-center gap-2 text-xs font-semibold text-rose-800 dark:text-rose-200">
@@ -632,16 +650,25 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
 
               {/* SECTION 1: ORGANIZED RENTAL CATEGORY TAB HEADER */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => toggleSection(1)}
+                  aria-expanded={!collapsedSections[1]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
                   <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
                     <Layers className="w-3.5 h-3.5" />
                     <span>1. Rental Category & Property Type</span>
                   </h4>
-                  <span className="text-[11px] font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/70 px-2 py-0.5 rounded-md border border-teal-200 dark:border-teal-800">
-                    Category Selection
+                  <span className="flex items-center gap-2">
+                    <span className="text-[11px] font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/70 px-2 py-0.5 rounded-md border border-teal-200 dark:border-teal-800">
+                      Category Selection
+                    </span>
+                    <ChevronDown className={`w-4 h-4 text-teal-700 dark:text-teal-300 transition-transform duration-200 ${collapsedSections[1] ? '' : 'rotate-180'}`} />
                   </span>
-                </div>
+                </button>
 
+                <div className={collapsedSections[1] ? 'hidden' : 'space-y-3'}>
                 {/* Clean Organized Segmented Tab Header */}
                 <div className="bg-slate-100 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-1.5 shadow-inner">
                   <button
@@ -718,14 +745,24 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                   </select>
                 </div>
               </div>
+              </div>
 
               {/* SECTION 2: BASIC INFO & CONFIGURATION */}
               <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
-                  <Home className="w-3.5 h-3.5" />
-                  <span>2. Rental Property Title & Configuration</span>
-                </h4>
+                <button
+                  type="button"
+                  onClick={() => toggleSection(2)}
+                  aria-expanded={!collapsedSections[2]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
+                    <Home className="w-3.5 h-3.5" />
+                    <span>2. Rental Property Title & Configuration</span>
+                  </h4>
+                  <ChevronDown className={`w-4 h-4 text-teal-700 dark:text-teal-300 transition-transform duration-200 ${collapsedSections[2] ? '' : 'rotate-180'}`} />
+                </button>
 
+                <div className={collapsedSections[2] ? 'hidden' : 'space-y-4'}>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Rental Title *
@@ -810,22 +847,33 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                     </select>
                   </div>
                 </div>
+                </div>
               </div>
 
               {/* SECTION 3: PROPERTY SIZE & DIMENSIONS */}
               <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>3. Property Size & Land Area</span>
-                </h4>
+                <button
+                  type="button"
+                  onClick={() => toggleSection(3)}
+                  aria-expanded={!collapsedSections[3]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>3. Property Size & Land Area</span>
+                  </h4>
+                  <ChevronDown className={`w-4 h-4 text-teal-700 dark:text-teal-300 transition-transform duration-200 ${collapsedSections[3] ? '' : 'rotate-180'}`} />
+                </button>
 
+                <div className={collapsedSections[3] ? 'hidden' : 'space-y-4'}>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    {isHindi ? 'क्षेत्रफल (Area - वैकल्पिक)' : 'Area (Optional)'}
+                    {isHindi ? 'क्षेत्रफल (Area) *' : 'Area *'}
                   </label>
                   <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 overflow-hidden focus-within:ring-2 focus-within:ring-teal-500">
                     <input
                       type="number"
+                      required
                       min="1"
                       step="any"
                       value={areaValue}
@@ -835,6 +883,7 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                     />
                     <div className="h-5 w-px bg-slate-300 dark:bg-slate-700 shrink-0" />
                     <select
+                      required
                       value={areaUnit}
                       onChange={(e) => setAreaUnit(e.target.value as AreaUnit)}
                       aria-label={isHindi ? 'माप की इकाई' : 'Area Unit'}
@@ -857,23 +906,32 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                     </span>
                   </div>
                 )}
+                </div>
               </div>
 
               {/* SECTION 4: RENTAL PRICING STRUCTURE (MONTH, QUARTER, YEAR) */}
               <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => toggleSection(4)}
+                  aria-expanded={!collapsedSections[4]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
                   <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
                     <IndianRupee className="w-3.5 h-3.5" />
                     <span>4. Rental Price & Payment Cycle (Month / Quarter / Year)</span>
                   </h4>
-                  {numericRent > 0 && (
-                    <span className="text-xs font-black text-teal-700 dark:text-teal-300">
-                      {formattedPriceDisplay}
-                    </span>
-                  )}
-                </div>
+                  <span className="flex items-center gap-2">
+                    {numericRent > 0 && (
+                      <span className="text-xs font-black text-teal-700 dark:text-teal-300">
+                        {formattedPriceDisplay}
+                      </span>
+                    )}
+                    <ChevronDown className={`w-4 h-4 text-teal-700 dark:text-teal-300 transition-transform duration-200 ${collapsedSections[4] ? '' : 'rotate-180'}`} />
+                  </span>
+                </button>
 
-                <div className="p-4 rounded-2xl bg-teal-50/50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/80 space-y-4">
+                <div className={collapsedSections[4] ? 'hidden' : 'p-4 rounded-2xl bg-teal-50/50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/80 space-y-4'}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Asking Rent */}
                     <div>
@@ -924,8 +982,8 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Security Deposit & Maintenance */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-teal-200/60 dark:border-teal-900/60">
+                  {/* Security Deposit */}
+                  <div className="pt-2 border-t border-teal-200/60 dark:border-teal-900/60">
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Security Deposit (₹)
@@ -942,34 +1000,26 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                         />
                       </div>
                     </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                        Maintenance Charges
-                      </label>
-                      <select
-                        value={maintenanceCharges}
-                        onChange={(e) => setMaintenanceCharges(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
-                      >
-                        <option value="">Not specified (Optional)</option>
-                        <option value="Included in Rent">Included in Rent</option>
-                        <option value="₹1,000 / month">₹1,000 / month (Extra)</option>
-                        <option value="₹2,000 / month">₹2,000 / month (Extra)</option>
-                        <option value="As per Society Rules">As per Society Rules</option>
-                      </select>
-                    </div>
                   </div>
                 </div>
               </div>
 
               {/* SECTION 5: ADDRESS & LOCATION */}
               <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>5. Address & Location</span>
-                </h4>
+                <button
+                  type="button"
+                  onClick={() => toggleSection(5)}
+                  aria-expanded={!collapsedSections[5]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>5. Address & Location</span>
+                  </h4>
+                  <ChevronDown className={`w-4 h-4 text-teal-700 dark:text-teal-300 transition-transform duration-200 ${collapsedSections[5] ? '' : 'rotate-180'}`} />
+                </button>
 
+                <div className={collapsedSections[5] ? 'hidden' : 'space-y-4'}>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
@@ -988,11 +1038,10 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
 
                   <div className="sm:col-span-2">
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      Locality / Colony / Sector *
+                      Locality / Colony / Sector (Optional)
                     </label>
                     <input
                       type="text"
-                      required
                       value={localityAddress}
                       onChange={(e) => setLocalityAddress(e.target.value)}
                       placeholder="e.g. Rajpur Road, Near Silver City Mall / Jakhan"
@@ -1013,20 +1062,30 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
+                </div>
               </div>
 
               {/* SECTION 6: PHOTOS & MEDIA */}
               <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => toggleSection(6)}
+                  aria-expanded={!collapsedSections[6]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
                   <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
                     <Camera className="w-3.5 h-3.5" />
                     <span>6. Property Photos & Video Tour</span>
                   </h4>
-                  <span className="text-[11px] text-slate-400">
-                    {imageUrls.length} photos ready
+                  <span className="flex items-center gap-2">
+                    <span className="text-[11px] text-slate-400">
+                      {imageUrls.length} photos ready
+                    </span>
+                    <ChevronDown className={`w-4 h-4 text-teal-700 dark:text-teal-300 transition-transform duration-200 ${collapsedSections[6] ? '' : 'rotate-180'}`} />
                   </span>
-                </div>
+                </button>
 
+                <div className={collapsedSections[6] ? 'hidden' : 'space-y-4'}>
                 {/* Upload Action Card */}
                 <div 
                   onClick={() => fileInputRef.current?.click()}
@@ -1129,21 +1188,31 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                     </div>
                   )}
                 </div>
+                </div>
               </div>
 
               {/* SECTION 7: RENTAL AMENITIES */}
               {!isLandOrPlot && (
                 <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                  <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => toggleSection(7)}
+                    aria-expanded={!collapsedSections[7]}
+                    className="w-full flex items-center justify-between cursor-pointer text-left"
+                  >
                     <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>7. Amenities & Facilities</span>
                     </h4>
-                    <span className="text-[11px] text-slate-400">
-                      {selectedAmenities.length + (otherAmenity.trim() ? 1 : 0)} selected
+                    <span className="flex items-center gap-2">
+                      <span className="text-[11px] text-slate-400">
+                        {selectedAmenities.length + (otherAmenity.trim() ? 1 : 0)} selected
+                      </span>
+                      <ChevronDown className={`w-4 h-4 text-teal-700 dark:text-teal-300 transition-transform duration-200 ${collapsedSections[7] ? '' : 'rotate-180'}`} />
                     </span>
-                  </div>
+                  </button>
 
+                  <div className={collapsedSections[7] ? 'hidden' : 'space-y-4'}>
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
                       {isHindi ? 'सुविधाएं (Amenities):' : 'Amenities:'}
@@ -1188,17 +1257,26 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                       </div>
                     </div>
                   </div>
+                  </div>
                 </div>
               )}
 
               {/* SECTION 8: SELLER / LANDLORD INFO */}
               <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5" />
-                  <span>8. Landlord / Host Information</span>
-                </h4>
+                <button
+                  type="button"
+                  onClick={() => toggleSection(8)}
+                  aria-expanded={!collapsedSections[8]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5" />
+                    <span>8. Landlord / Host Information</span>
+                  </h4>
+                  <ChevronDown className={`w-4 h-4 text-teal-700 dark:text-teal-300 transition-transform duration-200 ${collapsedSections[8] ? '' : 'rotate-180'}`} />
+                </button>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className={collapsedSections[8] ? 'hidden' : 'grid grid-cols-1 sm:grid-cols-2 gap-3'}>
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                       {sellerType === 'Broker'
@@ -1237,11 +1315,20 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
 
               {/* SECTION 9: DESCRIPTION & TERMS */}
               <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
-                  <Key className="w-3.5 h-3.5" />
-                  <span>9. Description & Lease Terms</span>
-                </h4>
+                <button
+                  type="button"
+                  onClick={() => toggleSection(9)}
+                  aria-expanded={!collapsedSections[9]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
+                    <Key className="w-3.5 h-3.5" />
+                    <span>9. Description & Lease Terms</span>
+                  </h4>
+                  <ChevronDown className={`w-4 h-4 text-teal-700 dark:text-teal-300 transition-transform duration-200 ${collapsedSections[9] ? '' : 'rotate-180'}`} />
+                </button>
 
+                <div className={collapsedSections[9] ? 'hidden' : 'space-y-4'}>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Key Highlights (Comma separated, e.g. Mountain View, Low Deposit)
@@ -1333,6 +1420,7 @@ export const ListRentalModal: React.FC<ListRentalModalProps> = ({
                       )}
                     </div>
                   )}
+                </div>
                 </div>
               </div>
 

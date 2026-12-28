@@ -41,6 +41,7 @@ import {
   CheckCircle2,
   Video,
   Calculator,
+  ChevronDown,
 } from 'lucide-react';
 import { Property, PropertyType, PropertyCategory, UttarakhandCity, Region } from '../types';
 import { CITIES, CATEGORIES } from '../data/properties';
@@ -233,7 +234,6 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
   const [isPriceNegotiable, setIsPriceNegotiable] = useState<boolean>(true);
   const [monthlyRentInput, setMonthlyRentInput] = useState<string>('');
   const [securityDepositInput, setSecurityDepositInput] = useState<string>('');
-  const [maintenanceInput, setMaintenanceInput] = useState<string>('');
   const [availableFrom, setAvailableFrom] = useState<string>('');
   const [tenantPreferences, setTenantPreferences] = useState<string[]>([]);
 
@@ -269,6 +269,11 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState<boolean>(false);
+  const [collapsedSections, setCollapsedSections] = useState<Record<number, boolean>>({});
+  const toggleSection = (num: number) =>
+    setCollapsedSections((prev) => ({ ...prev, [num]: !prev[num] }));
+  const ensureSectionOpen = (num: number) =>
+    setCollapsedSections((prev) => (prev[num] ? { ...prev, [num]: false } : prev));
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -330,7 +335,6 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
         setRentPeriod(defaultPeriod);
         setMonthlyRentInput(property.monthlyRent || property.price ? String(property.monthlyRent || property.price) : '');
         setSecurityDepositInput(property.securityDeposit ? String(property.securityDeposit) : '');
-        setMaintenanceInput(property.maintenanceCharges ? String(property.maintenanceCharges) : '');
         setAvailableFrom(property.availableFrom || '');
         setTenantPreferences(
           Array.isArray(property.preferredTenants) && property.preferredTenants.length > 0
@@ -342,7 +346,6 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
         setTotalPriceInput(initPrice > 0 ? initPrice.toString() : '');
         setRatePerUnitInput(initPrice > 0 && effectiveAreaVal > 0 ? Math.round(initPrice / effectiveAreaVal).toString() : '');
         setLastPriceEditSource('total');
-        setMaintenanceInput('');
       }
 
       setImages(Array.isArray(property.images) ? [...property.images] : []);
@@ -394,7 +397,6 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
       setLastPriceEditSource('total');
       setMonthlyRentInput('');
       setSecurityDepositInput('');
-      setMaintenanceInput('');
       setAvailableFrom('');
       setTenantPreferences([]);
       setImages([]);
@@ -915,6 +917,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
     }
 
     if (!sellerName.trim() || sellerName.trim().length < 2) {
+      ensureSectionOpen(6);
       setErrorMsg(
         isHindi ? 'कृपया अपना नाम दर्ज करें।' : 'Please enter your name.'
       );
@@ -924,6 +927,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
     // Validation
     const cleanTitle = title.trim();
     if (cleanTitle.length < 4) {
+      ensureSectionOpen(1);
       setErrorMsg(
         isHindi
           ? 'कृपया संपत्ति का एक उचित शीर्षक दर्ज करें (कम से कम 4 अक्षर)।'
@@ -933,20 +937,22 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
     }
 
     const cleanLocality = locationAddress.trim();
-    if (!cleanLocality) {
+
+    const parsedArea = parseFloat(areaValue);
+    if (isNaN(parsedArea) || parsedArea <= 0 || !areaUnit) {
+      ensureSectionOpen(2);
       setErrorMsg(
         isHindi
-          ? 'कृपया विशिष्ट क्षेत्र / पता (Locality) दर्ज करें।'
-          : 'Please enter the specific locality or address.'
+          ? 'कृपया संपत्ति का मान्य क्षेत्रफल और माप इकाई दर्ज करें।'
+          : 'Please enter a valid property area value and unit.'
       );
       return;
     }
 
-    const parsedArea = parseFloat(areaValue) || 0;
-
     if (transactionType === 'sale') {
       const parsedPrice = parseFloat(totalPriceInput.replace(/,/g, ''));
       if (isNaN(parsedPrice) || parsedPrice <= 0) {
+        ensureSectionOpen(3);
         setErrorMsg(
           isHindi
             ? 'कृपया एक मान्य बिक्री मूल्य दर्ज करें।'
@@ -957,6 +963,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
     } else {
       const parsedRent = parseFloat(monthlyRentInput.replace(/,/g, ''));
       if (isNaN(parsedRent) || parsedRent <= 0) {
+        ensureSectionOpen(3);
         setErrorMsg(
           isHindi
             ? 'कृपया एक मान्य किराया राशि दर्ज करें।'
@@ -968,6 +975,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
 
     const cleanPhone = sellerPhone.replace(/\D/g, '');
     if (cleanPhone.length < 10) {
+      ensureSectionOpen(6);
       setErrorMsg(
         isHindi
           ? 'कृपया एक मान्य 10 अंकों का संपर्क मोबाइल नंबर दर्ज करें।'
@@ -977,6 +985,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
     }
 
     if (!declarationAccepted) {
+      ensureSectionOpen(6);
       setErrorMsg(
         isHindi
           ? 'कृपया आगे बढ़ने हेतु घोषणा पत्र को स्वीकार करें।'
@@ -1143,7 +1152,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
           : undefined,
         securityDeposit:
           transactionType === 'rent' ? parseFloat(securityDepositInput) || 0 : undefined,
-        maintenanceCharges: transactionType === 'rent' ? parseFloat(maintenanceInput) || 0 : 0,
+        maintenanceCharges: 0,
         availableFrom: transactionType === 'rent' && availableFrom ? availableFrom : undefined,
         preferredTenants: transactionType === 'rent' && tenantPreferences.length > 0 ? tenantPreferences : undefined,
         createdAt: property?.createdAt || new Date().toISOString(),
@@ -1397,7 +1406,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
       </div>
 
       {/* Main Scrollable Form Body */}
-      <form onSubmit={handleSubmit} className="overflow-y-auto p-4 sm:p-6 space-y-6 flex-1">
+      <form noValidate onSubmit={handleSubmit} className="overflow-y-auto p-4 sm:p-6 space-y-6 flex-1">
         {/* Error / Success Notifications */}
         {errorMsg && (
           <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-2.5 animate-in fade-in">
@@ -1415,11 +1424,22 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
 
         {/* SECTION 1: BASIC INFORMATION & LOCATION */}
         <div className="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50/70 dark:bg-[#0a2318] border border-slate-200/80 dark:border-emerald-900/40 space-y-3.5 sm:space-y-4">
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm uppercase tracking-wide border-b border-slate-200/80 dark:border-emerald-950 pb-2">
-            <Building2 className="w-4 h-4" />
-            <span>1. {isHindi ? 'बुनियादी विवरण एवं स्थान' : 'Basic Information & Location'}</span>
-          </div>
+          <button
+            type="button"
+            onClick={() => toggleSection(1)}
+            aria-expanded={!collapsedSections[1]}
+            className={`w-full flex items-center justify-between gap-2 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm uppercase tracking-wide cursor-pointer text-left ${
+              collapsedSections[1] ? '' : 'border-b border-slate-200/80 dark:border-emerald-950 pb-2'
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              <Building2 className="w-4 h-4 shrink-0" />
+              <span>1. {isHindi ? 'बुनियादी विवरण एवं स्थान' : 'Basic Information & Location'}</span>
+            </span>
+            <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${collapsedSections[1] ? '' : 'rotate-180'}`} />
+          </button>
 
+          <div className={collapsedSections[1] ? 'hidden' : 'space-y-3.5 sm:space-y-4'}>
           {/* Lister Identity */}
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -1544,11 +1564,10 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                {isHindi ? 'विशिष्ट क्षेत्र / पता (Locality) *' : 'Specific Locality / Address *'}
+                {isHindi ? 'विशिष्ट क्षेत्र / पता (Locality - वैकल्पिक)' : 'Specific Locality / Address (Optional)'}
               </label>
               <input
                 type="text"
-                required
                 value={locationAddress}
                 onChange={(e) => setLocationAddress(e.target.value)}
                 placeholder={isHindi ? 'उदा. राजपुर रोड, हाथीबड़कला' : 'e.g. Rajpur Road, Jakhan'}
@@ -1556,33 +1575,46 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
               />
             </div>
           </div>
+          </div>
         </div>
 
         {/* SECTION 2: CONFIGURATION & PROPERTY SIZE */}
         <div className="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50/70 dark:bg-[#0a2318] border border-slate-200/80 dark:border-emerald-900/40 space-y-3.5 sm:space-y-4">
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm uppercase tracking-wide border-b border-slate-200/80 dark:border-emerald-950 pb-2">
-            <Layers className="w-4 h-4" />
-            <span>
-              2.{' '}
-              {isLandOrPlotSelected
-                ? isHindi
-                  ? 'भूमि / प्लॉट क्षेत्रफल'
-                  : 'Plot / Land Area'
-                : isHindi
-                ? 'क्षेत्रफल और कॉन्फ़िगरेशन'
-                : 'Area & Configuration'}
+          <button
+            type="button"
+            onClick={() => toggleSection(2)}
+            aria-expanded={!collapsedSections[2]}
+            className={`w-full flex items-center justify-between gap-2 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm uppercase tracking-wide cursor-pointer text-left ${
+              collapsedSections[2] ? '' : 'border-b border-slate-200/80 dark:border-emerald-950 pb-2'
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              <Layers className="w-4 h-4 shrink-0" />
+              <span>
+                2.{' '}
+                {isLandOrPlotSelected
+                  ? isHindi
+                    ? 'भूमि / प्लॉट क्षेत्रफल'
+                    : 'Plot / Land Area'
+                  : isHindi
+                  ? 'क्षेत्रफल और कॉन्फ़िगरेशन'
+                  : 'Area & Configuration'}
+              </span>
             </span>
-          </div>
+            <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${collapsedSections[2] ? '' : 'rotate-180'}`} />
+          </button>
 
+          <div className={collapsedSections[2] ? 'hidden' : 'space-y-3.5 sm:space-y-4'}>
           {/* 1. Area & Area Unit (Always first) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                {isHindi ? 'क्षेत्रफल (Area - वैकल्पिक)' : 'Area (Optional)'}
+                {isHindi ? 'क्षेत्रफल (Area) *' : 'Area *'}
               </label>
               <input
                 type="text"
                 inputMode="decimal"
+                required
                 value={areaValue}
                 onWheel={(e) => e.currentTarget.blur()}
                 onChange={(e) => handleAreaValueChange(e.target.value)}
@@ -1593,9 +1625,10 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                {isHindi ? 'माप इकाई (Area Unit - वैकल्पिक)' : 'Area Unit (Optional)'}
+                {isHindi ? 'माप इकाई (Area Unit) *' : 'Area Unit *'}
               </label>
               <select
+                required
                 value={areaUnit}
                 onChange={(e) => handleAreaUnitChange(e.target.value as AreaUnit)}
                 className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-emerald-900/80 bg-white dark:bg-slate-900 text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none cursor-pointer"
@@ -1734,24 +1767,36 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
               })}
             </div>
           </div>
+          </div>
         </div>
 
         {/* SECTION 3: PRICING & COMMERCIAL TERMS */}
         <div className="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50/70 dark:bg-[#0a2318] border border-slate-200/80 dark:border-emerald-900/40 space-y-3.5 sm:space-y-4">
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm uppercase tracking-wide border-b border-slate-200/80 dark:border-emerald-950 pb-2">
-            <IndianRupee className="w-4 h-4" />
-            <span>
-              3.{' '}
-              {transactionType === 'sale'
-                ? isHindi
-                  ? 'बिक्री मूल्य व शर्तें'
-                  : 'Sale Pricing & Commercial Terms'
-                : isHindi
-                ? 'किराया व नियम'
-                : 'Rental Pricing & Terms'}
+          <button
+            type="button"
+            onClick={() => toggleSection(3)}
+            aria-expanded={!collapsedSections[3]}
+            className={`w-full flex items-center justify-between gap-2 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm uppercase tracking-wide cursor-pointer text-left ${
+              collapsedSections[3] ? '' : 'border-b border-slate-200/80 dark:border-emerald-950 pb-2'
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              <IndianRupee className="w-4 h-4 shrink-0" />
+              <span>
+                3.{' '}
+                {transactionType === 'sale'
+                  ? isHindi
+                    ? 'बिक्री मूल्य व शर्तें'
+                    : 'Sale Pricing & Commercial Terms'
+                  : isHindi
+                  ? 'किराया व नियम'
+                  : 'Rental Pricing & Terms'}
+              </span>
             </span>
-          </div>
+            <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${collapsedSections[3] ? '' : 'rotate-180'}`} />
+          </button>
 
+          <div className={collapsedSections[3] ? 'hidden' : 'space-y-3.5 sm:space-y-4'}>
           {transactionType === 'sale' ? (
             /* SALE PRICING: Stacked Editable Total Price Box + Editable Rate Per Unit Box (Auto-Synced Both Ways) */
             <div className="space-y-3.5">
@@ -1963,76 +2008,49 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    {rentPeriod === 'quarterly'
-                      ? isHindi
-                        ? 'त्रैमासिक मेंटेनेंस (₹ / तिमाही)'
-                        : 'Quarterly Maintenance (₹/quarter)'
-                      : rentPeriod === 'yearly'
-                      ? isHindi
-                        ? 'वार्षिक मेंटेनेंस (₹ / वर्ष)'
-                        : 'Yearly Maintenance (₹/yr)'
-                      : isHindi
-                      ? 'मासिक मेंटेनेंस (₹ / माह)'
-                      : 'Monthly Maintenance Fee (₹/mo)'}
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    value={maintenanceInput}
-                    onWheel={(e) => e.currentTarget.blur()}
-                    onChange={(e) => setMaintenanceInput(sanitizeAmountDigits(e.target.value))}
-                    placeholder={isHindi ? 'मेंटेनेंस शुल्क दर्ज करें (वैकल्पिक)' : 'Enter maintenance amount (optional)'}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-emerald-900/80 bg-white dark:bg-slate-900 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-teal-500 outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    {isHindi ? 'उपलब्धता तिथि (Available From - वैकल्पिक)' : 'Available From (Optional)'}
-                  </label>
-                  <select
-                    value={
-                      availableFrom === '' ||
-                      ['Immediate', 'Within 7 Days', 'Within 15 Days', 'Within 30 Days', 'After 30 Days'].includes(availableFrom)
-                        ? availableFrom
-                        : 'Specific Date'
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  {isHindi ? 'उपलब्धता तिथि (Available From - वैकल्पिक)' : 'Available From (Optional)'}
+                </label>
+                <select
+                  value={
+                    availableFrom === '' ||
+                    ['Immediate', 'Within 7 Days', 'Within 15 Days', 'Within 30 Days', 'After 30 Days'].includes(availableFrom)
+                      ? availableFrom
+                      : 'Specific Date'
+                  }
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val === 'Specific Date') {
+                      const tomorrow = new Date();
+                      tomorrow.setDate(tomorrow.getDate() + 1);
+                      setAvailableFrom(tomorrow.toISOString().split('T')[0]);
+                    } else {
+                      setAvailableFrom(val);
                     }
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val === 'Specific Date') {
-                        const tomorrow = new Date();
-                        tomorrow.setDate(tomorrow.getDate() + 1);
-                        setAvailableFrom(tomorrow.toISOString().split('T')[0]);
-                      } else {
-                        setAvailableFrom(val);
-                      }
-                    }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-emerald-900/80 bg-white dark:bg-slate-900 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-teal-500 outline-none cursor-pointer"
-                  >
-                    <option value="">{isHindi ? 'निर्दिष्ट नहीं (वैकल्पिक)' : 'Not specified (Optional)'}</option>
-                    <option value="Immediate">{isHindi ? 'तत्काल उपलब्ध (Immediate / Ready to Move)' : 'Immediate (Ready to Move)'}</option>
-                    <option value="Within 7 Days">{isHindi ? '7 दिनों के भीतर (Within 7 Days)' : 'Within 7 Days'}</option>
-                    <option value="Within 15 Days">{isHindi ? '15 दिनों के भीतर (Within 15 Days)' : 'Within 15 Days'}</option>
-                    <option value="Within 30 Days">{isHindi ? '30 दिनों के भीतर (Within 30 Days)' : 'Within 30 Days'}</option>
-                    <option value="After 30 Days">{isHindi ? '30 दिनों के बाद (After 30 Days)' : 'After 30 Days'}</option>
-                    <option value="Specific Date">{isHindi ? 'विशिष्ट तिथि चुनें (Pick Specific Date)' : 'Pick Specific Date'}</option>
-                  </select>
+                  }}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-emerald-900/80 bg-white dark:bg-slate-900 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-teal-500 outline-none cursor-pointer"
+                >
+                  <option value="">{isHindi ? 'निर्दिष्ट नहीं (वैकल्पिक)' : 'Not specified (Optional)'}</option>
+                  <option value="Immediate">{isHindi ? 'तत्काल उपलब्ध (Immediate / Ready to Move)' : 'Immediate (Ready to Move)'}</option>
+                  <option value="Within 7 Days">{isHindi ? '7 दिनों के भीतर (Within 7 Days)' : 'Within 7 Days'}</option>
+                  <option value="Within 15 Days">{isHindi ? '15 दिनों के भीतर (Within 15 Days)' : 'Within 15 Days'}</option>
+                  <option value="Within 30 Days">{isHindi ? '30 दिनों के भीतर (Within 30 Days)' : 'Within 30 Days'}</option>
+                  <option value="After 30 Days">{isHindi ? '30 दिनों के बाद (After 30 Days)' : 'After 30 Days'}</option>
+                  <option value="Specific Date">{isHindi ? 'विशिष्ट तिथि चुनें (Pick Specific Date)' : 'Pick Specific Date'}</option>
+                </select>
 
-                  {availableFrom !== '' &&
-                    !['Immediate', 'Within 7 Days', 'Within 15 Days', 'Within 30 Days', 'After 30 Days'].includes(availableFrom) && (
-                    <div className="mt-2">
-                      <input
-                        type="date"
-                        value={availableFrom}
-                        onChange={(e) => setAvailableFrom(e.target.value)}
-                        className="w-full px-3.5 py-2 rounded-xl border border-teal-500 bg-teal-50/50 dark:bg-teal-950/40 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-teal-500 outline-none"
-                      />
-                    </div>
-                  )}
-                </div>
+                {availableFrom !== '' &&
+                  !['Immediate', 'Within 7 Days', 'Within 15 Days', 'Within 30 Days', 'After 30 Days'].includes(availableFrom) && (
+                  <div className="mt-2">
+                    <input
+                      type="date"
+                      value={availableFrom}
+                      onChange={(e) => setAvailableFrom(e.target.value)}
+                      className="w-full px-3.5 py-2 rounded-xl border border-teal-500 bg-teal-50/50 dark:bg-teal-950/40 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-teal-500 outline-none"
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Preferred Tenants Multi-Select Chips (ALL categories included, Family not Family Only) */}
@@ -2070,20 +2088,32 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
               </div>
             </div>
           )}
+          </div>
         </div>
 
         {/* SECTION 4: PHOTOS & VIDEOS */}
         <div className="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50/70 dark:bg-[#0a2318] border border-slate-200/80 dark:border-emerald-900/40 space-y-3.5 sm:space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 dark:border-emerald-950 pb-2">
+          <button
+            type="button"
+            onClick={() => toggleSection(4)}
+            aria-expanded={!collapsedSections[4]}
+            className={`w-full flex flex-wrap items-center justify-between gap-2 cursor-pointer text-left ${
+              collapsedSections[4] ? '' : 'border-b border-slate-200/80 dark:border-emerald-950 pb-2'
+            }`}
+          >
             <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm uppercase tracking-wide">
-              <ImageIcon className="w-4 h-4" />
+              <ImageIcon className="w-4 h-4 shrink-0" />
               <span>4. {isHindi ? 'प्रॉपर्टी की तस्वीरें व वीडियो' : 'Property Photos & Videos'}</span>
             </div>
-            <span className="text-xs font-bold text-slate-500">
-              {images.length}/15 {isHindi ? 'तस्वीरें' : 'Photos'} (Max {MAX_PHOTO_UPLOAD_MB} MB) • {videos.length}/3 {isHindi ? 'वीडियो' : 'Videos'} (Max {MAX_VIDEO_UPLOAD_MB} MB)
-            </span>
-          </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-slate-500">
+                {images.length}/15 {isHindi ? 'तस्वीरें' : 'Photos'} (Max {MAX_PHOTO_UPLOAD_MB} MB) • {videos.length}/3 {isHindi ? 'वीडियो' : 'Videos'} (Max {MAX_VIDEO_UPLOAD_MB} MB)
+              </span>
+              <ChevronDown className={`w-4 h-4 shrink-0 text-emerald-700 dark:text-emerald-400 transition-transform duration-200 ${collapsedSections[4] ? '' : 'rotate-180'}`} />
+            </div>
+          </button>
 
+          <div className={collapsedSections[4] ? 'hidden' : 'space-y-3.5 sm:space-y-4'}>
           {/* Live Upload Progress Bar */}
           {uploadProgress && (
             <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 space-y-1.5">
@@ -2296,20 +2326,32 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
               </div>
             )}
           </div>
+          </div>
         </div>
 
         {/* SECTION 5: AMENITIES */}
         <div className="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50/70 dark:bg-[#0a2318] border border-slate-200/80 dark:border-emerald-900/40 space-y-3.5 sm:space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-emerald-950 pb-2">
+          <button
+            type="button"
+            onClick={() => toggleSection(5)}
+            aria-expanded={!collapsedSections[5]}
+            className={`w-full flex items-center justify-between gap-2 cursor-pointer text-left ${
+              collapsedSections[5] ? '' : 'border-b border-slate-200/80 dark:border-emerald-950 pb-2'
+            }`}
+          >
             <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm uppercase tracking-wide">
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-4 h-4 shrink-0" />
               <span>5. {isHindi ? 'सुविधाएं व विशेषताएं' : 'Amenities & Features'}</span>
             </div>
-            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
-              {selectedAmenities.length} {isHindi ? 'चयनित' : 'selected'}
-            </span>
-          </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                {selectedAmenities.length} {isHindi ? 'चयनित' : 'selected'}
+              </span>
+              <ChevronDown className={`w-4 h-4 shrink-0 text-emerald-700 dark:text-emerald-400 transition-transform duration-200 ${collapsedSections[5] ? '' : 'rotate-180'}`} />
+            </div>
+          </button>
 
+          <div className={collapsedSections[5] ? 'hidden' : 'space-y-3.5 sm:space-y-4'}>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             {isHindi
               ? 'प्रॉपर्टी में मौजूद सभी सुविधाएं चुनें ताकि खरीदार / किरायेदार आसानी से आकर्षित हों:'
@@ -2414,15 +2456,27 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
                 ))}
             </div>
           )}
+          </div>
         </div>
 
         {/* SECTION 6: SELLER CONTACT, AI DESCRIPTION & VERIFICATION */}
         <div className="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50/70 dark:bg-[#0a2318] border border-slate-200/80 dark:border-emerald-900/40 space-y-3.5 sm:space-y-4">
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm uppercase tracking-wide border-b border-slate-200/80 dark:border-emerald-950 pb-2">
-            <Phone className="w-4 h-4" />
-            <span>6. {isHindi ? 'संपर्क, विवरण एवं सत्यापन' : 'Contact, Description & Verification'}</span>
-          </div>
+          <button
+            type="button"
+            onClick={() => toggleSection(6)}
+            aria-expanded={!collapsedSections[6]}
+            className={`w-full flex items-center justify-between gap-2 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm uppercase tracking-wide cursor-pointer text-left ${
+              collapsedSections[6] ? '' : 'border-b border-slate-200/80 dark:border-emerald-950 pb-2'
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              <Phone className="w-4 h-4 shrink-0" />
+              <span>6. {isHindi ? 'संपर्क, विवरण एवं सत्यापन' : 'Contact, Description & Verification'}</span>
+            </span>
+            <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${collapsedSections[6] ? '' : 'rotate-180'}`} />
+          </button>
 
+          <div className={collapsedSections[6] ? 'hidden' : 'space-y-3.5 sm:space-y-4'}>
           {/* Seller Name & Phone */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
@@ -2619,6 +2673,7 @@ export const UnifiedListingModal: React.FC<UnifiedListingModalProps> = ({
                 : 'I confirm that all property information provided is genuine and accurate, and I agree that my contact number will be displayed publicly on this listing for direct phone and WhatsApp inquiries.'}
             </span>
           </label>
+          </div>
         </div>
 
         {/* Action Buttons: Cancel & Submit */}

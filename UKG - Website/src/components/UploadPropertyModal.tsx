@@ -29,7 +29,8 @@ import {
   Check,
   Plus,
   RotateCcw,
-  Loader2
+  Loader2,
+  ChevronDown
 } from 'lucide-react';
 import { Property, PropertyCategory, PropertyType, UttarakhandCity } from '../types';
 import { CITIES } from '../data/properties';
@@ -233,6 +234,11 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
 
 
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [collapsedSections, setCollapsedSections] = useState<Record<number, boolean>>({});
+  const toggleSection = (num: number) =>
+    setCollapsedSections((prev) => ({ ...prev, [num]: !prev[num] }));
+  const ensureSectionOpen = (num: number) =>
+    setCollapsedSections((prev) => (prev[num] ? { ...prev, [num]: false } : prev));
 
   // Compute Indian currency readable format
   const formatIndianCurrency = (val: number) => {
@@ -506,26 +512,31 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
     e.preventDefault();
 
     if (!title.trim()) {
+      ensureSectionOpen(1);
       alert(isHindi ? 'कृपया प्रॉपर्टी का शीर्षक दर्ज करें।' : 'Please enter a property title.');
       return;
     }
 
-    if (!locationAddress.trim()) {
-      alert(isHindi ? 'कृपया सटीक पता / स्थान दर्ज करें।' : 'Please enter the locality / specific address.');
+    if (enteredAreaNum <= 0 || !areaUnit) {
+      ensureSectionOpen(2);
+      alert(isHindi ? 'कृपया प्रॉपर्टी का मान्य क्षेत्रफल और माप इकाई दर्ज करें।' : 'Please enter a valid property area value and unit.');
       return;
     }
 
     if (calculatedTotalPrice <= 0) {
+      ensureSectionOpen(3);
       alert(isHindi ? 'कृपया प्रॉपर्टी की कीमत दर्ज करें।' : 'Please enter the property price.');
       return;
     }
 
     if (!sellerName.trim()) {
+      ensureSectionOpen(6);
       alert(isHindi ? 'कृपया विक्रेता का नाम दर्ज करें।' : 'Please enter the seller name.');
       return;
     }
 
     if (!sellerPhone.trim() || sellerPhone.trim().replace(/\D/g, '').length < 10) {
+      ensureSectionOpen(6);
       alert(isHindi ? 'कृपया वैध 10-अंकीय संपर्क फ़ोन नंबर दर्ज करें (अनिवार्य)।' : 'Please enter a valid 10-digit contact phone number (Compulsory).');
       return;
     }
@@ -739,15 +750,24 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form noValidate onSubmit={handleSubmit} className="space-y-6">
 
               {/* SECTION 1: BASIC DETAILS */}
               <div className="space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
-                  <Home className="w-3.5 h-3.5" />
-                  <span>1. {isHindi ? 'मूलभूत विवरण' : 'Basic Property Details'}</span>
-                </h4>
+                <button
+                  type="button"
+                  onClick={() => toggleSection(1)}
+                  aria-expanded={!collapsedSections[1]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
+                    <Home className="w-3.5 h-3.5" />
+                    <span>1. {isHindi ? 'मूलभूत विवरण' : 'Basic Property Details'}</span>
+                  </h4>
+                  <ChevronDown className={`w-4 h-4 text-emerald-700 dark:text-emerald-400 transition-transform duration-200 ${collapsedSections[1] ? '' : 'rotate-180'}`} />
+                </button>
 
+                <div className={collapsedSections[1] ? 'hidden' : 'space-y-4'}>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     {isHindi ? 'प्रॉपर्टी का शीर्षक *' : 'Property Title *'}
@@ -814,26 +834,35 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    {isHindi ? 'सटीक पता / स्थान *' : 'Locality / Specific Address *'}
+                    {isHindi ? 'सटीक पता / स्थान (वैकल्पिक)' : 'Locality / Specific Address (Optional)'}
                   </label>
                   <input
                     type="text"
-                    required
                     value={locationAddress}
                     onChange={(e) => setLocationAddress(e.target.value)}
                     placeholder="e.g. Camel's Back Road, Mussoorie"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
+                </div>
               </div>
 
               {/* SECTION 2: CONFIGURATION & AREA */}
               <div className="space-y-4 pt-3 border-t border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>2. {isHindi ? 'कॉन्फ़िगरेशन एवं क्षेत्रफल' : 'Configuration & Area'}</span>
-                </h4>
+                <button
+                  type="button"
+                  onClick={() => toggleSection(2)}
+                  aria-expanded={!collapsedSections[2]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5" />
+                    <span>2. {isHindi ? 'कॉन्फ़िगरेशन एवं क्षेत्रफल' : 'Configuration & Area'}</span>
+                  </h4>
+                  <ChevronDown className={`w-4 h-4 text-emerald-700 dark:text-emerald-400 transition-transform duration-200 ${collapsedSections[2] ? '' : 'rotate-180'}`} />
+                </button>
 
+                <div className={collapsedSections[2] ? 'hidden' : 'space-y-4'}>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {!isLandOrPlotType(type) && (
                     <>
@@ -865,11 +894,12 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
 
                   <div className={isLandOrPlotType(type) ? 'col-span-2 sm:col-span-4' : 'col-span-2'}>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      {isHindi ? 'क्षेत्रफल (वैकल्पिक)' : 'Area (Optional)'}
+                      {isHindi ? 'क्षेत्रफल व इकाई *' : 'Area & Unit *'}
                     </label>
                     <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 overflow-hidden">
                       <input
                         type="number"
+                        required
                         min="1"
                         step="any"
                         value={areaValue}
@@ -879,6 +909,7 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                       />
                       <div className="h-5 w-px bg-slate-300 dark:bg-slate-700 shrink-0" />
                       <select
+                        required
                         value={areaUnit}
                         onChange={(e) => handleAreaUnitChange(e.target.value as AreaUnit)}
                         aria-label={isHindi ? 'क्षेत्रफल इकाई' : 'Area Unit'}
@@ -930,16 +961,25 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                     <span>= <strong>{numericAreaSqFt.toLocaleString('en-IN')} sq.ft</strong> (Approx {Math.round(numericAreaSqFt / 9).toLocaleString('en-IN')} Gaj)</span>
                   </div>
                 )}
+                </div>
               </div>
 
               {/* SECTION 3: PRICING */}
               <div className="space-y-4 pt-3 border-t border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
-                  <IndianRupee className="w-3.5 h-3.5" />
-                  <span>3. {isHindi ? 'कीमत एवं दर' : 'Pricing & Rate per Unit'}</span>
-                </h4>
+                <button
+                  type="button"
+                  onClick={() => toggleSection(3)}
+                  aria-expanded={!collapsedSections[3]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
+                    <IndianRupee className="w-3.5 h-3.5" />
+                    <span>3. {isHindi ? 'कीमत एवं दर' : 'Pricing & Rate per Unit'}</span>
+                  </h4>
+                  <ChevronDown className={`w-4 h-4 text-emerald-700 dark:text-emerald-400 transition-transform duration-200 ${collapsedSections[3] ? '' : 'rotate-180'}`} />
+                </button>
 
-                <div className="space-y-3.5">
+                <div className={collapsedSections[3] ? 'hidden' : 'space-y-3.5'}>
                   <div>
                     <div className="flex items-center justify-between mb-1">
                       <label className="text-xs font-bold text-slate-800 dark:text-slate-200">
@@ -1076,11 +1116,20 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
 
               {/* SECTION 4: PHOTOS & VIDEO */}
               <div className="space-y-4 pt-3 border-t border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
-                  <Camera className="w-3.5 h-3.5" />
-                  <span>4. {isHindi ? 'फोटो व वीडियो टूर' : 'Photos & Video Tour'}</span>
-                </h4>
+                <button
+                  type="button"
+                  onClick={() => toggleSection(4)}
+                  aria-expanded={!collapsedSections[4]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
+                    <Camera className="w-3.5 h-3.5" />
+                    <span>4. {isHindi ? 'फोटो व वीडियो टूर' : 'Photos & Video Tour'}</span>
+                  </h4>
+                  <ChevronDown className={`w-4 h-4 text-emerald-700 dark:text-emerald-400 transition-transform duration-200 ${collapsedSections[4] ? '' : 'rotate-180'}`} />
+                </button>
 
+                <div className={collapsedSections[4] ? 'hidden' : 'space-y-4'}>
                 <div className="flex flex-wrap gap-3">
                   <input
                     type="file"
@@ -1177,21 +1226,31 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                     ))}
                   </div>
                 )}
+                </div>
               </div>
 
               {/* SECTION 5: AMENITIES & FEATURES (Hidden for Land/Plot) */}
               {!isLandOrPlotType(type) && (
                 <div className="space-y-4 pt-3 border-t border-slate-200 dark:border-slate-800">
-                  <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => toggleSection(5)}
+                    aria-expanded={!collapsedSections[5]}
+                    className="w-full flex items-center justify-between cursor-pointer text-left"
+                  >
                     <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>5. {isHindi ? 'प्रॉपर्टी की सुविधाएं एवं विशेषताएं' : 'Amenities & Property Features'}</span>
                     </h4>
-                    <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
-                      {selectedAmenities.length + customAmenitiesList.length} {isHindi ? 'चयनित' : 'selected'}
+                    <span className="flex items-center gap-2">
+                      <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                        {selectedAmenities.length + customAmenitiesList.length} {isHindi ? 'चयनित' : 'selected'}
+                      </span>
+                      <ChevronDown className={`w-4 h-4 text-emerald-700 dark:text-emerald-400 transition-transform duration-200 ${collapsedSections[5] ? '' : 'rotate-180'}`} />
                     </span>
-                  </div>
+                  </button>
 
+                  <div className={collapsedSections[5] ? 'hidden' : 'space-y-4'}>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     {isHindi
                       ? 'अपनी प्रॉपर्टी की सभी उपलब्ध सुविधाएं चुनें ताकि खरीदार सीधे आकर्षित हों:'
@@ -1279,16 +1338,26 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                       </div>
                     )}
                   </div>
+                  </div>
                 </div>
               )}
 
               {/* SECTION 6: SELLER INFO & DESCRIPTION */}
               <div className="space-y-4 pt-3 border-t border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5" />
-                  <span>6. {isHindi ? 'विक्रेता संपर्क व विवरण' : 'Seller Contact & Description'}</span>
-                </h4>
+                <button
+                  type="button"
+                  onClick={() => toggleSection(6)}
+                  aria-expanded={!collapsedSections[6]}
+                  className="w-full flex items-center justify-between cursor-pointer text-left"
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5" />
+                    <span>6. {isHindi ? 'विक्रेता संपर्क व विवरण' : 'Seller Contact & Description'}</span>
+                  </h4>
+                  <ChevronDown className={`w-4 h-4 text-emerald-700 dark:text-emerald-400 transition-transform duration-200 ${collapsedSections[6] ? '' : 'rotate-180'}`} />
+                </button>
 
+                <div className={collapsedSections[6] ? 'hidden' : 'space-y-4'}>
                 {/* Seller Role Toggle */}
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -1436,6 +1505,7 @@ export const UploadPropertyModal: React.FC<UploadPropertyModalProps> = ({
                       )}
                     </div>
                   )}
+                </div>
                 </div>
               </div>
 
