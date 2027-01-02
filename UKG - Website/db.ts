@@ -439,6 +439,8 @@ class DatabaseService {
                  OR id LIKE 'prop-rent-%'
                  OR id LIKE 'fake-%'
                  OR id LIKE 'seed-%'
+                 OR data LIKE '%"ownerId":"user-ukg-%'
+                 OR data LIKE '%"ownerId": "user-ukg-%'
             `);
             if (purgeRes.rowCount && purgeRes.rowCount > 0) {
               console.log(`[UKG DB] Purged ${purgeRes.rowCount} synthetic/fake properties from PostgreSQL.`);
@@ -446,6 +448,7 @@ class DatabaseService {
             await client.query(`
               DELETE FROM ukg_users
               WHERE id IN ('user-fake-catalog-500', 'user-sunil-joshi-2026')
+                 OR id LIKE 'user-ukg-%'
                  OR contact IN ('fakeproperties@uttarakhandgateways.com', 'sunil.joshi.uk@gmail.com')
             `);
           } catch (purgeErr) {
@@ -454,8 +457,8 @@ class DatabaseService {
 
           const countRes = await client.query('SELECT COUNT(*) FROM ukg_properties');
           const count = parseInt(countRes.rows[0].count, 10);
-          if (count < 500) {
-            await this.seedFromDiskToPg(client, count > 0);
+          if (count === 0) {
+            await this.seedFromDiskToPg(client, true);
           }
         } finally {
           client.release();
@@ -645,6 +648,8 @@ class DatabaseService {
                  OR id LIKE 'prop-rent-%'
                  OR id LIKE 'fake-%'
                  OR id LIKE 'seed-%'
+                 OR data LIKE '%"ownerId":"user-ukg-%'
+                 OR data LIKE '%"ownerId": "user-ukg-%'
             `);
             if (purgeRes?.affectedRows > 0) {
               console.log(`[UKG DB] Purged ${purgeRes.affectedRows} synthetic/fake properties from MySQL.`);
@@ -652,6 +657,7 @@ class DatabaseService {
             await conn.query(`
               DELETE FROM ukg_users
               WHERE id IN ('user-fake-catalog-500', 'user-sunil-joshi-2026')
+                 OR id LIKE 'user-ukg-%'
                  OR contact IN ('fakeproperties@uttarakhandgateways.com', 'sunil.joshi.uk@gmail.com')
             `);
           } catch (purgeErr) {
@@ -660,8 +666,8 @@ class DatabaseService {
 
           const [rows]: any = await conn.query('SELECT COUNT(*) as cnt FROM ukg_properties');
           const count = rows[0]?.cnt || 0;
-          if (count < 500) {
-            await this.seedFromDiskToMysql(conn, count > 0);
+          if (count === 0) {
+            await this.seedFromDiskToMysql(conn, true);
           }
         } finally {
           conn.release();
@@ -714,6 +720,7 @@ class DatabaseService {
       ownerId === 'user-fake-catalog-500' ||
       ownerId === 'user-1794208094775-78b03b00' ||
       ownerId === 'user-sunil-joshi-2026' ||
+      ownerId.startsWith('user-ukg-') ||
       ownerContact === 'fakeproperties@uttarakhandgateways.com' ||
       ownerContact === 'sunil.joshi.uk@gmail.com' ||
       sellerName === 'ukg demo listings' ||

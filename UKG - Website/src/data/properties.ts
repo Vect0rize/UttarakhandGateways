@@ -27,6 +27,7 @@ export function isSyntheticFakeProperty(p: any): boolean {
     ownerId === 'user-fake-catalog-500' ||
     ownerId === 'user-1794208094775-78b03b00' ||
     ownerId === 'user-sunil-joshi-2026' ||
+    ownerId.startsWith('user-ukg-') ||
     ownerContact === 'fakeproperties@uttarakhandgateways.com' ||
     ownerContact === 'sunil.joshi.uk@gmail.com' ||
     sellerName === 'ukg demo listings' ||
